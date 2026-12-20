@@ -1,6 +1,6 @@
-# Period-Forced Bistability & Timing-Sensitivity Theory (100% Self-Contained)
+# Conceptual Mathematical Appendix (No Human Data Fitted): Period-Forced Bistability & Timing-Sensitivity Theory
 
-Pure `numpy` + `scipy` mathematical ODE and boundary-value reproduction (**zero downloads, zero external files, zero participant data**).
+> **Appendix classification:** This module is a **purely conceptual mathematical appendix with zero human data fitted**. It contains a standalone `numpy` + `scipy` ODE and boundary-value reproduction (**zero downloads, zero external files, zero participant data**) kept separate from the empirical cross-cohort modules above.
 
 > **Critical unit caveat:** All demand/load values are **abstract model units**, where `1.0` unit equals one maximal exercise test in the toy feedback model. There is **no empirical conversion** from daily steps, walking, posture, or cognitive tasks to these model units. Likewise, the upper stable cycle is a mathematical state of the differential equation and has no established biological counterpart.
 

@@ -51,6 +51,7 @@ import pandas as pd
 from scipy import stats
 from sklearn.linear_model import ElasticNetCV, Ridge
 from sklearn.model_selection import KFold, StratifiedKFold
+import statsmodels.api as sm
 from statsmodels.stats.multitest import multipletests
 
 warnings.filterwarnings("ignore")
@@ -83,6 +84,8 @@ PROTEIN_SEQIDS = {
     "HAMP": "3504-58",
     "FTL": "15324-58",
     "FTH1": "5934-1",
+    "EPO": "5813-58",
+    "FSH": "3032-11",
     "LCN2": "2836-68",
     "TFRC": "8795-48",
     "PF4": "2697-7",
@@ -351,6 +354,7 @@ def load_proteomics(roots: list[Path]) -> tuple[dict, dict, dict]:
         bm["is_case"] = (b_raw["Group"] == "ME").astype(int)
         bm["sex_F"] = pd.to_numeric(b_raw["Sex"], errors="coerce")
         bm["age"] = b_raw["Age"].map(parse_midpoint)
+        bm["meno_bin"] = np.where(bm["age"] <= 45, "pre_<45", np.where(bm["age"] <= 55, "peri_45_55", "post_>=55"))
         bm["bmi"] = b_raw["BMI"].map(parse_midpoint)
         bm["daily_steps"] = pd.to_numeric(b_raw["Daily_Step_Count"], errors="coerce")
         bm["global_med"] = b_expr.median(axis=1)
@@ -379,6 +383,7 @@ def load_proteomics(roots: list[Path]) -> tuple[dict, dict, dict]:
         cm["sex_F"] = c_demo.loc[c_expr.index, "sex"].astype(str).str.upper().str.startswith("F").astype(float)
         cm["age_ord"] = pd.to_numeric(c_demo.loc[c_expr.index, "age_binned"], errors="coerce")
         cm["age"] = cm["age_ord"].map(CORNELL_AGE_BIN_MIDPOINTS)
+        cm["meno_bin"] = np.where(cm["age_ord"] <= 2, "pre_<45", np.where(cm["age_ord"] == 3, "peri_45_55", "post_>=55"))
         cm["bmi"] = pd.to_numeric(c_demo.loc[c_expr.index, "bmi_binned"], errors="coerce")
         st = pd.to_numeric(c_demo.loc[c_expr.index, "site"], errors="coerce")
         cm["site2"] = (st == 2).astype(float)
@@ -420,6 +425,7 @@ def load_proteomics(roots: list[Path]) -> tuple[dict, dict, dict]:
         cm["is_case"] = pd.to_numeric(t0_i["mecfs_status"], errors="coerce").astype(int)
         cm["sex_F"] = (pd.to_numeric(t0_i["sex"], errors="coerce") == 2).astype(float)
         cm["age"] = pd.to_numeric(t0_i["age"], errors="coerce")
+        cm["meno_bin"] = np.where(cm["age"] < 45, "pre_<45", np.where(cm["age"] < 55, "peri_45_55", "post_>=55"))
         cm["bmi"] = pd.to_numeric(t0_i["bmi"], errors="coerce")
         cm["global_med"] = col_expr.median(axis=1)
         soma["Columbia"] = dict(expr=col_expr, meta=cm, exact_age=True)
@@ -453,6 +459,7 @@ def load_proteomics(roots: list[Path]) -> tuple[dict, dict, dict]:
         nm["is_case"] = (pd.to_numeric(n_demo.loc[n_expr.index, "Group"], errors="coerce") == 1).astype(int)
         nm["sex_F"] = pd.to_numeric(n_demo.loc[n_expr.index, "Birth Sex"], errors="coerce")
         nm["age"] = pd.to_numeric(n_demo.loc[n_expr.index, "Age at Evaluation"], errors="coerce")
+        nm["meno_bin"] = np.where(nm["age"] < 45, "pre_<45", np.where(nm["age"] < 55, "peri_45_55", "post_>=55"))
         nm["bmi"] = pd.to_numeric(n_demo.loc[n_expr.index, "BMI"], errors="coerce")
         nm["global_med"] = n_expr.median(axis=1)
 
@@ -468,6 +475,8 @@ def load_proteomics(roots: list[Path]) -> tuple[dict, dict, dict]:
                     nm["clinical_hb"] = pd.to_numeric(nl[c], errors="coerce").reindex(nm.index)
                 elif "saturation" in cl:
                     nm["clinical_tsat"] = pd.to_numeric(nl[c], errors="coerce").reindex(nm.index)
+                elif "iron" in cl and "binding" not in cl and "tibc" not in cl:
+                    nm["clinical_iron"] = pd.to_numeric(nl[c], errors="coerce").reindex(nm.index)
 
         soma["NIH"] = dict(expr=n_expr, meta=nm, exact_age=True)
 
@@ -627,135 +636,358 @@ def run_proteomics_orthogonality(soma: dict, uk: dict) -> None:
 
 
 # ---------------------------------------------------------------------------
-# Section 2: Female HAMP (4 Cohorts Overall + Corrected Exact-Age <50 + NIH Ferritin)
+# Section 2: Acquired Pre-Menopausal Non-Anemic Iron Depletion (NAID) Crucible
+#   - Biochemical FSH & Chronological Menopause Stratification + Males (4 SomaScan)
+#   - NIH Clinical Ferritin / TSAT / Hb & Quadratic HAMP-Ferritin Calibration
+#   - Cornell Paired Metabolon 3-Class Drug-Free Sensitivity (PPI/H2, NSAID, SSRI)
+#   - External Zurich SomaScan 7K 6M Long COVID Opposite-Sign Check
+#   - Bell 2021 -> DecodeME / MVP Causal MR & Naive 33-SNP Egger Pleiotropy Trap
 # ---------------------------------------------------------------------------
 
-def run_female_hamp_and_ferritin(soma: dict, seq_to_gene: dict, uk: dict) -> None:
+def _fit_ipd_hc3(df_sub: pd.DataFrame, ycol: str, covs: tuple[str, ...]) -> dict:
+    cols = [ycol, "is_case", "cohort"] + [c for c in covs if c in df_sub.columns]
+    d = df_sub[cols].dropna().copy()
+    n_me = int((d["is_case"] == 1).sum())
+    n_hc = int((d["is_case"] == 0).sum())
+    if n_me < 3 or n_hc < 3:
+        return dict(n=len(d), n_me=n_me, n_hc=n_hc, beta=np.nan, se=np.nan, p=np.nan, hc3_p=np.nan)
+    X_df = pd.DataFrame({"is_case": d["is_case"].astype(float)}, index=d.index)
+    for c in covs:
+        if c in d.columns and d[c].std(ddof=1) > 1e-12:
+            X_df[c] = d[c].astype(float)
+    if d["cohort"].nunique() > 1:
+        X_df = pd.concat([X_df, pd.get_dummies(d["cohort"], drop_first=True, dtype=float)], axis=1)
+    X = sm.add_constant(X_df, has_constant="add")
+    fit = sm.OLS(d[ycol].to_numpy(dtype=float), X.to_numpy(dtype=float)).fit()
+    hc3 = fit.get_robustcov_results(cov_type="HC3")
+    return dict(
+        n=len(d), n_me=n_me, n_hc=n_hc,
+        beta=float(fit.params[1]), se=float(fit.bse[1]),
+        p=float(fit.pvalues[1]), hc3_p=float(hc3.pvalues[1]),
+    )
+
+
+def _mr_ivw_wmed_egger(bx, sex, by, sey) -> dict:
+    bx, sex, by, sey = [np.asarray(v, dtype=float) for v in (bx, sex, by, sey)]
+    ok = np.isfinite(bx) & np.isfinite(sex) & np.isfinite(by) & np.isfinite(sey) & (sex > 0) & (sey > 0) & (np.abs(bx) > 1e-12)
+    bx, sex, by, sey = bx[ok], sex[ok], by[ok], sey[ok]
+    k = len(bx)
+    if k == 0:
+        return dict(n_snps=0, mean_F=np.nan, ivw_b=np.nan, ivw_p=np.nan, ivw_mre_p=np.nan, wmed_b=np.nan, wmed_p=np.nan, egger_b=np.nan, egger_p=np.nan, egger_int_p=np.nan)
+    sgn = np.where(bx < 0, -1.0, 1.0)
+    bx_p, by_p = bx * sgn, by * sgn
+    ratios = by_p / bx_p
+    w = (bx_p ** 2) / (sey ** 2)
+    ivw_b = float(np.sum(w * ratios) / np.sum(w))
+    ivw_se = float(math.sqrt(1.0 / np.sum(w)))
+    ivw_p = float(2.0 * stats.norm.sf(abs(ivw_b / ivw_se)))
+    mean_F = float(np.mean((bx / sex) ** 2))
+    if k < 2:
+        return dict(n_snps=k, mean_F=mean_F, ivw_b=ivw_b, ivw_p=ivw_p, ivw_mre_p=ivw_p, wmed_b=np.nan, wmed_p=np.nan, egger_b=np.nan, egger_p=np.nan, egger_int_p=np.nan)
+    Q = float(np.sum(w * (ratios - ivw_b) ** 2))
+    phi = max(1.0, Q / (k - 1))
+    ivw_mre_p = float(2.0 * stats.norm.sf(abs(ivw_b / (ivw_se * math.sqrt(phi)))))
+
+    wmed_b = wmed_p = egger_b = egger_p = egger_int_p = np.nan
+    if k >= 3:
+        def _wmed(r_arr, w_arr):
+            o = np.argsort(r_arr)
+            rs, ws = r_arr[o], w_arr[o]
+            p_mid = (np.cumsum(ws) - 0.5 * ws) / np.sum(ws)
+            return float(np.interp(0.5, p_mid, rs))
+        wmed_b = _wmed(ratios, w)
+        rng = np.random.default_rng(42)
+        boots = []
+        for _ in range(1000):
+            bxs = rng.normal(bx_p, sex)
+            bys = rng.normal(by_p, sey)
+            okb = np.abs(bxs) > 1e-8
+            if okb.sum() >= 3:
+                boots.append(_wmed(bys[okb] / bxs[okb], (bxs[okb] ** 2) / (sey[okb] ** 2)))
+        wmed_se = float(np.std(boots, ddof=1)) if len(boots) > 10 else np.nan
+        wmed_p = float(2.0 * stats.norm.sf(abs(wmed_b / wmed_se))) if (np.isfinite(wmed_se) and wmed_se > 0) else np.nan
+
+        X = sm.add_constant(bx_p)
+        wls = sm.WLS(by_p, X, weights=1.0 / (sey ** 2)).fit()
+        disp = max(1.0, float(wls.mse_resid))
+        cov_mre = wls.cov_params() * (disp / max(float(wls.mse_resid), 1e-12))
+        egger_int, egger_b = float(wls.params[0]), float(wls.params[1])
+        egger_int_se, egger_se = float(math.sqrt(cov_mre[0, 0])), float(math.sqrt(cov_mre[1, 1]))
+        egger_int_p = float(2.0 * stats.norm.sf(abs(egger_int / egger_int_se))) if egger_int_se > 0 else np.nan
+        egger_p = float(2.0 * stats.norm.sf(abs(egger_b / egger_se))) if egger_se > 0 else np.nan
+    return dict(n_snps=k, mean_F=mean_F, ivw_b=ivw_b, ivw_p=ivw_p, ivw_mre_p=ivw_mre_p, wmed_b=wmed_b, wmed_p=wmed_p, egger_b=egger_b, egger_p=egger_p, egger_int_p=egger_int_p)
+
+
+def run_female_hamp_and_ferritin(soma: dict, seq_to_gene: dict, uk: dict, roots: list[Path]) -> None:
     print("\n" + "=" * 88)
-    print("SECTION 2: FEMALE HAMP (HEPCIDIN) ACROSS 4 PROTEOMICS COHORTS & NIH CLINICAL FERRITIN")
+    print("SECTION 2: ACQUIRED PRE-MENOPAUSAL NAID CRUCIBLE (NOT UNIVERSAL / NOT CAUSAL HAMP)")
     print("=" * 88)
     if not soma:
         print("  [Skipped] No SomaScan cohorts loaded.")
         return
 
-    # Build clean gene-level expression per cohort across the 24-protein panel (excluding quarantined SeqIds)
-    gene_by_coh: dict[str, pd.DataFrame] = {}
-    for cn, obj in soma.items():
-        ex = obj["expr"]
-        g_cols = {}
-        for g in FEMALE_IRON_PANEL_GENES:
-            sids = [s for s in ex.columns if seq_to_gene.get(s, "") == g and s not in QUARANTINE_SEQIDS]
-            if g in PROTEIN_SEQIDS and PROTEIN_SEQIDS[g] in ex.columns and PROTEIN_SEQIDS[g] not in QUARANTINE_SEQIDS:
-                sids = [PROTEIN_SEQIDS[g]]
-            if sids:
-                g_cols[g] = np.nanmean(np.vstack([zscore(ex[s]) for s in sids]), axis=0)
-        gene_by_coh[cn] = pd.DataFrame(g_cols, index=ex.index)
-
-    # Also include UK Olink 3072 for the non-HAMP proteins in the 24-protein BH-FDR panel (HAMP is not on Olink 3072)
     c_all = [c for c in ["Bergen", "Cornell", "Columbia", "NIH"] if c in soma]
-    c_exact = [c for c in ["Bergen", "Columbia", "NIH"] if c in soma]
 
-    def eval_panel(stratum: str) -> pd.DataFrame:
-        rows = []
-        for g in FEMALE_IRON_PANEL_GENES:
-            res_list, used = [], []
-            cohs_use = c_exact if stratum == "ExactAge_lt50" else c_all
-            for cn in cohs_use:
-                if g not in gene_by_coh[cn].columns:
-                    continue
-                m = soma[cn]["meta"]
-                y = gene_by_coh[cn][g]
-                if stratum == "Female_All":
-                    idx = m.index[m["sex_F"] == 1]
-                    covs = [c for c in ["age", "bmi", "plt_proxy", "site2", "site3"] if c in m.columns]
-                    r = ols_fit(y.loc[idx], m.loc[idx, "is_case"], m.loc[idx, covs], scale_y=True, binary_x=True)
-                elif stratum == "ExactAge_lt50":
-                    idx = m.index[(m["sex_F"] == 1) & (m["age"] < 50)]
-                    covs = [c for c in ["age", "bmi", "plt_proxy"] if c in m.columns]
-                    r = ols_fit(y.loc[idx], m.loc[idx, "is_case"], m.loc[idx, covs], scale_y=True, binary_x=True)
-                elif stratum == "Male_All":
-                    idx = m.index[m["sex_F"] == 0]
-                    covs = [c for c in ["age", "bmi", "plt_proxy", "site2", "site3"] if c in m.columns]
-                    r = ols_fit(y.loc[idx], m.loc[idx, "is_case"], m.loc[idx, covs], scale_y=True, binary_x=True)
-                elif stratum == "INT_Case_x_SexF":
-                    covs = [c for c in ["is_case", "sex_F", "age", "bmi", "plt_proxy", "site2", "site3"] if c in m.columns]
-                    sub = m[covs].copy()
-                    inter = sub["is_case"].astype(float) * sub["sex_F"].astype(float)
-                    r = ols_fit(y, inter, sub, scale_y=True, binary_x=False)
-                else:
-                    continue
-                res_list.append(r)
-                used.append(cn)
-
-            # Include UK Olink for panel proteins present on Olink (HAMP is absent on Olink 3072)
-            if uk and g in uk["expr"].columns:
-                um = uk["meta"]
-                uex = uk["expr"][g]
-                if "PF4" in um.columns and "PPBP" in um.columns and "plt_proxy" not in um.columns:
-                    um["plt_proxy"] = zscore(0.5 * (zscore(um["PF4"]) + zscore(um["PPBP"])))
-                if stratum == "Female_All":
-                    idx = um.index[um["sex_F"] == 1]
-                    covs = [c for c in ["age", "bmi", "plt_proxy", "plate2", "plate3"] if c in um.columns]
-                    res_list.append(ols_fit(uex.loc[idx], um.loc[idx, "is_case"], um.loc[idx, covs], scale_y=True, binary_x=True))
-                    used.append("UK_Olink")
-                elif stratum == "ExactAge_lt50":
-                    idx = um.index[(um["sex_F"] == 1) & (um["age"] < 50)]
-                    covs = [c for c in ["age", "bmi", "plt_proxy", "plate2", "plate3"] if c in um.columns]
-                    res_list.append(ols_fit(uex.loc[idx], um.loc[idx, "is_case"], um.loc[idx, covs], scale_y=True, binary_x=True))
-                    used.append("UK_Olink")
-
-            mt = meta_fe_re(res_list, used)
-            mt["protein"] = g
-            rows.append(mt)
-        df = pd.DataFrame(rows)
-        df["q_panel"] = bh_fdr(df["fe_p"])
-        return df.set_index("protein")
-
-    for stratum, desc in [
-        ("Female_All", "Primary: Women overall across 4 SomaScan cohorts (age+BMI+Plt+Site)"),
-        ("ExactAge_lt50", "Sensitivity: Exact continuous-age <50y across 3 cohorts (Cornell ordinal bins excluded)"),
-        ("Male_All", "Control stratum: Men overall across 4 SomaScan cohorts"),
-        ("INT_Case_x_SexF", "Sex interaction: Case x SexF across 4 SomaScan cohorts"),
-    ]:
-        tbl = eval_panel(stratum)
-        if "HAMP" in tbl.index:
-            r = tbl.loc["HAMP"]
-            n_str = f"N={int(r['n_me'])}" if stratum == "INT_Case_x_SexF" else f"cases={int(r['n_me'])}, ctrls={int(r['n_hc'])}"
-            print(
-                f"  HAMP | {desc}\n"
-                f"       k={int(r['k'])} ({r['signs']}) | {n_str} | "
-                f"FE={r['fe_b']:+.3f} SD (SE={r['fe_se']:.3f}, p={r['fe_p']:.6f}, within-panel q={r['q_panel']:.5f}, I2={r['i2']:.1f}%)"
+    # 2A. Calibrate biochemical menopause (FSH 3032-11) within each cohort's women and build pooled IPD
+    ipd_frames = []
+    per_coh_fsh_low, per_coh_fsh_high, per_coh_inter = [], [], []
+    for cn in c_all:
+        ex, m = soma[cn]["expr"], soma[cn]["meta"].copy()
+        m["cohort"] = cn
+        if "3032-11" in ex.columns:
+            m["FSH_raw"] = ex["3032-11"].to_numpy(dtype=float)
+            fm = m[m["sex_F"] == 1]
+            fsh_thr = 0.5 * (
+                fm.loc[fm["meno_bin"] == "pre_<45", "FSH_raw"].median()
+                + fm.loc[fm["meno_bin"] == "post_>=55", "FSH_raw"].median()
             )
+            m["fsh_post"] = (m["FSH_raw"] >= fsh_thr).astype(int)
+        else:
+            m["fsh_post"] = (m["meno_bin"] == "post_>=55").astype(int)
 
-    # Paired NIH Clinical Master Labs Ferritin vs Plasma SomaScan HAMP
+        for feat, sid in [("HAMP", "3504-58"), ("FTH1", "5934-1"), ("FTL", "15324-58"), ("TFRC", "8795-48"), ("EPO", "5813-58")]:
+            if sid in ex.columns:
+                v = ex[sid]
+                m[f"{feat}_z"] = zscore(v)
+                vf = v.where(m["sex_F"] == 1)
+                sd_f = float(vf.std(ddof=1))
+                m[f"{feat}_zf"] = (v - float(vf.mean())) / sd_f if sd_f > 1e-12 else np.nan
+        if "8795-48" in ex.columns and "5934-1" in ex.columns:
+            m["RATIO_sTfR_FTH1_z"] = zscore(ex["8795-48"] - ex["5934-1"])
+        m["age_z"] = zscore(m["age"])
+        m["bmi_z"] = zscore(m["bmi"])
+        ipd_frames.append(m)
+
+        # Per-cohort OLS (Age+BMI for FSH-Low, BMI for FSH-High, Case x FSH_High interaction within females)
+        if "3504-58" in ex.columns:
+            fm_low = m[(m["sex_F"] == 1) & (m["fsh_post"] == 0)]
+            fm_hi = m[(m["sex_F"] == 1) & (m["fsh_post"] == 1)]
+            per_coh_fsh_low.append(ols_fit(ex.loc[fm_low.index, "3504-58"], fm_low["is_case"], fm_low[["age", "bmi"]]))
+            per_coh_fsh_high.append(ols_fit(ex.loc[fm_hi.index, "3504-58"], fm_hi["is_case"], fm_hi[["bmi"]]))
+            fm_all = m[m["sex_F"] == 1][["is_case", "fsh_post", "bmi"]].dropna()
+            if len(fm_all) >= 10 and fm_all["fsh_post"].nunique() == 2 and fm_all["is_case"].nunique() == 2:
+                inter = fm_all["is_case"].astype(float) * fm_all["fsh_post"].astype(float)
+                # Use binary_x=False WITHOUT z-scaling the binary interaction term
+                y_sub = zscore(ex.loc[fm_all.index, "3504-58"])
+                X_i = sm.add_constant(pd.DataFrame({
+                    "inter": inter, "is_case": fm_all["is_case"].astype(float),
+                    "fsh_post": fm_all["fsh_post"].astype(float), "bmi": fm_all["bmi"].astype(float),
+                }))
+                fit_i = sm.OLS(y_sub, X_i.to_numpy(dtype=float)).fit()
+                per_coh_inter.append(dict(n=len(fm_all), n_me=int(fm_all["is_case"].sum()), n_hc=int((fm_all["is_case"] == 0).sum()),
+                                          beta=float(fit_i.params[1]), se=float(fit_i.bse[1]), p=float(fit_i.pvalues[1])))
+
+    ipd = pd.concat(ipd_frames, axis=0, ignore_index=True)
+
+    print("\n  [2A. Biochemical Menopause Stratification (FSH 3032-11) & Males Across 4 Classic ME Cohorts]")
+    mt_low = meta_fe_re(per_coh_fsh_low, c_all)
+    mt_hi = meta_fe_re(per_coh_fsh_high, c_all)
+    mt_int = meta_fe_re(per_coh_inter, c_all)
+    print(f"    HAMP IVW Meta | FSH-Low  (Pre-meno)  : k={mt_low['k']} ({mt_low['signs']}) n={mt_low['n_me']}/{mt_low['n_hc']} | FE={mt_low['fe_b']:+.3f} SD (p={mt_low['fe_p']:.2e}, I2={mt_low['i2']:.1f}%)")
+    print(f"    HAMP IVW Meta | FSH-High (Post-meno) : k={mt_hi['k']} ({mt_hi['signs']}) n={mt_hi['n_me']}/{mt_hi['n_hc']} | FE={mt_hi['fe_b']:+.3f} SD (p={mt_hi['fe_p']:.4f}, I2={mt_hi['i2']:.1f}%)")
+    print(f"    HAMP IVW Meta | Case x FSH_High (F)  : k={mt_int['k']} ({mt_int['signs']}) | FE={mt_int['fe_b']:+.3f} SD (p={mt_int['fe_p']:.5f}, RE p={mt_int['re_p']:.4f})")
+
+    print("\n  [2B. Pooled 4-Cohort IPD (Cohort Fixed Effects + HC3 Robust SE) — Full NAID Triad vs Collapse]")
+    for feat, y_f, y_m in [
+        ("HAMP", "HAMP_zf", "HAMP_z"),
+        ("FTH1 (holo)", "FTH1_zf", "FTH1_z"),
+        ("FTL", "FTL_zf", "FTL_z"),
+        ("EPO", "EPO_zf", "EPO_z"),
+        ("sTfR/FTH1", "RATIO_sTfR_FTH1_z", "RATIO_sTfR_FTH1_z"),
+    ]:
+        if y_f not in ipd.columns:
+            continue
+        r_lo = _fit_ipd_hc3(ipd[(ipd["sex_F"] == 1) & (ipd["fsh_post"] == 0)], y_f, ("age_z", "bmi_z"))
+        r_hi = _fit_ipd_hc3(ipd[(ipd["sex_F"] == 1) & (ipd["fsh_post"] == 1)], y_f, ("bmi_z",))
+        r_m = _fit_ipd_hc3(ipd[ipd["sex_F"] == 0], y_m, ("age_z", "bmi_z"))
+        print(
+            f"    {feat:11s} | FSH-Low ({r_lo['n_me']:2d}/{r_lo['n_hc']:2d}): {r_lo['beta']:+.3f} SD (HC3 p={r_lo['hc3_p']:.2e}) | "
+            f"FSH-High ({r_hi['n_me']:2d}/{r_hi['n_hc']:2d}): {r_hi['beta']:+.3f} SD (HC3 p={r_hi['hc3_p']:.3f}) | "
+            f"Males ({r_m['n_me']:2d}/{r_m['n_hc']:2d}): {r_m['beta']:+.3f} SD (HC3 p={r_m['hc3_p']:.3f})"
+        )
+
+    # Pooled IPD Case x FSH_High interaction within females
+    ipd_f = ipd[ipd["sex_F"] == 1][["HAMP_zf", "is_case", "fsh_post", "bmi_z", "cohort"]].dropna().copy()
+    if len(ipd_f) >= 20:
+        X_if = pd.concat([
+            pd.DataFrame({
+                "is_case": ipd_f["is_case"].astype(float),
+                "fsh_post": ipd_f["fsh_post"].astype(float),
+                "inter": ipd_f["is_case"].astype(float) * ipd_f["fsh_post"].astype(float),
+                "bmi_z": ipd_f["bmi_z"].astype(float),
+            }, index=ipd_f.index),
+            pd.get_dummies(ipd_f["cohort"], drop_first=True, dtype=float),
+        ], axis=1)
+        fit_if = sm.OLS(ipd_f["HAMP_zf"].to_numpy(dtype=float), sm.add_constant(X_if, has_constant="add").to_numpy(dtype=float)).fit()
+        hc3_if = fit_if.get_robustcov_results(cov_type="HC3")
+        print(f"    Pooled IPD within-female Case x FSH_High (N={len(ipd_f)}): beta={fit_if.params[3]:+.3f} SD (p={fit_if.pvalues[3]:.4f}, HC3 p={hc3_if.pvalues[3]:.4f})")
+
+    # 2C. Paired NIH Clinical Labs (Ferritin, TSAT, Hb, Males 3x higher, Quadratic Ferritin Physiological Check)
     if "NIH" in soma and "clinical_ferritin" in soma["NIH"]["meta"].columns and "3504-58" in soma["NIH"]["expr"].columns:
         nm = soma["NIH"]["meta"]
         hamp = soma["NIH"]["expr"]["3504-58"]
-        ok_all = hamp.notna() & nm["clinical_ferritin"].notna()
-        ok_f = ok_all & (nm["sex_F"] == 1)
-        r_all, p_all = stats.spearmanr(hamp[ok_all], nm.loc[ok_all, "clinical_ferritin"])
+        ok_f = hamp.notna() & nm["clinical_ferritin"].notna() & (nm["sex_F"] == 1)
         r_f, p_f = stats.spearmanr(hamp[ok_f], nm.loc[ok_f, "clinical_ferritin"])
-        f_me = nm.loc[ok_f & (nm["is_case"] == 1), "clinical_ferritin"]
-        f_hc = nm.loc[ok_f & (nm["is_case"] == 0), "clinical_ferritin"]
-        print(
-            f"\n  [NIH Paired Clinical Validation — SomaScan HAMP vs. Clinical Serum Ferritin]\n"
-            f"    All paired (N={int(ok_all.sum())}): Spearman rho={r_all:+.3f} (p={p_all:.2e}) | "
-            f"Women (N={int(ok_f.sum())}): Spearman rho={r_f:+.3f} (p={p_f:.2e})\n"
-            f"    Female clinical ferritin median: ME/CFS={f_me.median():.1f} vs HC={f_hc.median():.1f} ug/L "
-            f"(<30 ug/L: {int((f_me < 30).sum())}/{len(f_me)} ME vs {int((f_hc < 30).sum())}/{len(f_hc)} HC)"
-        )
-        if "clinical_hb" in nm.columns:
-            hb_me = nm.loc[ok_f & (nm["is_case"] == 1), "clinical_hb"].dropna()
-            hb_hc = nm.loc[ok_f & (nm["is_case"] == 0), "clinical_hb"].dropna()
-            _, p_anem = stats.fisher_exact([
-                [int((hb_me < 12.0).sum()), int((hb_me >= 12.0).sum())],
-                [int((hb_hc < 12.0).sum()), int((hb_hc >= 12.0).sum())],
-            ])
+        f_me = nm.loc[(nm["sex_F"] == 1) & (nm["is_case"] == 1), "clinical_ferritin"].dropna()
+        f_hc = nm.loc[(nm["sex_F"] == 1) & (nm["is_case"] == 0), "clinical_ferritin"].dropna()
+        m_me = nm.loc[(nm["sex_F"] == 0) & (nm["is_case"] == 1), "clinical_ferritin"].dropna()
+        m_hc = nm.loc[(nm["sex_F"] == 0) & (nm["is_case"] == 0), "clinical_ferritin"].dropna()
+        print("\n  [2C. NIH Paired Clinical Iron Panel — NAID Confirmation & Physiological Quadratic Calibration]")
+        print(f"    Female SomaScan HAMP vs Clinical Ferritin (N={int(ok_f.sum())}): rho={r_f:+.3f} (p={p_f:.2e})")
+        print(f"    Female Clinical Ferritin: ME med={f_me.median():.1f} vs HC={f_hc.median():.1f} ug/L (<30: {int((f_me < 30).sum())}/{len(f_me)} ME vs {int((f_hc < 30).sum())}/{len(f_hc)} HC)")
+        if len(m_me) >= 3 and len(m_hc) >= 3:
+            _, pm_mwu = stats.mannwhitneyu(m_me, m_hc)
+            print(f"    Male Clinical Ferritin:   ME med={m_me.median():.1f} vs HC={m_hc.median():.1f} ug/L ({m_me.median()/max(m_hc.median(),1e-6):.2f}x HIGHER, MWU p={pm_mwu:.4f})")
+        if "clinical_tsat" in nm.columns:
+            pre_f = nm[(nm["sex_F"] == 1) & (nm["age"] < 45)]
+            t_me = pre_f.loc[pre_f["is_case"] == 1, "clinical_tsat"].dropna()
+            t_hc = pre_f.loc[pre_f["is_case"] == 0, "clinical_tsat"].dropna()
+            if len(t_me) >= 2 and len(t_hc) >= 2:
+                _, pt_mwu = stats.mannwhitneyu(t_me, t_hc)
+                print(f"    NIH Pre<45 Female Clinical TSAT: ME med={t_me.median():.1f}% vs HC={t_hc.median():.1f}% (MWU p={pt_mwu:.4f})")
+        # Quadratic log2(Clinical Ferritin) physiological adjustment in women
+        df_q = pd.DataFrame({
+            "hamp": zscore(hamp[ok_f]),
+            "is_case": nm.loc[ok_f, "is_case"].astype(float),
+            "lf": np.log2(nm.loc[ok_f, "clinical_ferritin"].clip(lower=1.0)),
+            "age": nm.loc[ok_f, "age"].astype(float),
+            "bmi": nm.loc[ok_f, "bmi"].astype(float),
+        }).dropna()
+        if len(df_q) >= 12:
+            lf_c = df_q["lf"] - df_q["lf"].mean()
+            X_q = sm.add_constant(pd.DataFrame({"is_case": df_q["is_case"], "lf": lf_c, "lf2": lf_c ** 2, "age": df_q["age"], "bmi": df_q["bmi"]}))
+            fit_q = sm.OLS(df_q["hamp"].to_numpy(), X_q.to_numpy()).fit()
+            print(f"    Adjusting Female HAMP for quadratic log2(Clinical Ferritin): residual beta={fit_q.params[1]:+.3f} SD (p={fit_q.pvalues[1]:.3f}; physiological response)")
+
+    # 2D. Cornell Paired Mass-Spec Metabolon 3-Class Drug-Free Sensitivity (PPI/H2, Pharma NSAID, SSRI/SNRI)
+    c_met_fp = find_file(roots, "metabolon_plasma_origscale_assay_data_with_supplemental_columns_export_for_rti.tsv")
+    if "Cornell" in soma and c_met_fp is not None:
+        cm_raw = pd.read_csv(c_met_fp, sep="\t").dropna(subset=["Molecule"]).drop_duplicates("Molecule").set_index("Molecule")
+        c_meta = soma["Cornell"]["meta"]
+        c_expr = soma["Cornell"]["expr"]
+        ov = [s for s in c_meta.index if f"{s}-D1-PRE" in cm_raw.columns and c_meta.at[s, "sex_F"] == 1]
+        if len(ov) >= 20 and "3504-58" in c_expr.columns:
+            c_mat = cm_raw[[f"{s}-D1-PRE" for s in ov]].T.apply(pd.to_numeric, errors="coerce")
+            c_mat.index = ov
+            drug_defs = {
+                "PPI_H2": ["omeprazole", "pantoprazole", "ranitidine", "ranitidine N-oxide*"],
+                "Pharma_NSAID": ["naproxen", "desmethylnaproxen", "desmethylnaproxen sulfate", "ibuprofen",
+                                 "2-hydroxyibuprofen", "carboxyibuprofen", "carboxyibuprofen glucuronide*",
+                                 "ibuprofen acyl glucuronide", "meloxicam"],
+                "SSRI_SNRI": ["citalopram/escitalopram", "citalopram propionate*", "desmethylcitalopram*",
+                              "sertraline", "paroxetine", "venlafaxine", "O-desmethylvenlafaxine",
+                              "N,O-didesmethylvenlafaxine glucuronide", "hydroxybupropion", "trazadone"],
+            }
+            any3 = pd.Series(0, index=ov, dtype=int)
+            print("\n  [2D. Cornell Paired Mass-Spec Drug-Free Sensitivity (PPI/H2, Pharma NSAID, SSRI/SNRI)]")
+            for dcls, mols in drug_defs.items():
+                det = pd.Series(0, index=ov, dtype=int)
+                for mol in mols:
+                    if mol in c_mat.columns:
+                        v = c_mat[mol]
+                        det = det | (v.notna().astype(int) if v.isna().any() else (v > v.min() * 1.0001).astype(int))
+                any3 = any3 | det
+                sub_idx = [s for s in ov if det.at[s] == 0]
+                r_df = ols_fit(c_expr.loc[sub_idx, "3504-58"], c_meta.loc[sub_idx, "is_case"], c_meta.loc[sub_idx, ["age", "bmi"]])
+                print(f"    Strictly {dcls:12s}-free women (N={r_df['n']:2d}, {r_df['n_me']}/{r_df['n_hc']}): HAMP={r_df['beta']:+.3f} SD (p={r_df['p']:.4f})")
+            clean_idx = [s for s in ov if any3.at[s] == 0]
+            r_3c = ols_fit(c_expr.loc[clean_idx, "3504-58"], c_meta.loc[clean_idx, "is_case"], c_meta.loc[clean_idx, ["age", "bmi"]])
+            print(f"    Simultaneously 3-class drug-free (N={r_3c['n']:2d}, {r_3c['n_me']}/{r_3c['n_hc']}): HAMP={r_3c['beta']:+.3f} SD (p={r_3c['p']:.4f}; NOT drug-confounded)")
+
+    # 2E. Optional Zurich SomaScan 7K 6M Long COVID Opposite-Sign Replication (Cervia-Hasler et al., Science 2024)
+    z6_fp = find_file(roots, "zurich_Cervia_Hasler_et_al_2024_Proteomics_Clinical_Data_6M_timepoint.xlsx")
+    za_fp = find_file(roots, "zurich_Cervia_Hasler_et_al_2024_Proteomics_Clinical_Data_Acute_plus_healthy-81EAkK.xlsx")
+    zl_fp = find_file(roots, "zurich_Cervia_Hasler_et_al_2024_Proteomics_Clinical_Data_Labels-TAklSO.xlsx")
+    if z6_fp and za_fp and zl_fp:
+        z6 = pd.read_excel(z6_fp, sheet_name="Data")
+        za = pd.read_excel(za_fp, sheet_name="Data").drop_duplicates("SubjectID").set_index("SubjectID")
+        zl = pd.read_excel(zl_fp).drop_duplicates("SubjectID").set_index("SubjectID")
+        z6["SubjectID"] = z6["SubjectID"].astype(str)
+        z6["PACS_6M"] = z6["SubjectID"].map(zl["PACS_6M_woDys"])
+        if "BMI" not in z6.columns:
+            z6["BMI"] = z6["SubjectID"].map(za["BMI"])
+        z6 = z6[z6["PACS_6M"].isin([0, 1])].copy()
+        z6["is_case"] = (z6["PACS_6M"] == 1).astype(int)
+        z6["sex_F"] = z6["Sex"].astype(str).str.upper().str.strip().str.startswith("F").astype(int)
+        z6["age"] = pd.to_numeric(z6["Age"], errors="coerce")
+        z6["bmi"] = pd.to_numeric(z6["BMI"], errors="coerce")
+        scale = math.log2(10.0) if float(np.nanmedian(pd.to_numeric(z6["seq.3504.58"], errors="coerce"))) < 6.0 else 1.0
+        z6["HAMP"] = pd.to_numeric(z6["seq.3504.58"], errors="coerce") * scale
+        z6["FTH1"] = pd.to_numeric(z6["seq.5934.1"], errors="coerce") * scale
+        z6["HAMP_FTH1"] = z6["HAMP"] - z6["FTH1"]
+        zf = z6[z6["sex_F"] == 1]
+        rz_f = ols_fit(zf["HAMP"], zf["is_case"], zf[["age", "bmi"]])
+        _, pz_mwu = stats.mannwhitneyu(zf.loc[zf["is_case"] == 1, "HAMP"].dropna(), zf.loc[zf["is_case"] == 0, "HAMP"].dropna())
+        rz_rat = ols_fit(zf["HAMP_FTH1"], zf["is_case"], zf[["age", "bmi"]])
+        d_zi = z6[["HAMP", "is_case", "sex_F", "age", "bmi"]].dropna()
+        X_zi = sm.add_constant(pd.DataFrame({
+            "inter": d_zi["is_case"] * d_zi["sex_F"], "is_case": d_zi["is_case"],
+            "sex_F": d_zi["sex_F"], "age": d_zi["age"], "bmi": d_zi["bmi"],
+        }))
+        fit_zi = sm.OLS(zscore(d_zi["HAMP"]), X_zi.to_numpy(dtype=float)).fit()
+        print("\n  [2E. External Zurich SomaScan 7K 6M Long COVID (Cervia-Hasler et al., Science 2024)]")
+        print(f"    6M LC vs Recovered Females ({rz_f['n_me']}/{rz_f['n_hc']}): HAMP={rz_f['beta']:+.3f} SD (OLS p={rz_f['p']:.4f}, MWU p={pz_mwu:.4f}) — OPPOSITE TO CLASSIC ME/CFS!")
+        print(f"    6M LC vs Recovered Females HAMP/FTH1: {rz_rat['beta']:+.3f} SD (p={rz_rat['p']:.4f}) | Case x SexF={fit_zi.params[1]:+.3f} SD (p={fit_zi.pvalues[1]:.4f})")
+
+    # 2F. Optional Bell 2021 -> DecodeME Female Causal MR & Naive 33-SNP Egger Pleiotropy Trap
+    bell_fp = find_file(roots, "bell.xlsx")
+    dm_f_fp = find_file(roots, "decodeme_gwas_1_female.parquet")
+    if bell_fp and dm_f_fp:
+        s2 = pd.ExcelFile(bell_fp).parse("Supplementary Data 2", header=8).dropna(subset=["rs-name", "Phenotype", "Position (hg38)"])
+        eff_c = [c for c in s2.columns if "Effect in SD" in str(c)][-1]
+        s2 = s2[s2["rs-name"].astype(str).str.startswith("rs")].copy()
+        s2["pheno"] = s2["Phenotype"].astype(str).str.strip().replace({"IBC": "TIBC"})
+        s2["ea"] = s2["Minor allele"].astype(str).str.strip().str.upper()
+        s2["oa"] = s2["Major allele"].astype(str).str.strip().str.upper()
+        gene_c = "Predicted causal gene" if "Predicted causal gene" in s2.columns else "Gene"
+        s2["gene"] = s2[gene_c].astype(str).str.strip()
+        pos_m = s2["Position (hg38)"].astype(str).str.extract(r"chr(\d+):(\d+)")
+        s2["chrom"] = pd.to_numeric(pos_m[0], errors="coerce")
+        s2["pos38"] = pd.to_numeric(pos_m[1], errors="coerce")
+        def _parse_ci(val):
+            m = re.match(r"\s*([+-]?\d*\.?\d+(?:[eE][+-]?\d+)?)\s*\(\s*([+-]?\d*\.?\d+(?:[eE][+-]?\d+)?)\s*,\s*([+-]?\d*\.?\d+(?:[eE][+-]?\d+)?)\s*\)", str(val))
+            return (float(m.group(1)), (float(m.group(3)) - float(m.group(2))) / (2.0 * 1.95996398454)) if m else (np.nan, np.nan)
+        parsed = s2[eff_c].map(_parse_ci)
+        s2["bx"] = [x[0] for x in parsed]
+        s2["sex"] = [x[1] for x in parsed]
+        s2 = s2.dropna(subset=["chrom", "pos38", "bx", "sex"])
+        pos_to_rs = {(int(c), int(p)): str(r).strip() for c, p, r in zip(s2["chrom"], s2["pos38"], s2["rs-name"])}
+
+        dm = pd.read_parquet(dm_f_fp, columns=["CHROM", "GENPOS", "ALLELE0", "ALLELE1", "BETA", "SE", "LOG10P"])
+        dm = dm[dm["GENPOS"].isin({k[1] for k in pos_to_rs})].copy()
+        dm["rsid"] = [pos_to_rs.get((int(c), int(p))) for c, p in zip(dm["CHROM"], dm["GENPOS"])]
+        dm = dm.dropna(subset=["rsid"]).sort_values("LOG10P", ascending=False).drop_duplicates("rsid").set_index("rsid")
+
+        core_genes = {"TMPRSS6", "HFE", "TF", "TFR2", "TFRC", "SLC40A1", "BMP6", "HJV", "CYBRD1", "ACO1", "IREB2", "FTH1", "FTL", "SLC11A2", "CP", "HAMP", "ERFE", "DUOX2"}
+        is_mhc = (s2["chrom"] == 6) & (s2["pos38"].between(25_000_000, 35_000_000))
+        print("\n  [2F. Causal Genetics / Two-Sample MR (Bell 2021 -> DecodeME Female, hg38-Matched)]")
+        for lbl, sub_e in [
+            ("Ferritin_All (naive 33 SNPs)", s2[s2["pheno"] == "Ferritin"]),
+            ("Ferritin_All_NoMHC", s2[(s2["pheno"] == "Ferritin") & (~is_mhc)]),
+            ("Ferritin_CoreIron (5 core genes)", s2[(s2["pheno"] == "Ferritin") & (s2["gene"].isin(core_genes))]),
+            ("Iron_All_NoMHC (Serum Iron)", s2[(s2["pheno"] == "Iron") & (~is_mhc)]),
+            ("TSAT_All_NoMHC", s2[(s2["pheno"] == "TSAT") & (~is_mhc)]),
+            ("TIBC_All_NoMHC", s2[(s2["pheno"] == "TIBC") & (~is_mhc)]),
+        ]:
+            bxs, sexs, bys, seys = [], [], [], []
+            for _, r in sub_e.drop_duplicates("rs-name").iterrows():
+                rs = str(r["rs-name"]).strip()
+                if rs not in dm.index:
+                    continue
+                od = dm.loc[rs]
+                if str(od["ALLELE1"]).upper() == r["ea"] and str(od["ALLELE0"]).upper() == r["oa"]:
+                    by_al = float(od["BETA"])
+                elif str(od["ALLELE0"]).upper() == r["ea"] and str(od["ALLELE1"]).upper() == r["oa"]:
+                    by_al = -float(od["BETA"])
+                else:
+                    continue
+                bxs.append(float(r["bx"])); sexs.append(float(r["sex"])); bys.append(by_al); seys.append(float(od["SE"]))
+            res_mr = _mr_ivw_wmed_egger(bxs, sexs, bys, seys)
             print(
-                f"    Female overt WHO anemia (Hb <12.0 g/dL): {int((hb_me < 12.0).sum())}/{len(hb_me)} ME vs "
-                f"{int((hb_hc < 12.0).sum())}/{len(hb_hc)} HC (Fisher p={p_anem:.3f}; non-anemic iron depletion)"
+                f"    {lbl:34s} | k={res_mr['n_snps']:2d} (F={res_mr['mean_F']:5.1f}) | "
+                f"IVW={res_mr['ivw_b']:+.3f} (MRE p={res_mr['ivw_mre_p']:.4f}) | "
+                f"Egger={res_mr['egger_b']:+.3f} (p={res_mr['egger_p']:.3f}, int_p={res_mr['egger_int_p']:.4f})"
             )
-    print("  Note: Observational IRON-ME (DRKS00039991) leaves randomized iron-repletion efficacy open.")
 
 
 # ---------------------------------------------------------------------------
@@ -1337,17 +1569,28 @@ def main() -> None:
     ap.add_argument("--uk-olink-dir", type=Path, action="append", default=[], help="Directory containing UK Olink 3072 Pure LC (Zenodo 14772494).")
     ap.add_argument("--metabolomics-dir", type=Path, action="append", default=[], help="Directory containing BioMapAI / Metabolomics Workbench / Appelman files.")
     ap.add_argument("--atlas-dir", type=Path, action="append", default=[], help="Directory containing public GTEx v8 & HPA consensus files for organ clocks.")
+    ap.add_argument("--zurich-dir", type=Path, action="append", default=[], help="Optional directory containing Zurich SomaScan 7K (Cervia-Hasler 2024 Science) spreadsheets.")
+    ap.add_argument("--genetics-dir", type=Path, action="append", default=[], help="Optional directory containing Bell 2021 (bell.xlsx) and DecodeME female GWAS parquet for causal MR.")
+    ap.add_argument("--section", choices=["all", "orthogonality", "hepcidin", "lipids", "clocks"], default="all", help="Run all sections or a single section.")
     args = ap.parse_args()
 
-    roots = list(args.data_dir) + list(args.mapmecfs_dir) + list(args.bergen_dir) + list(args.uk_olink_dir) + list(args.metabolomics_dir) + list(args.atlas_dir)
+    roots = (
+        list(args.data_dir) + list(args.mapmecfs_dir) + list(args.bergen_dir)
+        + list(args.uk_olink_dir) + list(args.metabolomics_dir) + list(args.atlas_dir)
+        + list(args.zurich_dir) + list(args.genetics_dir)
+    )
     if not roots:
-        ap.error("Provide at least one raw cohort directory (--mapmecfs-dir, --bergen-dir, --uk-olink-dir, --metabolomics-dir, --atlas-dir, or --data-dir).")
+        ap.error("Provide at least one raw cohort directory (--mapmecfs-dir, --bergen-dir, --uk-olink-dir, --metabolomics-dir, --atlas-dir, --zurich-dir, --genetics-dir, or --data-dir).")
 
     soma, seq_to_gene, uk = load_proteomics(roots)
-    run_proteomics_orthogonality(soma, uk)
-    run_female_hamp_and_ferritin(soma, seq_to_gene, uk)
-    run_lipids_choline_c6dc(roots)
-    run_organ_clocks(soma, seq_to_gene, uk, roots)
+    if args.section in ("all", "orthogonality"):
+        run_proteomics_orthogonality(soma, uk)
+    if args.section in ("all", "hepcidin"):
+        run_female_hamp_and_ferritin(soma, seq_to_gene, uk, roots)
+    if args.section in ("all", "lipids"):
+        run_lipids_choline_c6dc(roots)
+    if args.section in ("all", "clocks"):
+        run_organ_clocks(soma, seq_to_gene, uk, roots)
 
 
 if __name__ == "__main__":

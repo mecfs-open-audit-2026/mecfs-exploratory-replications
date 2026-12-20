@@ -2,7 +2,7 @@
 
 Standalone reproduction testing eight widely discussed biomarker panels directly on resting multi-cohort proteomics (four Classic ME/CFS SomaScan cohorts plus separated UK Olink 3072 Pure Long COVID, **Liew et al. 2025**, `Zenodo 14772494`) and metabolomics matrices.
 
-**Important scope note:** These tests evaluate **average resting bulk-plasma/serum concentrations** across ambulatory cohorts. Null resting bulk-plasma levels constrain average systemic elevation at rest; they do **not** directly test fluorescence-microscopy fibrin-amyloid microclots, acute-flare mast-cell degranulation or `TPSAB1` ddPCR for HαT, or dynamic post-exertional/tissue-localized biology.
+**Important scope & equivalence-testing note:** These tests evaluate **average resting bulk-plasma/serum concentrations** across ambulatory cohorts. Formal **TOST equivalence testing** (`|d| < 0.25 SD`) is established only where explicitly reported below (notably SSRI-free serotonin, `29/69` soluble coagulation proteins, basal `TPSAB1`, resting cortisol/DHEA-S, and out-of-sample `6-AA`); other resting-blood markers simply show **no detectable average shift in resting bulk plasma** rather than formally proving statistical equivalence. None of these resting bulk-plasma checks test fluorescence-microscopy fibrin-amyloid microclots, acute-flare mast-cell degranulation or `TPSAB1` ddPCR for HαT, or dynamic post-exertional/local-tissue mechanisms.
 
 ## Live-Verified Resting-Baseline & Confound Results
 

@@ -1,6 +1,8 @@
 # Neuronal & Stimulated-Immune Open-Chromatin Heritability, Classical HLA Audit, HEAL2 MAGMA Check, 757-Brain Single-Nucleus eQTLs, and Clean Non-Replications
 
-Standalone **Tier A (100% public data)** reproduction suite for eight genetic architecture, HLA/immune, rare-to-common gene-set, brain-regulatory, and non-replication checks across ME/CFS and comparator traits. No controlled-access matrices, participant identifiers, or hardcoded result tables are included; missing public inputs exit cleanly with code `2` and upstream URLs.
+**Attribution & specific add:** The **DecodeME** consortium (Boutin, Bretherick, Devereux-Cooke, Ponting et al., *medRxiv* 2025) previously established CNS/neuronal tissue and cell-type heritability enrichment in ME/CFS. Our specific contribution in this standalone **Tier A (100% public data)** suite is quantifying **zero/negative resting (`-0.49 ± 1.52`) and stimulated (`-7.32 ± 2.84` narrow / `-1.16 ± 1.71` wide) peripheral immune open-chromatin heritability** (contrasted against `10–46×` autoimmune controls in RA, psoriasis, and MS), alongside independent cross-cohort refutations of UKB `AFG3L2 p.Leu772Phe`, `HEAL2` 115-gene common-variant enrichment, Long COVID `FOXP4`, and ME/CFS-specific classical HLA alleles, plus SingleBrain 757-donor sn-eQTL dose checks.
+
+*Cross-cohort caveat:* Replication and subtraction checks combine cohorts that differ in case ascertainment (strict CCC/IOM volunteer recruitment in DecodeME vs. clinical EHR codes in US Veterans MVP and FinnGen R13 `G6_POSTVIRFAT` vs. UK Biobank self-report), ancestry/sex structure, and HLA typing/imputation pipelines; null cross-cohort results rule out large portable effects under those definitions rather than every cohort-specific or rare-variant effect. No controlled-access matrices, participant identifiers, or hardcoded result tables are included; missing public inputs exit cleanly with code `2` and upstream URLs.
 
 ## Quick start
 

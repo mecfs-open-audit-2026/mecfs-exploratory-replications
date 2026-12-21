@@ -1,5 +1,8 @@
 __pycache__/
 *.pyc
 data/
+!ugp2-nt5c2-muscle-splicing/data/
+!ugp2-nt5c2-muscle-splicing/data/*.tsv
 .cache/
+.geo_cache/
 .DS_Store

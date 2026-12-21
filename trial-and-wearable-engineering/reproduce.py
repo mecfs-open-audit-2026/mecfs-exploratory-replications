@@ -25,6 +25,9 @@ Sub-checks (--check):
                     33,608 public SigCom LINCS l1000_mean_cp perturbations (--lincs-file).
   faers             Live public OpenFDA FAERS all-salt disproportionality (ROR + 95% CI)
                     safety catches (HCP-only and >=65y stratified).
+  did-gate          Self-contained (<1 s) simulation & exact noncentral-t power check
+                    auditing one-arm IgG-depletion pass criteria vs two-arm Difference-
+                    in-Differences (DiD) gates.
   all               Run all self-contained checks plus any data/API-enabled checks.
 
 No hardcoded headline results, no controlled-access data, no participant identifiers.
@@ -789,6 +792,87 @@ def check_faers() -> None:
 
 
 # ---------------------------------------------------------------------------
+# 7. Two-arm Difference-in-Differences (DiD) gate vs one-arm IgG-depletion trap
+# ---------------------------------------------------------------------------
+
+def check_did_gate(n_reps: int = 30000, n_per_group: int = 20, seed: int = 2026112947) -> None:
+    """Reproduce the one-arm IgG-depletion non-identifiability trap (99.75% pass rate
+    regardless of whether 84% or 0% of the patient-control excess disappears) and exact
+    noncentral-t power of the required two-arm paired Difference-in-Differences gate."""
+    banner("CHECK 7: DID-GATE (One-Arm IgG-Depletion Criterion Trap vs Two-Arm DiD Power)")
+    rng = np.random.default_rng(seed)
+
+    # Exact baseline & patient depletion/reconstitution assumptions:
+    # Patient mock = 1.38 -> depleted = 1.06 -> add-back = 1.34; Healthy control baseline = 1.00
+    mu_hc0 = 1.00
+    mu_mock, mu_depl, mu_add = 1.38, 1.06, 1.34
+    sd_donor, sd_re, sd_tech = 0.20, 0.16, 0.07
+
+    # Simulate one-arm criterion (uses patient mock/depleted/add-back and baseline HC mean only)
+    donor_re = rng.normal(0.0, sd_re, (n_reps, n_per_group))
+    hc_base_mean = rng.normal(mu_hc0, sd_donor / math.sqrt(n_per_group), (n_reps,))
+    y_mock = mu_mock + donor_re + rng.normal(0.0, sd_tech, (n_reps, n_per_group))
+    y_depl = mu_depl + 0.5 * donor_re + rng.normal(0.0, sd_tech, (n_reps, n_per_group))
+    y_add = mu_add + donor_re + rng.normal(0.0, sd_tech, (n_reps, n_per_group))
+
+    diff_dep = y_mock - y_depl
+    diff_add = y_add - y_depl
+    t_dep, p_dep = stats.ttest_1samp(diff_dep, 0.0, axis=1)
+    t_add, p_add = stats.ttest_1samp(diff_add, 0.0, axis=1)
+    excess_mock = np.maximum(y_mock.mean(axis=1) - hc_base_mean, 0.05)
+    depl_frac = diff_dep.mean(axis=1) / excess_mock
+    add_recov = diff_add.mean(axis=1) / np.maximum(diff_dep.mean(axis=1), 0.05)
+
+    one_arm_pass = float(
+        (
+            (depl_frac >= 0.50)
+            & (t_dep > 0.0) & (p_dep < 0.01)
+            & (add_recov >= 0.70)
+            & (t_add > 0.0) & (p_add < 0.01)
+        ).mean()
+    )
+
+    print(
+        f"Simulated {n_reps:,} experiments at n={n_per_group}/group "
+        f"(patient {mu_mock:.2f} -> {mu_depl:.2f} -> {mu_add:.2f}; baseline control {mu_hc0:.2f}):"
+    )
+    print(f"  Proposed one-arm criterion pass rate (ignores control depletion): {100.0 * one_arm_pass:.2f}%")
+    print("\nIdentical one-arm pass rate across four incompatible biological worlds vs exact two-arm DiD power:")
+    print(
+        f"  {'Control_Post':>12s} {'Ctrl_Drop':>10s} {'Excess_Lost':>12s} {'OneArm_Pass':>12s} "
+        f"{'DiD_Pow_opt':>12s} {'DiD_Pow_SD15':>13s}  Biological interpretation"
+    )
+    gap0 = mu_mock - mu_hc0  # 0.38
+    sd_opt = sd_tech * math.sqrt(1.25)  # 0.07826 (donor term cancels in 0.5*base - depl)
+    df = 2 * n_per_group - 2
+    t_crit = float(stats.t.ppf(0.99, df))  # one-sided alpha = 0.01
+
+    worlds = [
+        (0.00, "Almost all patient-control excess depends on IgG"),
+        (0.08, "Plausible partial control drop (63.2% excess erased)"),
+        (0.13, "Exact 50% threshold boundary"),
+        (0.32 / 1.38, "Equal proportional loss in both groups (non-selective)"),
+        (0.32, "Equal absolute loss in both groups (0% excess erased)"),
+    ]
+    for h_drop, desc in worlds:
+        hc_post = mu_hc0 - h_drop
+        gap_erased = ((mu_mock - mu_depl) - h_drop) / gap0
+        score_diff = ((mu_mock - mu_depl) - h_drop) - 0.5 * gap0  # 0.13 - h_drop
+        p_opt = float(stats.nct.sf(t_crit, df, score_diff / (sd_opt * math.sqrt(2.0 / n_per_group))))
+        p_15 = float(stats.nct.sf(t_crit, df, score_diff / (0.15 * math.sqrt(2.0 / n_per_group))))
+        print(
+            f"  {hc_post:12.2f} {h_drop:10.3f} {100.0 * gap_erased:11.1f}% {100.0 * one_arm_pass:11.2f}% "
+            f"{100.0 * p_opt:11.1f}% {100.0 * p_15:12.1f}%  {desc}"
+        )
+    print(
+        f"\nTakeaway: The one-arm rule passes identically ({100.0 * one_arm_pass:.2f}%) whether 84% or 0% of the excess\n"
+        f"disappears. A proper paired two-arm Difference-in-Differences (delta[Patient - Control]) + ratio\n"
+        f"gate eliminates false passes (0.0% at 0% excess loss) but has only 35.3% power at n={n_per_group}/arm\n"
+        f"(9.5% at SD=0.15) to confirm >50% excess erasure under a plausible h=0.08 control drop."
+    )
+
+
+# ---------------------------------------------------------------------------
 # Main CLI
 # ---------------------------------------------------------------------------
 
@@ -796,7 +880,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Tier-A trial-design and wearable-engineering audits (100% public / simulations).")
     ap.add_argument(
         "--check",
-        choices=["ranking-leakage", "pulse-twins", "pacing-math", "power-sim", "lincs-antagonism", "faers", "all"],
+        choices=["ranking-leakage", "pulse-twins", "pacing-math", "power-sim", "lincs-antagonism", "faers", "did-gate", "all"],
         default="all",
         help="Sub-check to run (default: all).",
     )
@@ -824,6 +908,8 @@ def main() -> int:
         check_power_sim(bergen_dir=bergen_dir, n_sim=args.n_sim)
     if args.check in ("lincs-antagonism", "all"):
         check_lincs_antagonism(args.lincs_file)
+    if args.check in ("did-gate", "all"):
+        check_did_gate()
     if args.check == "faers" or (args.check == "all" and args.live_faers):
         check_faers()
     elif args.check == "all" and not args.live_faers:

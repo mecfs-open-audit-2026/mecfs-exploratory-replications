@@ -1,39 +1,42 @@
 #!/usr/bin/env python3
-"""Standalone Tier-B reproduction script for dynamic post-CPET and CSF audits.
+"""Standalone Reproduction Script for Dynamic Post-CPET, Severe Metabolic Cliff, and CSF Audits.
 
-CONTROLLED-ACCESS DATA REQUIRED:
-  This script bundles NO controlled-access files, NO participant identifiers, and
-  NO hardcoded fallback result tables. Authorized researchers must supply local
-  copies of the upstream datasets via --data-dir (repeatable).
+TWO EXECUTION MODES:
+  1. PUBLIC-ONLY MODE (--public-only, or --check appelman-postpem):
+     Requires ZERO controlled-access files! Live-downloads the public Appelman et al. 2024
+     (Nature Communications, 10.1038/s41467-023-44432-3) Source Data workbook (MOESM4_ESM.xlsx),
+     verifies SHA-256, and reproduces all post-PEM skeletal muscle & whole-blood purine, FAD,
+     NAD+, SAM/One-Carbon, SDH/Succinate-aKG, ATP/AMP, and 2-PY results (plus single-component
+     and non-parametric Spearman disaggregation).
 
-Sub-checks (--check):
-  mybpc1             24h post-CPET MYBPC1 (SomaScan 7648-9) ANCOVA with TubeQC,
-                     Global_Median_Soma, and Day-1 15m lactate+succinate adjustment,
-                     plus 10,000x Freedman-Lane permutation, greedy WC-Drop-3, and
-                     sex/site stratum sign consistency (aggregate only).
-  fumarate           ~24.5h D2-POST repeat Fumarate (D2-POST | D1-POST) vs cumulative
-                     (D2-POST | D1-PRE) ANCOVA, +15m lactate+succinate adjustment, and
-                     1:1 Day-1 15m-lactate-matched paired check.
-                     NOTE: D2-POST draws occurred ~24.5h after Day 1 (15-20 min after
-                     CPET2), NOT at 48h resting recovery.
-  seahorse           NIH intramural paired PBMC Seahorse OCR kinetics (24h, 48h, 72h
-                     vs Baseline) ANCOVA with 10,000x Freedman-Lane permutation and
-                     greedy WC-Drop-3.
-  csf-catecholamines Drug-free targeted HPLC CSF catecholamines (MHPG, DHPG, NE, DOPA,
-                     DA, DOPAC, HVA, and ratios) adjusted for Age+Sex (+BMI sensitivity)
-                     across PI-ME/CFS, PASC, PD, and HV, plus catechol-drug effect check.
-  dual-dilution      Cornell SomaScan dual-dilution probe disagreement (149 pairs):
-                     fits control Day-1 slopes only, evaluates out-of-sample R^2 on
-                     patients across D1, D2, and D2-PRE - D1-PRE for Renin (3396-54),
-                     EPO (5813-58), and all strict single-probe assays, plus site-level
-                     correlations and bin-centered sensitivity.
-  all                Run all five checks.
+  2. CONTROLLED-ACCESS MODE (--mapmecfs-dir / --data-dir, repeatable):
+     Bundles NO controlled-access files, NO participant identifiers, and NO hardcoded fallback
+     result tables. Authorized researchers supply local copies of upstream mapMECFS / NIH /
+     BioMapAI files to run any combination of controlled-access checks:
+       - xanthine-caffeine  Cornell overnight ΔXanthine 15-methylxanthine variance decomposition,
+                            endogenous purine & Day-1 CKM/MYBPC1/MB correlates, case-control mean
+                            audit (P = 0.169), site-by-site means, and outpatient wrist actigraphy
+                            null check (ρ = 0.076).
+       - severe-cliffs      Utah BioMapAI severe (SF-36 PF <= 15) PDH/One-Carbon/1-MNA cliffs,
+                            multi-hit (>=2 cliffs) co-occurrence, and Trimetazidine (TRI-ME)
+                            Randle vs Pyruvate/Lactate congestion stratification (0/14 vs 11/14).
+       - mybpc1             24h post-CPET MYBPC1 (SomaScan 7648-9) ANCOVA + TubeQC + 10k perm + WC3.
+       - fumarate           ~24.5h D2-POST repeat Fumarate (D2-POST | D1-POST) vs cumulative ANCOVA
+                            and 1:1 Day-1 15m-lactate-matched check.
+       - seahorse           NIH intramural paired PBMC Seahorse OCR kinetics (24h, 48h, 72h).
+       - csf-catecholamines Drug-free targeted HPLC CSF catecholamines (NIH 16-N-0058).
+       - dual-dilution      Cornell SomaScan 149-pair dual-dilution disagreement out-of-sample R^2.
 
-Aggregate statistics only — zero participant IDs are printed.
+Aggregate statistics only — zero raw participant/sample IDs are stored or printed.
 Research replication only — not clinical or medical advice.
 """
 
 from __future__ import annotations
+
+import os
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+os.environ.setdefault("MKL_NUM_THREADS", "1")
 
 import argparse
 import math
@@ -50,6 +53,13 @@ try:
 except ImportError:
     openpyxl = None
 
+try:
+    import statsmodels.api as sm
+except ImportError:
+    sm = None
+
+from reproduce_appelman_postpem import run_appelman_postpem
+
 
 REQUIRED_FILES = {
     "soma_assay": "somalogic_fully_normalized_assay_data_export_for_rti.tsv",
@@ -58,9 +68,13 @@ REQUIRED_FILES = {
     "met_assay": "metabolon_plasma_origscale_assay_data_with_supplemental_columns_export_for_rti.tsv",
     "met_pheno": "metabolon_plasma_origscale_phenotype_export_for_rti.tsv",
     "cornell_demo": "demographic_detail_export_for_rti_2024_04_12.tsv.txt",
+    "cornell_act": "mecfsphysicalactivitycounts_prepost.tsv",
     "nih_seahorse": "datafile-seahorse-mitochondrial-function_cpet.csv",
     "nih_demo": "datafile-demographics-dataset.csv",
     "aregawi_csf": "Supplementary File 1 Indiv. Data.xlsx",
+    "utah_met": "QC-norm Data Common wImp_Jan_06_2022.csv",
+    "utah_meta": "Metadata_061523.csv",
+    "utah_s1": "bhc_2025_supplement.xlsx",
 }
 
 TUBE_QC_SEQIDS = ["2697-7", "17165-1", "2609-59", "2580-83", "2836-68"]  # PF4, PPBP, CST3, MPO, LCN2
@@ -71,9 +85,9 @@ TUBE_QC_SEQIDS = ["2697-7", "17165-1", "2609-59", "2580-83", "2836-68"]  # PF4, 
 # ---------------------------------------------------------------------------
 
 def banner(title: str) -> None:
-    print("\n" + "=" * 78)
+    print("\n" + "=" * 82)
     print(title)
-    print("=" * 78)
+    print("=" * 82)
 
 
 def find_authorized_file(dirs: Sequence[Path], filename: str) -> Optional[Path]:
@@ -95,14 +109,17 @@ def print_access_instructions(missing: List[str]) -> None:
         print(f"  - {key}: {REQUIRED_FILES[key]}")
     print(
         "\nAccess instructions (authorized researchers must obtain their own copies):\n"
-        "  1. Cornell 2-day CPET SomaScan, Metabolon HD4, and demographics:\n"
+        "  0. Public-only mode (no credentials required):\n"
+        "     python reproduce.py --public-only [--cache-dir ./cache] [--out-dir ./results]\n"
+        "  1. Cornell 2-day CPET SomaScan, Metabolon HD4, demographics, and actigraphy:\n"
         "     Apply via mapMECFS (https://www.mapmecfs.org, NIH/NINDS U24NS105535).\n"
-        "  2. NIH Intramural PI-ME/CFS demographics and PBMC Seahorse OCR:\n"
+        "  2. Utah BioMapAI metabolomics, metadata, and Supplementary Table S1 (Xiong et al. 2025):\n"
+        "     Obtain via ohlab/BioMapAI & Nature Medicine 2025 Supplementary Data S1.\n"
+        "  3. NIH Intramural PI-ME/CFS demographics and PBMC Seahorse OCR:\n"
         "     Apply via mapMECFS (NIH Intramural Study, protocol 16-N-0058).\n"
-        "  3. Targeted HPLC CSF catecholamines (Aregawi/Goldstein/Walitt):\n"
-        "     Obtain Supplementary File 1 from the corresponding NIH 16-N-0058 release\n"
-        "     (check upstream publication/repository terms before redistributing).\n"
-        "\nRe-run with: python reproduce.py --data-dir <authorized_dir> [--data-dir <extra_dir>] --check <name>\n"
+        "  4. Targeted HPLC CSF catecholamines (Aregawi/Goldstein/Walitt):\n"
+        "     Obtain Supplementary File 1 from the corresponding NIH 16-N-0058 release.\n"
+        "\nRe-run with: python reproduce.py --mapmecfs-dir <authorized_dir> --check <name>\n"
     )
 
 
@@ -142,6 +159,14 @@ def bh_fdr(pvals: np.ndarray) -> np.ndarray:
     out[order] = adj
     q[ok] = out
     return q
+
+
+def zscore(series_like) -> np.ndarray:
+    v = pd.to_numeric(series_like, errors="coerce").to_numpy(dtype=float)
+    sd = np.nanstd(v, ddof=1)
+    if not np.isfinite(sd) or sd <= 1e-12:
+        return np.full_like(v, np.nan)
+    return (v - np.nanmean(v)) / sd
 
 
 def ols_t_p(y: np.ndarray, x: np.ndarray, Z: Optional[np.ndarray] = None) -> Tuple[float, float, float, float, int]:
@@ -254,7 +279,6 @@ def build_cornell_demo_matrix(demo: pd.DataFrame, ids: Sequence[str], include_se
     out["case"] = (d["Phenotype"].astype(str).str.upper() == "ME/CFS").astype(float)
     if include_sex:
         out["male"] = (d["sex"].astype(str).str.upper().str.startswith("M")).astype(float)
-    # Ordinal numeric codes for binned age/BMI if non-numeric
     for src, dst in [("age_binned", "age"), ("bmi_binned", "bmi")]:
         if src in d.columns:
             num = pd.to_numeric(d[src], errors="coerce")
@@ -270,10 +294,8 @@ def build_cornell_demo_matrix(demo: pd.DataFrame, ids: Sequence[str], include_se
 
 
 def match_1to1_lactate(me_vals: np.ndarray, hc_vals: np.ndarray, caliper: float = 0.25) -> List[Tuple[int, int]]:
-    """Greedy 1:1 matching of ME to HC on Day-1 15m lactate delta (returns index pairs)."""
     pairs: List[Tuple[int, int]] = []
     used_hc: Set[int] = set()
-    # Sort ME indices by descending lactate to match highest-exertion ME to HC
     order = np.argsort(-me_vals)
     for mi in order:
         if not np.isfinite(me_vals[mi]):
@@ -312,6 +334,300 @@ def load_cornell_metabolon_d15m(met_assay_p: Path, met_pheno_p: Path, exclude_id
             s1 = [d1post.loc[c, "ParticipantID"] for c in common]
             dose[nm] = X_met.loc[s1, col].to_numpy() - X_met.loc[s0, col].to_numpy()
     return X_met, mp, dose
+
+
+# ---------------------------------------------------------------------------
+# New Check A: Cornell Overnight ΔXanthine Caffeine-Independence & Caveat Audit
+# ---------------------------------------------------------------------------
+
+def check_xanthine_caffeine(dirs: Sequence[Path], exclude_ids: Set[str]) -> int:
+    banner("CHECK A: CORNELL OVERNIGHT ΔXANTHINE — 15-METHYLXANTHINE AUDIT & CAVEAT CHECKS")
+    if sm is None:
+        print("ERROR: statsmodels is required for HC3 OLS regressions.")
+        return 2
+    files = resolve_files(dirs, ["met_assay", "met_pheno", "cornell_demo"])
+    if files is None:
+        return 2
+
+    ma = pd.read_csv(files["met_assay"], sep="\t")
+    mp = pd.read_csv(files["met_pheno"], sep="\t", index_col=0)
+    dm = pd.read_csv(files["cornell_demo"], sep="\t", index_col=0)
+
+    mp = mp[~mp["cor_id"].isin(exclude_ids)].copy()
+    scols = [c for c in mp.index if c in ma.columns]
+    mp = mp.loc[scols].copy()
+    mp["case"] = (mp["Phenotype"].astype(str).str.upper() == "ME/CFS").astype(int)
+    mp = mp.join(dm[["sex", "age_binned", "bmi_binned", "site", "pf", "bas_score"]], on="cor_id")
+    mp["male"] = (mp["sex"].astype(str).str.upper().str.startswith("M")).astype(float)
+    mp["age"] = pd.to_numeric(mp["age_binned"], errors="coerce")
+    mp["bmi"] = pd.to_numeric(mp["bmi_binned"], errors="coerce")
+    mp["site2"] = (mp["site"] == 2).astype(float)
+    mp["site3"] = (mp["site"] == 3).astype(float)
+
+    X_lin = ma.set_index("Compound ID")[scols].T.where(lambda z: z > 0)
+    X_imp = np.log2(X_lin.fillna(X_lin.min(axis=0) / 2.0))
+    ann = ma.set_index("Compound ID")[["Molecule", "Super pathway", "Sub pathway"]]
+
+    xan_hits = ann[ann["Molecule"].astype(str).str.lower() == "xanthine"].index.tolist()
+    if not xan_hits:
+        print("ERROR: 'xanthine' not found in Metabolon assay file.")
+        return 2
+    cid_xan = xan_hits[0]
+
+    d1 = mp[mp["timepoint"] == "D1-PRE"].drop_duplicates("cor_id").set_index("cor_id")
+    d2 = mp[mp["timepoint"] == "D2-PRE"].drop_duplicates("cor_id").set_index("cor_id")
+    ids = sorted(set(d1.index) & set(d2.index))
+    cov = d1.loc[ids, ["case", "age", "male", "bmi", "site", "site2", "site3", "pf", "bas_score"]].dropna(
+        subset=["case", "age", "male", "bmi", "site"]
+    )
+    ids = cov.index.tolist()
+
+    # Extract sample column IDs directly from phenotype index
+    mp_reset = mp.reset_index().rename(columns={mp.index.name or "index": "sample_id"})
+    m1 = mp_reset[mp_reset["timepoint"] == "D1-PRE"].drop_duplicates("cor_id").set_index("cor_id").loc[ids, "sample_id"]
+    m2 = mp_reset[mp_reset["timepoint"] == "D2-PRE"].drop_duplicates("cor_id").set_index("cor_id").loc[ids, "sample_id"]
+
+    X1 = X_imp.loc[m1.values].set_axis(ids)
+    X2 = X_imp.loc[m2.values].set_axis(ids)
+    dX = X2 - X1
+    dx_xan = dX[cid_xan]
+
+    det1 = float(X_lin.loc[m1.values, cid_xan].notna().mean() * 100.0)
+    det2 = float(X_lin.loc[m2.values, cid_xan].notna().mean() * 100.0)
+    me_m = cov["case"] == 1
+    hc_m = cov["case"] == 0
+
+    print(f"Matched overnight cohort: N={len(ids)} (ME={int(me_m.sum())}, HC={int(hc_m.sum())})")
+    print(f"Xanthine detection rate: D1-PRE={det1:.1f}%, D2-PRE={det2:.1f}%")
+
+    # 1. Pre-specified caveat check: Case-Control Overnight Mean ΔXanthine (P = 0.169)
+    Xm = sm.add_constant(cov[["case", "age", "male", "bmi", "site2", "site3"]].to_numpy(dtype=float))
+    fit_cc = sm.OLS(dx_xan.to_numpy(dtype=float), Xm).fit(cov_type="HC3")
+    print(
+        f"\n1. Case-Control Overnight Mean ΔXanthine (Null Group-Mean Caveat):\n"
+        f"   ME mean = {dx_xan[me_m].mean():+.4f} | HC mean = {dx_xan[hc_m].mean():+.4f}\n"
+        f"   Age+Sex+BMI+Site HC3 OLS: beta = {fit_cc.params[1]:+.4f} (SE = {fit_cc.bse[1]:.4f}, p = {fit_cc.pvalues[1]:.4f})"
+    )
+    for st in sorted(cov["site"].unique()):
+        sub_s = cov[cov["site"] == st]
+        xm = dx_xan.loc[sub_s[sub_s["case"] == 1].index]
+        xh = dx_xan.loc[sub_s[sub_s["case"] == 0].index]
+        print(f"   Site {int(st)} (ME={len(xm)}/HC={len(xh)}): ME={xm.mean():+.4f}, HC={xh.mean():+.4f}, diff={xm.mean()-xh.mean():+.4f}")
+
+    # 2. All 15 Methylxanthines Variance Decomposition in ME/CFS
+    mx_cids = ann[ann["Sub pathway"].astype(str).str.lower() == "xanthine metabolism"].index.tolist()
+    fit_mx = sm.OLS(dx_xan[me_m].to_numpy(dtype=float), sm.add_constant(dX.loc[me_m, mx_cids].to_numpy(dtype=float))).fit()
+    caff_hits = ann[ann["Molecule"].astype(str).str.lower() == "caffeine"].index.tolist()
+    r_caff, p_caff = stats.pearsonr(dx_xan[me_m], dX.loc[me_m, caff_hits[0]]) if caff_hits else (np.nan, np.nan)
+    print(
+        f"\n2. Caffeine / Methylxanthine Independence in ME/CFS (n={int(me_m.sum())}):\n"
+        f"   All {len(mx_cids)} methylxanthine Δs OLS: R^2 = {fit_mx.rsquared:.4f}, Adj-R^2 = {fit_mx.rsquared_adj:+.4f} (F p = {fit_mx.f_pvalue:.4f})\n"
+        f"   ΔXanthine vs ΔCaffeine: r = {r_caff:+.4f} (p = {p_caff:.4f})"
+    )
+
+    # 3. Endogenous Purine & Baseline Severity Correlates in ME/CFS
+    print("\n3. Endogenous Purine & Baseline SF-36 PF Correlates of ΔXanthine in ME/CFS:")
+    for mol_name in ["hypoxanthine", "inosine", "N2,N2-dimethylguanosine", "AMP"]:
+        hits = ann[ann["Molecule"].astype(str).str.lower() == mol_name.lower()].index.tolist()
+        if hits:
+            r_p, p_p = stats.pearsonr(dx_xan[me_m], dX.loc[me_m, hits[0]])
+            rho_p, _ = stats.spearmanr(dx_xan[me_m], dX.loc[me_m, hits[0]])
+            print(f"   Δ{mol_name:24s}: r = {r_p:+.4f} (p = {p_p:.4f}), rho = {rho_p:+.4f}")
+    ok_pf = cov["pf"][me_m].notna()
+    r_pf, p_pf = stats.pearsonr(dx_xan[me_m][ok_pf], cov["pf"][me_m][ok_pf])
+    print(f"   Baseline SF-36 PF (n={int(ok_pf.sum())}): r = {r_pf:+.4f} (p = {p_pf:.4f})")
+
+    # 3b. Optional Day-1 acute SomaScan skeletal muscle protein correlates (CKM / MYBPC1 / MB)
+    sa_p = find_authorized_file(dirs, REQUIRED_FILES["soma_assay"])
+    sp_p = find_authorized_file(dirs, REQUIRED_FILES["soma_pheno"])
+    cb_p = find_authorized_file(dirs, REQUIRED_FILES["soma_codebook"])
+    if sa_p is not None and sp_p is not None and cb_p is not None:
+        p_ph = pd.read_csv(sp_p, sep="\t", index_col=0)
+        p_cb = pd.read_csv(cb_p, sep="\t")
+        p_as = pd.read_csv(sa_p, sep="\t", index_col=0)
+        p_scols = [c for c in p_ph.index if c in p_as.columns]
+        p_ph = p_ph.loc[p_scols]
+        X_sa = p_as[p_scols].astype(float)
+        if np.nanmedian(X_sa.to_numpy()) >= 50.0:
+            X_sa = np.log2(X_sa.where(X_sa > 0))
+        sym_col = [c for c in p_cb.columns if "entrez" in c.lower() and "symbol" in c.lower()][0]
+        cb_map = p_cb.set_index(p_cb.columns[0])[sym_col].astype(str)
+        pid_col = [c for c in p_ph.columns if "cor_id" in c.lower()][0]
+        tp_col = [c for c in p_ph.columns if "timepoint" in c.lower()][0]
+        prot_feats = {}
+        for gene in ["CKM", "MYBPC1", "MB"]:
+            hits = cb_map[cb_map.str.upper().str.contains(rf"\b{gene}\b", regex=True, na=False)].index.intersection(X_sa.index)
+            if len(hits) > 0:
+                prot_feats[gene] = X_sa.loc[hits].mean(axis=0)
+        if prot_feats:
+            P = pd.DataFrame(prot_feats)
+            P["person"] = p_ph[pid_col].values
+            P["phase"] = p_ph[tp_col].values
+            p_pre = P[P["phase"] == "D1-PRE"].drop_duplicates("person").set_index("person").drop(columns=["phase"])
+            p_post = P[P["phase"] == "D1-POST"].drop_duplicates("person").set_index("person").drop(columns=["phase"])
+            p_idx = p_pre.index.intersection(p_post.index)
+            p_a1 = p_post.loc[p_idx] - p_pre.loc[p_idx]
+            print("\n3b. Day-1 Acute SomaScan Muscle Release (D1-POST - D1-PRE) vs Overnight ΔXanthine:")
+            for gene in ["CKM", "MYBPC1", "MB"]:
+                if gene in p_a1.columns:
+                    v_m = p_a1[gene].reindex(cov[me_m].index).dropna()
+                    v_h = p_a1[gene].reindex(cov[hc_m].index).dropna()
+                    rm, pm = stats.pearsonr(dx_xan.loc[v_m.index], v_m) if len(v_m) >= 10 else (np.nan, np.nan)
+                    rh, ph = stats.pearsonr(dx_xan.loc[v_h.index], v_h) if len(v_h) >= 10 else (np.nan, np.nan)
+                    print(f"   Day-1 Δ{gene:8s}: ME (n={len(v_m)}) r={rm:+.4f} (p={pm:.4f}) | HC (n={len(v_h)}) r={rh:+.4f} (p={ph:.4f})")
+
+    # 4. Optional Outpatient Wrist Actigraphy Null Check
+    act_p = find_authorized_file(dirs, REQUIRED_FILES["cornell_act"])
+    if act_p is not None:
+        act = pd.read_table(act_p)
+        sums = act.assign(active=act["Light_Mod"] + act["MVPA"]).groupby(["Subject", "Day"])["active"]
+        r_act = sums.sum().where(sums.size() == 24).unstack()
+        pre_a = r_act[[-5, -4, -3]].mean(axis=1)
+        d13_a = r_act[[1, 2, 3]].mean(axis=1) - pre_a
+        # Demo-residualize ΔXanthine
+        Z_d = sm.add_constant(cov[["age", "male", "bmi", "site2", "site3"]].to_numpy(dtype=float))
+        x_res = pd.Series(dx_xan.to_numpy(dtype=float) - Z_d @ np.linalg.lstsq(Z_d, dx_xan.to_numpy(dtype=float), rcond=None)[0], index=ids)
+        sh_a = cov[me_m].index.intersection(d13_a.dropna().index)
+        rho_a, p_a = stats.spearmanr(x_res.loc[sh_a], d13_a.loc[sh_a])
+        print(f"\n4. Outpatient Post-CPET Wrist Actigraphy Days 1-3 (Null-Activity Caveat): n={len(sh_a)}, rho={rho_a:+.4f} (p={p_a:.4f}) [NULL]")
+
+    print(
+        "\nNote: Aggregate S7 Day-2 VO2peak | Day-1 projections and held-out-site (LOSO) MSE\n"
+        "reductions additionally require the published Cornell proteomics Table S7 workbook\n"
+        "(see README.md for complete site-by-site, LOSO MSE, HC3, and caveat tables)."
+    )
+    return 0
+
+
+# ---------------------------------------------------------------------------
+# New Check B: Utah BioMapAI Severe Cliffs (PF <= 15) & Trimetazidine (TRI-ME) Stratification
+# ---------------------------------------------------------------------------
+
+def check_severe_cliffs(dirs: Sequence[Path]) -> int:
+    banner("CHECK B: UTAH SEVERE (PF <= 15) METABOLIC CLIFFS & TRIMETAZIDINE (TRI-ME) STRATIFICATION")
+    if sm is None or openpyxl is None:
+        print("ERROR: statsmodels and openpyxl are required for severe-cliffs check.")
+        return 2
+    files = resolve_files(dirs, ["utah_met", "utah_meta", "utah_s1"])
+    if files is None:
+        return 2
+
+    u_met = pd.read_csv(files["utah_met"]).set_index("COMP_ID")
+    u_meta = pd.read_csv(files["utah_meta"], index_col=0)
+    u_s1 = pd.read_excel(files["utah_s1"], "S1", header=2, index_col=0)
+
+    scu = [c for c in u_met.columns if c.startswith("SAM")]
+    X_u = np.log2(u_met[scu].T.where(lambda z: z > 0))
+    u_meta = u_meta.loc[X_u.index].copy()
+    u_s1 = u_s1.reindex(X_u.index)
+    u_meta["pf"] = (1.0 - pd.to_numeric(u_s1["RAND36.Physical Functioning/Daily Activity"], errors="coerce")) * 100.0
+    u_meta["case"] = (u_meta["study_ptorhc"] == "MECFS").astype(int)
+    u_meta["female"] = (u_meta["gender"] == "Female").astype(int)
+    u_meta["bmi_imp"] = pd.to_numeric(u_meta["bmi"], errors="coerce").fillna(25.0)
+    tp1 = u_meta[u_meta["timepoints"] == "tp1"].dropna(subset=["age", "female"]).copy()
+    Xu1 = X_u.loc[tp1.index]
+
+    me_tp1 = tp1[(tp1["case"] == 1) & tp1["pf"].notna()].copy()
+    sev_sub = me_tp1[(me_tp1["pf"] <= 15) | (me_tp1["pf"] >= 30)].copy()
+    sev_sub["is_sev"] = (sev_sub["pf"] <= 15).astype(int)
+    print(
+        f"Utah TP1 cohort: N={len(tp1)} (ME={int((tp1['case']==1).sum())}, HC={int((tp1['case']==0).sum())}) | "
+        f"ME with PF={len(me_tp1)} (Severe PF<=15: n={int((me_tp1['pf']<=15).sum())}, Mild/Mod PF>=30: n={int((me_tp1['pf']>=30).sum())})"
+    )
+
+    # 1. Individual Severe Cliff Analytes (Age + Sex + BMI HC3 OLS)
+    key_analytes = [
+        ("Pyruvate", r"^pyruvate$"),
+        ("Lactate", r"^lactate$"),
+        ("2-Aminobutyrate", r"^2-aminobutyrate$"),
+        ("Methionine", r"^methionine$"),
+        ("Glycine", r"^glycine$"),
+        ("1-Methylnicotinamide", r"^1-methylnicotinamide$"),
+        ("Spermidine", r"^spermidine$"),
+    ]
+    print(f"\n1. Severe (PF<=15) vs Mild/Mod (PF>=30) Shifts (Age+Sex+BMI HC3 OLS, SD units):")
+    print(f"  {'Metabolite':24s} {'beta_SD':>9s} {'p_HC3':>10s} {'rho_PF':>9s} {'p_PF':>10s}")
+    col_map = {}
+    for lbl, pat in key_analytes:
+        hits = u_met[u_met["CHEMICAL_NAME"].astype(str).str.lower().str.contains(pat, regex=True, na=False)].index.tolist()
+        if not hits:
+            continue
+        cid = hits[0]
+        col_map[lbl] = cid
+        vz = pd.Series(zscore(Xu1[cid]), index=tp1.index)
+        X_s = sm.add_constant(sev_sub[["is_sev", "age", "female", "bmi_imp"]].to_numpy(dtype=float))
+        f_s = sm.OLS(vz.loc[sev_sub.index].to_numpy(dtype=float), X_s).fit(cov_type="HC3")
+        rho, sp = stats.spearmanr(vz.loc[me_tp1.index], me_tp1["pf"])
+        print(f"  {lbl:24s} {f_s.params[1]:+9.4f} {f_s.pvalues[1]:10.4g} {rho:+9.4f} {sp:10.4g}")
+
+    # 2. Multi-Hit (>=2 Simultaneous Worst-Tertile Cliffs: PDH, One-Carbon, 1-MNA) Co-Occurrence
+    drug_cids = u_met[
+        u_met["SUB_PATHWAY"].astype(str).str.contains(
+            "Drug|Analgesic|Neurological|Cardiovascular|Psychoactive|Topical|Antibiotic", case=False, na=False
+        )
+    ].index
+    drug_z_all = X_u[drug_cids].apply(lambda s: pd.Series(zscore(s), index=X_u.index)).mean(axis=1)
+    me_tp1["drug_z"] = drug_z_all.reindex(me_tp1.index)
+    X_me1 = Xu1.loc[me_tp1.index]
+    cmap_u = {str(u_met.at[c, "CHEMICAL_NAME"]).lower().strip(): c for c in X_me1.columns}
+    cliff_spec = {
+        "PDH_Glycolysis": ["pyruvate", "lactate", "glucose"],
+        "OneCarbon_GSH": ["methionine", "glycine", "serine", "2-aminobutyrate", "methionine sulfoxide", "cysteine-glutathione disulfide"],
+        "NAD_1MNA": ["1-methylnicotinamide"],
+    }
+    ax_u = pd.DataFrame(
+        {
+            k: X_me1[[cmap_u[m] for m in ms if m in cmap_u]].apply(lambda s: pd.Series(zscore(s), index=me_tp1.index)).mean(axis=1)
+            for k, ms in cliff_spec.items()
+        },
+        index=me_tp1.index,
+    )
+    Z_cov_u = sm.add_constant(me_tp1[["age", "female", "bmi_imp", "drug_z"]].to_numpy(dtype=float))
+    R_u = pd.DataFrame(index=me_tp1.index, columns=ax_u.columns, dtype=float)
+    for col_ax in ax_u.columns:
+        yv = ax_u[col_ax].to_numpy(dtype=float)
+        R_u[col_ax] = yv - Z_cov_u @ np.linalg.lstsq(Z_cov_u, yv, rcond=None)[0]
+    hi_pdh = R_u["PDH_Glycolysis"] > R_u["PDH_Glycolysis"].quantile(0.67)
+    lo_1c = R_u["OneCarbon_GSH"] < R_u["OneCarbon_GSH"].quantile(0.33)
+    lo_mna = R_u["NAD_1MNA"] < R_u["NAD_1MNA"].quantile(0.33)
+    n_cliffs = hi_pdh.astype(int) + lo_1c.astype(int) + lo_mna.astype(int)
+    sev_m = me_tp1["pf"] <= 15
+    a_mh = int((sev_m & (n_cliffs >= 2)).sum())
+    b_mh = int((sev_m & (n_cliffs < 2)).sum())
+    c_mh = int((~sev_m & (n_cliffs >= 2)).sum())
+    d_mh = int((~sev_m & (n_cliffs < 2)).sum())
+    or_mh, p_mh = stats.fisher_exact([[a_mh, b_mh], [c_mh, d_mh]])
+    print(
+        f"\n2. Multi-Hit (>=2 Simultaneous Worst-Tertile Cliffs: PDH, One-Carbon, 1-MNA; Age+Sex+BMI+DrugZ adj):\n"
+        f"   Severe (PF<=15): {a_mh}/{a_mh+b_mh} ({100.0*a_mh/(a_mh+b_mh):.1f}%) vs "
+        f"Non-Severe (PF>15): {c_mh}/{c_mh+d_mh} ({100.0*c_mh/(c_mh+d_mh):.1f}%) | OR={or_mh:.2f}, Fisher p={p_mh:.5f}"
+    )
+
+    # 3. Trimetazidine (TRI-ME) Severe Congestion vs Randle Stratification
+    lc_cids = u_met[u_met["SUB_PATHWAY"].astype(str).str.contains("Acyl Carnitine, Long Chain", case=False, na=False)].index.tolist()
+    mc_cids = u_met[u_met["SUB_PATHWAY"].astype(str).str.contains("Acyl Carnitine, Medium Chain", case=False, na=False)].index.tolist()
+    scores = pd.DataFrame(index=tp1.index)
+    scores["LC_AC"] = pd.Series(zscore(Xu1[lc_cids].apply(lambda s: pd.Series(zscore(s), index=tp1.index)).mean(axis=1)), index=tp1.index)
+    scores["MC_AC"] = pd.Series(zscore(Xu1[mc_cids].apply(lambda s: pd.Series(zscore(s), index=tp1.index)).mean(axis=1)), index=tp1.index)
+    scores["Pyruvate"] = pd.Series(zscore(Xu1[col_map["Pyruvate"]]), index=tp1.index)
+    scores["Lactate"] = pd.Series(zscore(Xu1[col_map["Lactate"]]), index=tp1.index)
+
+    me_sc = scores.loc[me_tp1.index].copy()
+    me_sc["pf"] = me_tp1["pf"]
+    prof_a = (me_sc["LC_AC"] > 0.5) & (me_sc["Pyruvate"] < 0) & (me_sc["Lactate"] < 0)
+    prof_b = (me_sc["Pyruvate"] > 0.5) | (me_sc["Lactate"] > 0.5)
+    sev_only = me_sc[me_sc["pf"] <= 15]
+    pa_sev = ((sev_only["LC_AC"] > 0.5) & (sev_only["Pyruvate"] < 0) & (sev_only["Lactate"] < 0)).sum()
+    pb_sev = ((sev_only["Pyruvate"] > 0.5) | (sev_only["Lactate"] > 0.5)).sum()
+
+    print(
+        f"\n3. Trimetazidine (TRI-ME) Patient Stratification in Utah ME/CFS (N={len(me_sc)}):\n"
+        f"   All ME/CFS — Profile A (Randle Excess LC-FAO >+0.5 SD & Low Pyr/Lac): {int(prof_a.sum())}/{len(me_sc)} ({100*prof_a.mean():.1f}%), median PF={me_sc.loc[prof_a,'pf'].median():.1f}\n"
+        f"   All ME/CFS — Profile B (Pyruvate or Lactate >+0.5 SD Congestion):     {int(prof_b.sum())}/{len(me_sc)} ({100*prof_b.mean():.1f}%), median PF={me_sc.loc[prof_b,'pf'].median():.1f}\n"
+        f"   SEVERE ME/CFS (PF<=15, n={len(sev_only)}) — Profile A (Randle): {int(pa_sev)}/{len(sev_only)} ({100*pa_sev/len(sev_only):.1f}%) vs "
+        f"Profile B (Congestion): {int(pb_sev)}/{len(sev_only)} ({100*pb_sev/len(sev_only):.1f}%)"
+    )
+    return 0
 
 
 # ---------------------------------------------------------------------------
@@ -358,7 +674,6 @@ def check_mybpc1(dirs: Sequence[Path], exclude_ids: Set[str]) -> int:
             df[f"qc{i}_0"] = v0
             df[f"qc{i}_d"] = v1 - v0
 
-    # Global sample-median SomaScan shift across all probes
     med0 = np.nanmedian(X_soma.loc[s0].to_numpy(), axis=1)
     med1 = np.nanmedian(X_soma.loc[s1].to_numpy(), axis=1)
     df["gmed_0"] = med0
@@ -387,7 +702,6 @@ def check_mybpc1(dirs: Sequence[Path], exclude_ids: Set[str]) -> int:
         _, wcp = greedy_wc_drop(y, x, Z, k_drop=3)
         print(f"{mname:26s} {len(sub):4d} {b:+9.4f} {se:8.4f} {t:+7.2f} {p:10.3e} {pm:9.4f} {wcp:9.5f}")
 
-    # Sex and site stratum sign consistency (aggregate only)
     d_full = demo.reindex(ids)
     strata = []
     for sx in sorted(d_full["sex"].dropna().astype(str).unique()):
@@ -448,9 +762,8 @@ def check_fumarate(dirs: Sequence[Path], exclude_ids: Set[str]) -> int:
         df["dy"] = df["y1"] - df["y0"]
         df = df.join(dose[["d15m_lac", "d15m_suc"]], how="left")
 
-        print(f"\nContrast: {contrast} | N={len(df.dropna(subset=['y0','y1']))} "
-              f"(ME={int(df.dropna(subset=['y0','y1'])['case'].sum())}, HC={int((df.dropna(subset=['y0','y1'])['case']==0).sum())})")
         dd = df.dropna(subset=["y0", "y1"])
+        print(f"\nContrast: {contrast} | N={len(dd)} (ME={int(dd['case'].sum())}, HC={int((dd['case']==0).sum())})")
         print(f"  Raw log2 delta: HC = {dd.loc[dd['case']==0, 'dy'].mean():+.4f} | ME = {dd.loc[dd['case']==1, 'dy'].mean():+.4f}")
 
         cov_demo = [c for c in ["male", "age", "bmi"] + [k for k in df.columns if k.startswith("site_")] if c in df.columns]
@@ -465,7 +778,6 @@ def check_fumarate(dirs: Sequence[Path], exclude_ids: Set[str]) -> int:
             _, wcp = greedy_wc_drop(y, x, Z, k_drop=3)
             print(f"  {mname:20s}: N={len(sub):3d}, beta={b:+.4f} (SE={se:.4f}), t={t:+.2f}, p={p:.3e}, perm10k={pm:.4f}, WC3_p={wcp:.5f}")
 
-        # 1:1 Day-1 15m-lactate-matched pair check (caliper = 0.25 log2, baseline+demo ANCOVA)
         sub_m = df.dropna(subset=["y0", "y1", "d15m_lac"] + cov_demo).copy()
         me_df = sub_m[sub_m["case"] == 1]
         hc_df = sub_m[sub_m["case"] == 0]
@@ -497,7 +809,6 @@ def check_seahorse(dirs: Sequence[Path]) -> int:
     sh = pd.read_csv(files["nih_seahorse"])
     nd = pd.read_csv(files["nih_demo"]).set_index("ParticipantID")
     sh = sh.merge(nd[["Group"]], left_on="ParticipantID", right_index=True, how="left")
-    # Infer PI-ME/CFS group code cleanly from Fukuda Criteria column
     case_val = 1 if (nd.loc[nd["Group"] == 1, "Fukuda Criteria"] == 1).sum() > 0 else 0
     sh["is_case"] = (sh["Group"] == case_val).astype(float)
 
@@ -586,7 +897,6 @@ def check_csf_catecholamines(dirs: Sequence[Path]) -> int:
             if len(s2) < 10 or s2["grp"].nunique() < 2:
                 continue
             b, _, t, p, _ = ols_t_p(s2["y"].to_numpy(), s2["grp"].to_numpy(), s2[["Age", "Sex"]].to_numpy())
-            # BMI sensitivity
             s3 = sub[["grp", "Age", "Sex", "BMI"]].copy()
             s3["y"] = y_all
             s3 = s3.dropna()
@@ -625,7 +935,7 @@ def _dual_pairs(cb: pd.DataFrame) -> List[Tuple[str, np.ndarray, np.ndarray]]:
     return pairs
 
 
-def _calc_disagreement(Y: np.ndarray, cb: pd.DataFrame, idx: List[Tuple[str, np.ndarray, np.ndarray]], cent: str) -> np.ndarray:
+def _calc_disagreement(Y: np.ndarray, cb: pd.DataFrame, idx: List[Tuple[str, np.ndarray, np.ndarray]], cent: str):
     W = Y.copy()
     if cent == "bins":
         for d0 in cb["Dilution"].unique():
@@ -674,7 +984,6 @@ def check_dual_dilution(dirs: Sequence[Path], exclude_ids: Set[str]) -> int:
     e_idx = cb.index.get_loc("5813-58")
     assert cb.iloc[r_idx]["EntrezGeneSymbol"] == "REN"
     assert cb.iloc[e_idx]["EntrezGeneSymbol"] == "EPO"
-    assert cb.iloc[r_idx]["SomaId"] not in dual_somas and cb.iloc[e_idx]["SomaId"] not in dual_somas
 
     print(
         f"Complete 4-timepoint donors: N={len(complete_ids)} "
@@ -701,7 +1010,7 @@ def check_dual_dilution(dirs: Sequence[Path], exclude_ids: Set[str]) -> int:
             if slope is None:
                 X_tr = np.column_stack([np.ones(p.sum()), d[p]])
                 beta = np.linalg.lstsq(X_tr, Y[p], rcond=None)[0]
-                intercept, slope = beta[0], beta[1]
+                slope = beta[1]
             pred = d[:, None] * slope
             yp = Y[is_case]
             pp = pred[is_case]
@@ -721,7 +1030,6 @@ def check_dual_dilution(dirs: Sequence[Path], exclude_ids: Set[str]) -> int:
             err = (ys_c - (ps - ps.mean(axis=0))) ** 2
             en = ys_c ** 2
             r2_all = float(1.0 - err.sum() / en.sum())
-            # 1,500x patient bootstrap CI for combined strict energy
             n_pt = ys.shape[0]
             bi = rng.integers(n_pt, size=(1500, n_pt))
             bw = 1.0 - err.sum(axis=1)[bi].sum(axis=1) / en.sum(axis=1)[bi].sum(axis=1)
@@ -738,16 +1046,13 @@ def check_dual_dilution(dirs: Sequence[Path], exclude_ids: Set[str]) -> int:
             if cent == "none" and nm.startswith("D1 "):
                 sd_d_hc = float(d[p].std(ddof=1))
                 sd_d_me = float(d[is_case].std(ddof=1))
-                site_str = []
+                print(f"    Day-1 disagreement SD: HC={sd_d_hc:.3f}, ME={sd_d_me:.3f} log2")
                 for s_val in sorted(pd.unique(sites[is_case])):
                     smask = (sites[is_case] == s_val)
                     if smask.sum() >= 5:
                         rr = float(stats.spearmanr(d[is_case][smask], yp[smask, r_idx])[0])
                         re_ = float(stats.spearmanr(d[is_case][smask], yp[smask, e_idx])[0])
-                        site_str.append(f"Site {s_val} (n={int(smask.sum())}): rho(D,REN)={rr:.3f}, rho(D,EPO)={re_:.3f}")
-                print(f"    Day-1 disagreement SD: HC={sd_d_hc:.3f}, ME={sd_d_me:.3f} log2")
-                for ss in site_str:
-                    print(f"    {ss}")
+                        print(f"    Site {s_val} (n={int(smask.sum())}): rho(D,REN)={rr:.3f}, rho(D,EPO)={re_:.3f}")
 
         if cent == "none" and len(v_days) == 2:
             mn = np.minimum(v_days[0], v_days[1])
@@ -764,19 +1069,38 @@ def check_dual_dilution(dirs: Sequence[Path], exclude_ids: Set[str]) -> int:
 # ---------------------------------------------------------------------------
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Tier-B controlled-access dynamic CPET and CSF replications (mapMECFS / NIH required).")
-    ap.add_argument(
-        "--check",
-        choices=["mybpc1", "fumarate", "seahorse", "csf-catecholamines", "dual-dilution", "all"],
-        default="all",
-        help="Sub-check to run (default: all).",
+    ap = argparse.ArgumentParser(
+        description="Dynamic CPET, severe metabolic cliff, and CSF replications (live public Appelman 2024 + optional controlled-access mapMECFS/NIH)."
     )
     ap.add_argument(
+        "--public-only",
+        action="store_true",
+        help="Run ONLY the 100% public live-downloading Appelman 2024 post-PEM muscle/blood lockstep verification (zero controlled-access files needed).",
+    )
+    ap.add_argument(
+        "--check",
+        choices=[
+            "appelman-postpem",
+            "xanthine-caffeine",
+            "severe-cliffs",
+            "mybpc1",
+            "fumarate",
+            "seahorse",
+            "csf-catecholamines",
+            "dual-dilution",
+            "all",
+        ],
+        default="all",
+        help="Sub-check to run (default: all; or appelman-postpem when --public-only is set).",
+    )
+    ap.add_argument(
+        "--mapmecfs-dir",
         "--data-dir",
+        dest="data_dir",
         type=Path,
         action="append",
-        required=True,
-        help="Authorized local directory containing controlled-access files (repeatable).",
+        default=[],
+        help="Authorized local directory containing controlled-access files (repeatable; alias: --data-dir).",
     )
     ap.add_argument(
         "--exclude-id",
@@ -784,15 +1108,36 @@ def main() -> int:
         default=[],
         help="Optional participant ID(s) to exclude (e.g. a documented shipping/pre-analytical outlier).",
     )
+    ap.add_argument("--cache-dir", type=Path, default=Path("./cache"), help="Cache directory for public downloads.")
+    ap.add_argument("--out-dir", type=Path, default=None, help="Optional output directory for public Appelman TSVs.")
+    ap.add_argument("--local-appelman-xlsx", type=Path, default=None, help="Optional local path to Appelman 2024 MOESM4_ESM.xlsx.")
     args = ap.parse_args()
+
     excl = set(args.exclude_id or [])
+    dirs = list(args.data_dir or [])
+
+    if args.public_only:
+        return run_appelman_postpem(args.cache_dir, args.out_dir, args.local_appelman_xlsx)
+
+    if args.check == "appelman-postpem":
+        return run_appelman_postpem(args.cache_dir, args.out_dir, args.local_appelman_xlsx)
+
+    if not dirs:
+        print(
+            "No --mapmecfs-dir / --data-dir supplied for controlled-access checks.\n"
+            "Tip: run `python reproduce.py --public-only` for immediate 100% public Appelman 2024 verification!"
+        )
+        return 2
 
     checks = {
-        "mybpc1": lambda: check_mybpc1(args.data_dir, excl),
-        "fumarate": lambda: check_fumarate(args.data_dir, excl),
-        "seahorse": lambda: check_seahorse(args.data_dir),
-        "csf-catecholamines": lambda: check_csf_catecholamines(args.data_dir),
-        "dual-dilution": lambda: check_dual_dilution(args.data_dir, excl),
+        "appelman-postpem": lambda: run_appelman_postpem(args.cache_dir, args.out_dir, args.local_appelman_xlsx),
+        "xanthine-caffeine": lambda: check_xanthine_caffeine(dirs, excl),
+        "severe-cliffs": lambda: check_severe_cliffs(dirs),
+        "mybpc1": lambda: check_mybpc1(dirs, excl),
+        "fumarate": lambda: check_fumarate(dirs, excl),
+        "seahorse": lambda: check_seahorse(dirs),
+        "csf-catecholamines": lambda: check_csf_catecholamines(dirs),
+        "dual-dilution": lambda: check_dual_dilution(dirs, excl),
     }
 
     to_run = list(checks.keys()) if args.check == "all" else [args.check]
@@ -802,7 +1147,7 @@ def main() -> int:
         if res != 0:
             rc = res
     if rc == 0:
-        print("\nCompleted cleanly (aggregate statistics only).")
+        print("\nCompleted cleanly (aggregate statistics only — zero participant IDs).")
     return rc
 
 

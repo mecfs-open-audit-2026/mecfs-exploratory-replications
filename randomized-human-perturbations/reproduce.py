@@ -359,9 +359,10 @@ def _siltuximab_frame(book_path: Path):
     panel = out.groupby([a[id_col], a["day"]]).mean().unstack()
     arm_ser = a.groupby(id_col)["z"].first()
 
-    # Clinical labs
-    clin = _sheet("Clinical (Primary)")
-    clin = clin[clin.CNTO_Study_Arm.isin(arms)].set_index(id_col)
+    # Clinical labs (including Cycle 1 & Cycle 4 IgA, IgM, IgG, and baseline steroid use)
+    clin_raw = _sheet("Clinical (Primary)")
+    clin_sub = clin_raw[clin_raw.CNTO_Study_Arm.isin(arms)].copy()
+    clin = clin_sub.set_index(id_col)
     for k, cols in [
         ("CRP", ["CRP_Cycle_1_Day_1_Derived", "CRP_Cycle_1_Day_8", "CRP_Cycle_4_Day_1"]),
         ("albumin_clin", ["Albumin_Cycle_1_Day_1", None, "Albumin_Cycle_4_Day_1"]),
@@ -371,8 +372,31 @@ def _siltuximab_frame(book_path: Path):
                 continue
             u = pd.to_numeric(clin[c].where(clin[c] != "NA"), errors="coerce")
             panel[(k, d)] = u.groupby(level=0).mean().reindex(arm_ser.index)
+
+    # One clinical record per participant for Cycle-4 clinical IgA/IgM/IgG ANCOVA
+    ig_col_map = {
+        "Immunoglobulin_A_Cycle_1_Day_1": "IgA0",
+        "Immunoglobulin_A_Cycle_4_Day_1": "IgA1",
+        "Immunoglobulin_M_Cycle_1_Day_1": "IgM0",
+        "Immunoglobulin_M_Cycle_4_Day_1": "IgM1",
+        "Immunoglobulin_G_Cycle_1_Day1": "IgG0",
+        "Immunoglobulin_G_Cycle_4_Day1": "IgG1",
+    }
+    clin_dedup = clin_sub.drop_duplicates(id_col).set_index(id_col)
+    clin_ig = pd.DataFrame(index=clin_dedup.index)
+    clin_ig["z"] = clin_dedup["CNTO_Study_Arm"].map(arms).astype(float)
+    if "Corticosteroids_Baseline" in clin_dedup.columns:
+        clin_ig["steroid"] = pd.to_numeric(
+            clin_dedup["Corticosteroids_Baseline"].where(clin_dedup["Corticosteroids_Baseline"] != "NA"),
+            errors="coerce",
+        ).fillna(-1).astype(int)
+    else:
+        clin_ig["steroid"] = 0
+    for src_c, dst_c in ig_col_map.items():
+        if src_c in clin_dedup.columns:
+            clin_ig[dst_c] = pd.to_numeric(clin_dedup[src_c].where(clin_dedup[src_c] != "NA"), errors="coerce")
     wb.close()
-    return panel, arm_ser, keys, ix, a, id_col
+    return panel, arm_ser, keys, ix, a, id_col, clin_ig
 
 
 def check_siltuximab(
@@ -390,7 +414,7 @@ def check_siltuximab(
         print("  SKIPPED: pass --siltuximab-file <source.xlsx> or --data-dir <dir> --download (Zenodo 7010937).")
         return False
 
-    panel, g, keys, ix, raw_a, id_col = _siltuximab_frame(sp)
+    panel, g, keys, ix, raw_a, id_col, clin_ig = _siltuximab_frame(sp)
     labels = {"4996-66": "HRG (4996-66)", "5412-53": "CD27 (5412-53)", "5242-37": "MAP2K4 (5242-37)"}
     print(f"  Participants with JRD-16 assignment: drug={int((g == 1).sum())}, placebo={int((g == 0).sum())}")
     print("  Baseline-adjusted ANCOVA (log2, HC3 SE; siltuximab minus placebo):")
@@ -426,6 +450,45 @@ def check_siltuximab(
         "responder-vs-nonresponder contrast requires those private/Tier-B clinical weights; "
         "only public unweighted siltuximab contrasts are computed here."
     )
+
+    # Cycle-4 Clinical IgA/IgM Ratio ANCOVA (baseline ratio + baseline steroid adjusted, HC3 SE, t df)
+    if {"IgA0", "IgA1", "IgM0", "IgM1"}.issubset(clin_ig.columns):
+        ig_p = clin_ig[clin_ig[["IgA0", "IgA1", "IgM0", "IgM1"]].gt(0).all(axis=1)].copy()
+        ig_p["ratio0"] = ig_p["IgA0"] / ig_p["IgM0"]
+        ig_p["ratio1"] = ig_p["IgA1"] / ig_p["IgM1"]
+        ig_p["both0"] = np.sqrt(ig_p["IgA0"] * ig_p["IgM0"])
+        ig_p["both1"] = np.sqrt(ig_p["IgA1"] * ig_p["IgM1"])
+        print("  Cycle-4 clinical immunoglobulin ANCOVA (log scale, baseline + steroid adjusted, HC3 SE):")
+        for lbl, c0, c1, frame in [
+            ("IgA/IgM ratio", "ratio0", "ratio1", ig_p),
+            ("IgA", "IgA0", "IgA1", ig_p),
+            ("IgM", "IgM0", "IgM1", ig_p),
+            ("GeomMean(IgA,IgM)", "both0", "both1", ig_p),
+            ("IgG", "IgG0", "IgG1", clin_ig),
+        ]:
+            if c0 not in frame.columns or c1 not in frame.columns:
+                continue
+            sub_ig = frame[frame[[c0, c1]].gt(0).all(axis=1)].copy()
+            Z_ig = np.column_stack([
+                np.ones(len(sub_ig)),
+                sub_ig["z"].to_numpy(float),
+                np.log(sub_ig[c0].to_numpy(float)),
+                (sub_ig["steroid"] == 1).to_numpy(float),
+            ])
+            if (sub_ig["steroid"] < 0).any():
+                Z_ig = np.column_stack([Z_ig, (sub_ig["steroid"] < 0).to_numpy(float)])
+            mdl_ig = sm.OLS(np.log(sub_ig[c1].to_numpy(float)), Z_ig).fit(cov_type="HC3", use_t=True)
+            ratio = float(np.exp(mdl_ig.params[1]))
+            ci_lo, ci_hi = float(np.exp(mdl_ig.conf_int()[1, 0])), float(np.exp(mdl_ig.conf_int()[1, 1]))
+            pct_red = (1.0 - ratio) * 100.0
+            pct_lo, pct_hi = (1.0 - ci_hi) * 100.0, (1.0 - ci_lo) * 100.0
+            n1_ig = int((sub_ig["z"] == 1).sum())
+            n0_ig = int((sub_ig["z"] == 0).sum())
+            print(
+                f"    {lbl:18s} (n={len(sub_ig):2d}: {n1_ig} drug vs {n0_ig} plc): "
+                f"ratio={ratio:.3f} [{ci_lo:.3f}, {ci_hi:.3f}] "
+                f"({-pct_red:+.1f}% [{pct_lo:.1f}% to {pct_hi:.1f}% lower]), p={mdl_ig.pvalues[1]:.4g}"
+            )
 
     # Optional COVACTA tocilizumab overlap (100% public)
     cp = covacta_file or (data_dir / "siltuximab" / "mmc2.csv" if data_dir else None)

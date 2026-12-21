@@ -684,7 +684,7 @@ def main():
     for name, ok in ran:
         print(f"  {name:10s}: {'OK' if ok else 'SKIPPED'}")
     if not any(ok for _, ok in ran):
-        raise SystemExit(1)
+        raise SystemExit(2)
 
 
 if __name__ == "__main__":

@@ -12,7 +12,7 @@
 
 ### 1. Falsification of `WASF3` / Unconventional `XBP1s` (26-nt) / ER-Stress in Resting ME/CFS Muscle (`GSE245661`)
 - **Direct raw-read 26-nt `XBP1s` excision (`CCGGGTCTGCTGAGTCCG|CAGCAGGTGCAGGCCCAG`):** **Lower** (not higher) in PI-ME/CFS muscle — **`2.51%` (`6/239`) vs `3.66%` (`7/191`) in HV** (`OR = 0.677, Fisher p = 0.576`; sample Welch `p = 0.697`).
-- **`WASF3` is a fast Type II fiber confound (live NCBI GEO `GSE245661` counts):** `WASF3` correlates strongly negatively with Type I oxidative fiber fraction (`MYH7 / [MYH7+MYH2+MYH1]`: **`Spearman rho = -0.637, p = 0.000618`**). Naive unadjusted `WASF3` (`+0.203, p = 0.242`) collapses completely to **`+0.017 (p = 0.890)`** upon `MYH7 + MYH2 + MYH1` adjustment (raw junction RPM `-0.074, p = 0.503`).
+- **`WASF3` is a fast Type II fiber confound (live NCBI GEO `GSE245661` counts):** `WASF3` correlates strongly negatively with Type I oxidative fiber fraction (`MYH7 / [MYH7+MYH2+MYH1]`: **`Spearman rho = -0.637, p = 0.000618`**). Naive unadjusted `WASF3` (`+0.203, p = 0.242`) attenuates to null (`+0.017, p = 0.890`) upon `MYH7 + MYH2 + MYH1` adjustment (raw junction RPM `-0.074, p = 0.503`).
 - **`HSPA5` (BiP / ER chaperone):** Significantly **LOWER** in NIH PI-ME/CFS muscle (**`-0.163 log2, Welch p = 0.0084`**; raw junction `-0.281, p = 0.0629`), directly refuting elevated resting muscle ER stress.
 
 ### 2. `UGP2` Muscle-II (`508-aa`, Promoter P2) Collapse, Cis-Disentanglement, `#1/139` Rank & 10-Cohort Specificity

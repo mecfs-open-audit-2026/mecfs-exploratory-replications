@@ -1,0 +1,145 @@
+analysis_block	pair	x	y	stratum	n	r_pearson	p_pearson	rho_spearman	r_partial	p_ols	p_hc3	p_perm	cov_between_pct
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSI_vs_EEfRT	psi_ugp2_long_3iso	Eefrt_Prop_Hard	All_Unadj	22	0.233	0.2966631483022507	0.273	0.233	0.2966631483022509		0.3119	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSI_vs_EEfRT	psi_ugp2_long_3iso	Eefrt_Prop_Hard	All_AdjCase	22	0.233	0.2966631483022507	0.273	-0.1879	0.4145778646937296		0.4115	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSI_vs_EEfRT	psi_ugp2_long_3iso	Eefrt_Prop_Hard	All_AdjCaseAgeSex	22	0.233	0.2966631483022507	0.273	-0.2204	0.3645912892487733		0.3667	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSI_vs_EEfRT	psi_ugp2_long_3iso	Eefrt_Prop_Hard	All_AdjFull	22	0.233	0.2966631483022507	0.273	-0.3815	0.1308420966519751		0.1306	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSI_vs_EEfRT	psi_ugp2_long_3iso	Eefrt_Prop_Hard	All_AdjFiberCase	22	0.233	0.2966631483022507	0.273	-0.223	0.3737345855365303		0.3743	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSI_vs_EEfRT	psi_ugp2_long_3iso	Eefrt_Prop_Hard	ME_Only_Unadj	12	0.1921	0.5496727799595931	-0.028	0.1921	0.5496727799595931		0.5409	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSI_vs_EEfRT	psi_ugp2_long_3iso	Eefrt_Prop_Hard	HV_Only_Unadj	10	-0.3788	0.2803350050165643	-0.2736	-0.3788	0.2803350050165643		0.2689	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSI_vs_EEfRT	psi_ugp2_long_3iso	Eefrt_Prop_Hard	DrugFree_AdjCase	18	0.2713	0.2761397295945065	0.3669	-0.3489	0.1699001789507615		0.1724	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSI_vs_EEfRT	psi_ugp2_long_3iso	Eefrt_Prop_Hard	QCclean_AdjCase	17	0.1362	0.6021353793849716	0.2627	-0.2671	0.317272115530594		0.3177	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSIfull_vs_EEfRT	psi_ugp2_long_full	Eefrt_Prop_Hard	All_Unadj	22	0.2059	0.357951937052762	0.2459	0.2059	0.3579519370527624		0.3541	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSIfull_vs_EEfRT	psi_ugp2_long_full	Eefrt_Prop_Hard	All_AdjCase	22	0.2059	0.357951937052762	0.2459	-0.2161	0.3466986155960186		0.3317	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSIfull_vs_EEfRT	psi_ugp2_long_full	Eefrt_Prop_Hard	All_AdjCaseAgeSex	22	0.2059	0.357951937052762	0.2459	-0.2765	0.2517778323086769		0.2545	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSIfull_vs_EEfRT	psi_ugp2_long_full	Eefrt_Prop_Hard	All_AdjFull	22	0.2059	0.357951937052762	0.2459	-0.4452	0.0733335700300967		0.0712	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSIfull_vs_EEfRT	psi_ugp2_long_full	Eefrt_Prop_Hard	All_AdjFiberCase	22	0.2059	0.357951937052762	0.2459	-0.28	0.2604685446544751		0.2561	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSIfull_vs_EEfRT	psi_ugp2_long_full	Eefrt_Prop_Hard	ME_Only_Unadj	12	0.0391	0.903990473807342	-0.0877	0.0391	0.9039904738073418		0.899	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSIfull_vs_EEfRT	psi_ugp2_long_full	Eefrt_Prop_Hard	HV_Only_Unadj	10	-0.3604	0.3062273759451938	-0.3769	-0.3604	0.3062273759451938		0.3081	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSIfull_vs_EEfRT	psi_ugp2_long_full	Eefrt_Prop_Hard	DrugFree_AdjCase	18	0.2466	0.3239004130168441	0.334	-0.3841	0.12794125592717		0.1302	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSIfull_vs_EEfRT	psi_ugp2_long_full	Eefrt_Prop_Hard	QCclean_AdjCase	17	0.114	0.6630801943577517	0.2431	-0.2792	0.295036449758872		0.2839	
+DualCompartment_Orthogonality	PRIMARY_AltSTAR_UGP2_PSIfull_vs_EEfRT	star_psi_long_full	Eefrt_Prop_Hard	All_Unadj	22	0.1741	0.4384143132331027	0.2667	0.1741	0.4384143132331027		0.4455	
+DualCompartment_Orthogonality	PRIMARY_AltSTAR_UGP2_PSIfull_vs_EEfRT	star_psi_long_full	Eefrt_Prop_Hard	All_AdjCase	22	0.1741	0.4384143132331027	0.2667	-0.2244	0.3281514827852598		0.3171	
+DualCompartment_Orthogonality	PRIMARY_AltSTAR_UGP2_PSIfull_vs_EEfRT	star_psi_long_full	Eefrt_Prop_Hard	All_AdjCaseAgeSex	22	0.1741	0.4384143132331027	0.2667	-0.2787	0.2480034509475173		0.244	
+DualCompartment_Orthogonality	PRIMARY_AltSTAR_UGP2_PSIfull_vs_EEfRT	star_psi_long_full	Eefrt_Prop_Hard	All_AdjFull	22	0.1741	0.4384143132331027	0.2667	-0.4177	0.0952735659920274		0.09	
+DualCompartment_Orthogonality	PRIMARY_AltSTAR_UGP2_PSIfull_vs_EEfRT	star_psi_long_full	Eefrt_Prop_Hard	All_AdjFiberCase	22	0.1741	0.4384143132331027	0.2667	-0.3037	0.2205744994627295		0.2218	
+DualCompartment_Orthogonality	PRIMARY_AltSTAR_UGP2_PSIfull_vs_EEfRT	star_psi_long_full	Eefrt_Prop_Hard	ME_Only_Unadj	12	-0.0562	0.8622300906514099	-0.0911	-0.0562	0.86223009065141		0.8642	
+DualCompartment_Orthogonality	PRIMARY_AltSTAR_UGP2_PSIfull_vs_EEfRT	star_psi_long_full	Eefrt_Prop_Hard	HV_Only_Unadj	10	-0.3633	0.3021675681398398	-0.231	-0.3633	0.3021675681398401		0.2985	
+DualCompartment_Orthogonality	PRIMARY_AltSTAR_UGP2_PSIfull_vs_EEfRT	star_psi_long_full	Eefrt_Prop_Hard	DrugFree_AdjCase	18	0.2432	0.3307811179168671	0.4186	-0.3573	0.1591747596397272		0.1662	
+DualCompartment_Orthogonality	PRIMARY_AltSTAR_UGP2_PSIfull_vs_EEfRT	star_psi_long_full	Eefrt_Prop_Hard	QCclean_AdjCase	17	0.1131	0.6655086340259543	0.3057	-0.2256	0.4007694433806348		0.4025	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSIfull_vs_CSF_cAMP_PQN	psi_ugp2_long_full	csf_cAMP_pqn	All_Unadj	25	-0.1249	0.5519869945409969	-0.1608	-0.1249	0.5519869945409965		0.5595	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSIfull_vs_CSF_cAMP_PQN	psi_ugp2_long_full	csf_cAMP_pqn	All_AdjCase	25	-0.1249	0.5519869945409969	-0.1608	-0.4742	0.0192144707083216		0.0184	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSIfull_vs_CSF_cAMP_PQN	psi_ugp2_long_full	csf_cAMP_pqn	All_AdjCaseAgeSex	25	-0.1249	0.5519869945409969	-0.1608	-0.4753	0.025377771161241		0.0268	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSIfull_vs_CSF_cAMP_PQN	psi_ugp2_long_full	csf_cAMP_pqn	All_AdjFull	25	-0.1249	0.5519869945409969	-0.1608	-0.4695	0.0367488256039691		0.041	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSIfull_vs_CSF_cAMP_PQN	psi_ugp2_long_full	csf_cAMP_pqn	All_AdjFiberCase	25	-0.1249	0.5519869945409969	-0.1608	-0.412	0.0634458495825293		0.0672	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSIfull_vs_CSF_cAMP_PQN	psi_ugp2_long_full	csf_cAMP_pqn	ME_Only_Unadj	13	-0.4957	0.0849187642941863	-0.4594	-0.4957	0.0849187642941864		0.0808	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSIfull_vs_CSF_cAMP_PQN	psi_ugp2_long_full	csf_cAMP_pqn	HV_Only_Unadj	12	-0.4683	0.124667222898689	-0.5035	-0.4683	0.1246672228986889		0.124	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSIfull_vs_CSF_cAMP_PQN	psi_ugp2_long_full	csf_cAMP_pqn	DrugFree_AdjCase	21	-0.0955	0.6805873954877145	-0.1189	-0.4558	0.0434138651827863		0.0436	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSIfull_vs_CSF_cAMP_PQN	psi_ugp2_long_full	csf_cAMP_pqn	QCclean_AdjCase	19	-0.2186	0.3685785353768748	-0.2842	-0.538	0.0212651650394947		0.0212	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSI_vs_CSF_cAMP_Clean30_PQN	psi_ugp2_long_3iso	csf_cAMP_pqn_clean30	All_Unadj	18	-0.1434	0.5702107015560914	-0.1538	-0.1434	0.5702107015560912		0.5803	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSI_vs_CSF_cAMP_Clean30_PQN	psi_ugp2_long_3iso	csf_cAMP_pqn_clean30	All_AdjCase	18	-0.1434	0.5702107015560914	-0.1538	-0.3874	0.1244759962325916		0.1306	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSI_vs_CSF_cAMP_Clean30_PQN	psi_ugp2_long_3iso	csf_cAMP_pqn_clean30	All_AdjCaseAgeSex	18	-0.1434	0.5702107015560914	-0.1538	-0.3629	0.1836791939565723		0.1874	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSI_vs_CSF_cAMP_Clean30_PQN	psi_ugp2_long_3iso	csf_cAMP_pqn_clean30	All_AdjFull	18	-0.1434	0.5702107015560914	-0.1538	-0.3588	0.2285736946335767		0.2254	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSI_vs_CSF_cAMP_Clean30_PQN	psi_ugp2_long_3iso	csf_cAMP_pqn_clean30	All_AdjFiberCase	18	-0.1434	0.5702107015560914	-0.1538	-0.3075	0.2848707261448668		0.2773	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSI_vs_CSF_cAMP_Clean30_PQN	psi_ugp2_long_3iso	csf_cAMP_pqn_clean30	ME_Only_Unadj	6	-0.0972	0.8546924053808627	-0.0857	-0.0972	0.8546924053808628		0.9276	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSI_vs_CSF_cAMP_Clean30_PQN	psi_ugp2_long_3iso	csf_cAMP_pqn_clean30	HV_Only_Unadj	12	-0.4286	0.1645194264775701	-0.4196	-0.4286	0.1645194264775702		0.1754	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSI_vs_CSF_cAMP_Clean30_PQN	psi_ugp2_long_3iso	csf_cAMP_pqn_clean30	DrugFree_AdjCase	16	-0.169	0.5314323912327417	-0.1706	-0.4358	0.1044574352370489		0.1064	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSI_vs_CSF_cAMP_Clean30_PQN	psi_ugp2_long_3iso	csf_cAMP_pqn_clean30	QCclean_AdjCase	14	-0.2725	0.3458872602829272	-0.3275	-0.4722	0.1032882057707555		0.1094	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSI_vs_CSF_cAMP_Clean30_Raw	psi_ugp2_long_3iso	csf_cAMP_raw_clean30	All_Unadj	18	-0.0823	0.7453072390173404	-0.0795	-0.0823	0.7453072390173404		0.7489	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSI_vs_CSF_cAMP_Clean30_Raw	psi_ugp2_long_3iso	csf_cAMP_raw_clean30	All_AdjCase	18	-0.0823	0.7453072390173404	-0.0795	-0.3365	0.1865883540344646		0.1912	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSI_vs_CSF_cAMP_Clean30_Raw	psi_ugp2_long_3iso	csf_cAMP_raw_clean30	All_AdjCaseAgeSex	18	-0.0823	0.7453072390173404	-0.0795	-0.3007	0.2761893270437393		0.2737	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSI_vs_CSF_cAMP_Clean30_Raw	psi_ugp2_long_3iso	csf_cAMP_raw_clean30	All_AdjFull	18	-0.0823	0.7453072390173404	-0.0795	-0.2966	0.3250964358782128		0.3229	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSI_vs_CSF_cAMP_Clean30_Raw	psi_ugp2_long_3iso	csf_cAMP_raw_clean30	All_AdjFiberCase	18	-0.0823	0.7453072390173404	-0.0795	-0.2443	0.3999025004171667		0.3933	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSI_vs_CSF_cAMP_Clean30_Raw	psi_ugp2_long_3iso	csf_cAMP_raw_clean30	ME_Only_Unadj	6	-0.1741	0.7414369085248147	-0.5429	-0.1741	0.7414369085248148		0.7319	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSI_vs_CSF_cAMP_Clean30_Raw	psi_ugp2_long_3iso	csf_cAMP_raw_clean30	HV_Only_Unadj	12	-0.3824	0.2199036905738595	-0.2727	-0.3824	0.2199036905738595		0.2198	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSI_vs_CSF_cAMP_Clean30_Raw	psi_ugp2_long_3iso	csf_cAMP_raw_clean30	DrugFree_AdjCase	16	-0.1296	0.632446667002429	-0.1029	-0.3762	0.166954141256449		0.1744	
+DualCompartment_Orthogonality	PRIMARY_Muscle_UGP2_PSI_vs_CSF_cAMP_Clean30_Raw	psi_ugp2_long_3iso	csf_cAMP_raw_clean30	QCclean_AdjCase	14	-0.2985	0.2999247901678565	-0.3143	-0.4377	0.1347041457293401		0.132	
+DualCompartment_Orthogonality	BENCHMARK_Overlap_CSF_cAMP_Clean30_vs_EEfRT	csf_cAMP_pqn_clean30	Eefrt_Prop_Hard	All_Unadj	16	0.5748	0.0198482058274705	0.3856	0.5748	0.0198482058274705		0.0224	
+DualCompartment_Orthogonality	BENCHMARK_Overlap_CSF_cAMP_Clean30_vs_EEfRT	csf_cAMP_pqn_clean30	Eefrt_Prop_Hard	All_AdjCase	16	0.5748	0.0198482058274705	0.3856	0.5547	0.0318709912212801		0.0344	
+DualCompartment_Orthogonality	BENCHMARK_Overlap_CSF_cAMP_Clean30_vs_EEfRT	csf_cAMP_pqn_clean30	Eefrt_Prop_Hard	All_AdjCaseAgeSex	16	0.5748	0.0198482058274705	0.3856	0.5632	0.0450448039079063		0.0458	
+DualCompartment_Orthogonality	BENCHMARK_Overlap_CSF_cAMP_Clean30_vs_EEfRT	csf_cAMP_pqn_clean30	Eefrt_Prop_Hard	All_AdjFull	16	0.5748	0.0198482058274705	0.3856	0.5847	0.0588488372283339		0.0646	
+DualCompartment_Orthogonality	BENCHMARK_Overlap_CSF_cAMP_Clean30_vs_EEfRT	csf_cAMP_pqn_clean30	Eefrt_Prop_Hard	All_AdjFiberCase	16	0.5748	0.0198482058274705	0.3856	0.5634	0.056469007646512		0.058	
+DualCompartment_Orthogonality	BENCHMARK_Overlap_CSF_cAMP_Clean30_vs_EEfRT	csf_cAMP_pqn_clean30	Eefrt_Prop_Hard	ME_Only_Unadj	6	0.2468	0.6373313007545718	0.2571	0.2468	0.6373313007545718		0.5915	
+DualCompartment_Orthogonality	BENCHMARK_Overlap_CSF_cAMP_Clean30_vs_EEfRT	csf_cAMP_pqn_clean30	Eefrt_Prop_Hard	HV_Only_Unadj	10	0.6744	0.0324461240988336	0.383	0.6744	0.0324461240988337		0.0298	
+DualCompartment_Orthogonality	BENCHMARK_Overlap_CSF_cAMP_Clean30_vs_EEfRT	csf_cAMP_pqn_clean30	Eefrt_Prop_Hard	DrugFree_AdjCase	14	0.5662	0.0347837948725054	0.297	0.5199	0.0685658374287008		0.069	
+DualCompartment_Orthogonality	BENCHMARK_Overlap_CSF_cAMP_Clean30_vs_EEfRT	csf_cAMP_pqn_clean30	Eefrt_Prop_Hard	QCclean_AdjCase	12	0.5325	0.0746735991117787	0.1401	0.5061	0.112219688772468		0.1134	
+DualCompartment_Orthogonality	BENCHMARK_Overlap_CSF_cAMP_Raw30_vs_EEfRT	csf_cAMP_raw_clean30	Eefrt_Prop_Hard	All_Unadj	16	0.6199	0.0104205109732963	0.4312	0.6199	0.0104205109732963		0.0132	
+DualCompartment_Orthogonality	BENCHMARK_Overlap_CSF_cAMP_Raw30_vs_EEfRT	csf_cAMP_raw_clean30	Eefrt_Prop_Hard	All_AdjCase	16	0.6199	0.0104205109732963	0.4312	0.5763	0.0245291685933307		0.0258	
+DualCompartment_Orthogonality	BENCHMARK_Overlap_CSF_cAMP_Raw30_vs_EEfRT	csf_cAMP_raw_clean30	Eefrt_Prop_Hard	All_AdjCaseAgeSex	16	0.6199	0.0104205109732963	0.4312	0.5169	0.0704988338210724		0.0744	
+DualCompartment_Orthogonality	BENCHMARK_Overlap_CSF_cAMP_Raw30_vs_EEfRT	csf_cAMP_raw_clean30	Eefrt_Prop_Hard	All_AdjFull	16	0.6199	0.0104205109732963	0.4312	0.5028	0.1149461017681149		0.1146	
+DualCompartment_Orthogonality	BENCHMARK_Overlap_CSF_cAMP_Raw30_vs_EEfRT	csf_cAMP_raw_clean30	Eefrt_Prop_Hard	All_AdjFiberCase	16	0.6199	0.0104205109732963	0.4312	0.5165	0.0855846943090614		0.0896	
+DualCompartment_Orthogonality	BENCHMARK_Overlap_CSF_cAMP_Raw30_vs_EEfRT	csf_cAMP_raw_clean30	Eefrt_Prop_Hard	ME_Only_Unadj	6	0.2967	0.5680120016890983	0.3143	0.2967	0.568012001689098		0.5461	
+DualCompartment_Orthogonality	BENCHMARK_Overlap_CSF_cAMP_Raw30_vs_EEfRT	csf_cAMP_raw_clean30	Eefrt_Prop_Hard	HV_Only_Unadj	10	0.7337	0.0157227001381928	0.3283	0.7337	0.0157227001381928		0.017	
+DualCompartment_Orthogonality	BENCHMARK_Overlap_CSF_cAMP_Raw30_vs_EEfRT	csf_cAMP_raw_clean30	Eefrt_Prop_Hard	DrugFree_AdjCase	14	0.6251	0.016840631469907	0.4356	0.5723	0.0409468852787666		0.0398	
+DualCompartment_Orthogonality	BENCHMARK_Overlap_CSF_cAMP_Raw30_vs_EEfRT	csf_cAMP_raw_clean30	Eefrt_Prop_Hard	QCclean_AdjCase	12	0.5035	0.0951887598405626	0.1366	0.4934	0.1230466686355501		0.1218	
+DualCompartment_Orthogonality	Muscle_UGP2_PSI_vs_CSF_DHPG	psi_ugp2_long_3iso	log2_CSF_DHPG	All_Unadj	24	0.5114	0.01064103481316	0.4887	0.5114	0.01064103481316		0.008	
+DualCompartment_Orthogonality	Muscle_UGP2_PSI_vs_CSF_DHPG	psi_ugp2_long_3iso	log2_CSF_DHPG	All_AdjCase	24	0.5114	0.01064103481316	0.4887	0.3181	0.1390405572683316		0.1369	
+DualCompartment_Orthogonality	Muscle_UGP2_PSI_vs_CSF_DHPG	psi_ugp2_long_3iso	log2_CSF_DHPG	All_AdjCaseAgeSex	24	0.5114	0.01064103481316	0.4887	0.3458	0.1246770053379916		0.1369	
+DualCompartment_Orthogonality	Muscle_UGP2_PSI_vs_CSF_DHPG	psi_ugp2_long_3iso	log2_CSF_DHPG	All_AdjFull	24	0.5114	0.01064103481316	0.4887	0.3725	0.116316820781987		0.1169	
+DualCompartment_Orthogonality	Muscle_UGP2_PSI_vs_CSF_DHPG	psi_ugp2_long_3iso	log2_CSF_DHPG	ME_Only_Unadj	13	0.1526	0.6187714087659039	0.011	0.1526	0.6187714087659041		0.6224	
+DualCompartment_Orthogonality	Muscle_UGP2_PSI_vs_CSF_DHPG	psi_ugp2_long_3iso	log2_CSF_DHPG	HV_Only_Unadj	11	0.3991	0.2240340971553597	0.4818	0.3991	0.2240340971553597		0.2448	
+DualCompartment_Orthogonality	Muscle_UGP2_PSI_vs_CSF_NE	psi_ugp2_long_3iso	log2_CSF_NE	All_Unadj	24	0.2793	0.1863357507495786	0.2939	0.2793	0.1863357507495787		0.1808	
+DualCompartment_Orthogonality	Muscle_UGP2_PSI_vs_CSF_NE	psi_ugp2_long_3iso	log2_CSF_NE	All_AdjCase	24	0.2793	0.1863357507495786	0.2939	0.2668	0.2185027091953498		0.2248	
+DualCompartment_Orthogonality	Muscle_UGP2_PSI_vs_CSF_NE	psi_ugp2_long_3iso	log2_CSF_NE	All_AdjCaseAgeSex	24	0.2793	0.1863357507495786	0.2939	0.2697	0.2371327632492549		0.2637	
+DualCompartment_Orthogonality	Muscle_UGP2_PSI_vs_CSF_NE	psi_ugp2_long_3iso	log2_CSF_NE	All_AdjFull	24	0.2793	0.1863357507495786	0.2939	0.1861	0.4456011086591924		0.4406	
+DualCompartment_Orthogonality	Muscle_UGP2_PSI_vs_CSF_NE	psi_ugp2_long_3iso	log2_CSF_NE	ME_Only_Unadj	13	0.1465	0.632881859706694	-0.0495	0.1465	0.6328818597066942		0.6264	
+DualCompartment_Orthogonality	Muscle_UGP2_PSI_vs_CSF_NE	psi_ugp2_long_3iso	log2_CSF_NE	HV_Only_Unadj	11	0.3	0.3700253250077401	0.2091	0.3	0.37002532500774		0.3926	
+DualCompartment_Orthogonality	Muscle_UGP2_PSI_vs_CSF_DOPAC_DOPA	psi_ugp2_long_3iso	log2_DOPAC_over_DOPA	All_Unadj	24	-0.0185	0.931525573476636	0.0104	-0.0185	0.9315255734766364		0.9471	
+DualCompartment_Orthogonality	Muscle_UGP2_PSI_vs_CSF_DOPAC_DOPA	psi_ugp2_long_3iso	log2_DOPAC_over_DOPA	All_AdjCase	24	-0.0185	0.931525573476636	0.0104	-0.0237	0.9144390955261488		0.9211	
+DualCompartment_Orthogonality	Muscle_UGP2_PSI_vs_CSF_DOPAC_DOPA	psi_ugp2_long_3iso	log2_DOPAC_over_DOPA	All_AdjCaseAgeSex	24	-0.0185	0.931525573476636	0.0104	-0.0165	0.943287778767256		0.9481	
+DualCompartment_Orthogonality	Muscle_UGP2_PSI_vs_CSF_DOPAC_DOPA	psi_ugp2_long_3iso	log2_DOPAC_over_DOPA	All_AdjFull	24	-0.0185	0.931525573476636	0.0104	-0.1538	0.5295034411717164		0.5095	
+DualCompartment_Orthogonality	Muscle_UGP2_PSI_vs_CSF_DOPAC_DOPA	psi_ugp2_long_3iso	log2_DOPAC_over_DOPA	ME_Only_Unadj	13	-0.0554	0.8572727738387302	-0.0385	-0.0554	0.8572727738387302		0.8631	
+DualCompartment_Orthogonality	Muscle_UGP2_PSI_vs_CSF_DOPAC_DOPA	psi_ugp2_long_3iso	log2_DOPAC_over_DOPA	HV_Only_Unadj	11	-0.0118	0.9725866190110628	-0.1545	-0.0118	0.9725866190110632		0.977	
+DualCompartment_Orthogonality	Muscle_UGP2_PSI_vs_CSF_HVA_5HIAA	psi_ugp2_long_3iso	csf_HVA_over_5HIAA	All_Unadj	25	0.1556	0.4577986264203716	0.1331	0.1556	0.4577986264203721		0.4376	
+DualCompartment_Orthogonality	Muscle_UGP2_PSI_vs_CSF_HVA_5HIAA	psi_ugp2_long_3iso	csf_HVA_over_5HIAA	All_AdjCase	25	0.1556	0.4577986264203716	0.1331	0.2308	0.2778585861019287		0.2717	
+DualCompartment_Orthogonality	Muscle_UGP2_PSI_vs_CSF_HVA_5HIAA	psi_ugp2_long_3iso	csf_HVA_over_5HIAA	All_AdjCaseAgeSex	25	0.1556	0.4577986264203716	0.1331	0.2272	0.309317340858468		0.3017	
+DualCompartment_Orthogonality	Muscle_UGP2_PSI_vs_CSF_HVA_5HIAA	psi_ugp2_long_3iso	csf_HVA_over_5HIAA	All_AdjFull	25	0.1556	0.4577986264203716	0.1331	0.2211	0.3488413868079915		0.3327	
+DualCompartment_Orthogonality	Muscle_UGP2_PSI_vs_CSF_HVA_5HIAA	psi_ugp2_long_3iso	csf_HVA_over_5HIAA	ME_Only_Unadj	13	-0.2064	0.4986954979801435	-0.0275	-0.2064	0.4986954979801431		0.4755	
+DualCompartment_Orthogonality	Muscle_UGP2_PSI_vs_CSF_HVA_5HIAA	psi_ugp2_long_3iso	csf_HVA_over_5HIAA	HV_Only_Unadj	12	0.6179	0.0322510916372411	0.5874	0.6179	0.0322510916372411		0.026	
+WithinGroup_Grip_VO2_Audit	PSI_3iso_vs_GripRT	psi_ugp2_long_3iso	HAND_GRIP_RT_3_TIME_HELD	1_All_Unadj	22	0.6057	0.00281	0.6115	0.6057	0.00281	1e-05	0.002	71.2
+WithinGroup_Grip_VO2_Audit	PSI_3iso_vs_GripRT	psi_ugp2_long_3iso	HAND_GRIP_RT_3_TIME_HELD	2_All_AdjCase	22	0.6057	0.00281	0.6115	0.3132	0.16679	0.16134	0.1758	
+WithinGroup_Grip_VO2_Audit	PSI_3iso_vs_GripRT	psi_ugp2_long_3iso	HAND_GRIP_RT_3_TIME_HELD	3_ME_Only_Unadj	12	0.177	0.58205	-0.028	0.177	0.58205	0.71881	0.5769	
+WithinGroup_Grip_VO2_Audit	PSI_3iso_vs_GripRT	psi_ugp2_long_3iso	HAND_GRIP_RT_3_TIME_HELD	4_HV_Only_Unadj	10	0.4207	0.226	0.4182	0.4207	0.226	0.19771	0.2266	
+WithinGroup_Grip_VO2_Audit	PSI_3iso_vs_GripRT	psi_ugp2_long_3iso	HAND_GRIP_RT_3_TIME_HELD	7_All_AdjCase+Sex+Age+Type1+Cis	22	0.6057	0.00281	0.6115	0.2219	0.39203	0.52207	0.3953	
+WithinGroup_Grip_VO2_Audit	PSI_3iso_vs_GripRT	psi_ugp2_long_3iso	HAND_GRIP_RT_3_TIME_HELD	10_Clean21_Unadj	18	0.6235	0.00569	0.6636	0.6235	0.00569	1e-05	0.0068	
+WithinGroup_Grip_VO2_Audit	PSI_3iso_vs_GripRT	psi_ugp2_long_3iso	HAND_GRIP_RT_3_TIME_HELD	11_Clean21_AdjCase	18	0.6235	0.00569	0.6636	0.41	0.10211	0.08939	0.1062	
+WithinGroup_Grip_VO2_Audit	PSI_3iso_vs_GripRT	psi_ugp2_long_3iso	HAND_GRIP_RT_3_TIME_HELD	12_Clean21_ME_Only	9	0.4369	0.23969	0.3667	0.4369	0.23969	0.44091	0.242	
+WithinGroup_Grip_VO2_Audit	PSI_full_vs_GripRT	psi_ugp2_long_full	HAND_GRIP_RT_3_TIME_HELD	1_All_Unadj	22	0.5479	0.0083	0.5919	0.5479	0.0083	0.00015	0.0074	
+WithinGroup_Grip_VO2_Audit	PSI_full_vs_GripRT	psi_ugp2_long_full	HAND_GRIP_RT_3_TIME_HELD	2_All_AdjCase	22	0.5479	0.0083	0.5919	0.2166	0.34566	0.44439	0.3379	
+WithinGroup_Grip_VO2_Audit	PSI_full_vs_GripRT	psi_ugp2_long_full	HAND_GRIP_RT_3_TIME_HELD	3_ME_Only_Unadj	12	0.0676	0.83457	-0.0595	0.0676	0.83457	0.91232	0.8316	
+WithinGroup_Grip_VO2_Audit	PSI_full_vs_GripRT	psi_ugp2_long_full	HAND_GRIP_RT_3_TIME_HELD	4_HV_Only_Unadj	10	0.3274	0.35572	0.5394	0.3274	0.35572	0.42098	0.3583	
+WithinGroup_Grip_VO2_Audit	PSI_full_vs_GripRT	psi_ugp2_long_full	HAND_GRIP_RT_3_TIME_HELD	7_All_AdjCase+Sex+Age+Type1+Cis	22	0.5479	0.0083	0.5919	0.1598	0.54009	0.651	0.5289	
+WithinGroup_Grip_VO2_Audit	PSI_full_vs_GripRT	psi_ugp2_long_full	HAND_GRIP_RT_3_TIME_HELD	10_Clean21_Unadj	18	0.5712	0.01329	0.6347	0.5712	0.01329	0.0	0.0126	
+WithinGroup_Grip_VO2_Audit	PSI_full_vs_GripRT	psi_ugp2_long_full	HAND_GRIP_RT_3_TIME_HELD	11_Clean21_AdjCase	18	0.5712	0.01329	0.6347	0.3382	0.18427	0.23674	0.181	
+WithinGroup_Grip_VO2_Audit	PSI_full_vs_GripRT	psi_ugp2_long_full	HAND_GRIP_RT_3_TIME_HELD	12_Clean21_ME_Only	9	0.4124	0.26996	0.2667	0.4124	0.26996	0.49694	0.2645	
+WithinGroup_Grip_VO2_Audit	AltSTAR_PSI_vs_GripRT	star_psi_long_full	HAND_GRIP_RT_3_TIME_HELD	1_All_Unadj	22	0.5275	0.01164	0.6025	0.5275	0.01164	5e-05	0.016	
+WithinGroup_Grip_VO2_Audit	AltSTAR_PSI_vs_GripRT	star_psi_long_full	HAND_GRIP_RT_3_TIME_HELD	2_All_AdjCase	22	0.5275	0.01164	0.6025	0.1552	0.50169	0.58668	0.4978	
+WithinGroup_Grip_VO2_Audit	AltSTAR_PSI_vs_GripRT	star_psi_long_full	HAND_GRIP_RT_3_TIME_HELD	3_ME_Only_Unadj	12	0.1602	0.61898	0.007	0.1602	0.61898	0.74252	0.6027	
+WithinGroup_Grip_VO2_Audit	AltSTAR_PSI_vs_GripRT	star_psi_long_full	HAND_GRIP_RT_3_TIME_HELD	4_HV_Only_Unadj	10	0.1518	0.6754	0.297	0.1518	0.6754	0.74998	0.6737	
+WithinGroup_Grip_VO2_Audit	AltSTAR_PSI_vs_GripRT	star_psi_long_full	HAND_GRIP_RT_3_TIME_HELD	7_All_AdjCase+Sex+Age+Type1+Cis	22	0.5275	0.01164	0.6025	0.1349	0.60578	0.73233	0.6152	
+WithinGroup_Grip_VO2_Audit	AltSTAR_PSI_vs_GripRT	star_psi_long_full	HAND_GRIP_RT_3_TIME_HELD	10_Clean21_Unadj	18	0.5172	0.02795	0.6182	0.5172	0.02795	0.00033	0.0275	
+WithinGroup_Grip_VO2_Audit	AltSTAR_PSI_vs_GripRT	star_psi_long_full	HAND_GRIP_RT_3_TIME_HELD	11_Clean21_AdjCase	18	0.5172	0.02795	0.6182	0.216	0.40515	0.5066	0.4168	
+WithinGroup_Grip_VO2_Audit	AltSTAR_PSI_vs_GripRT	star_psi_long_full	HAND_GRIP_RT_3_TIME_HELD	12_Clean21_ME_Only	9	0.3484	0.35817	0.2333	0.3484	0.35817	0.57403	0.3643	
+WithinGroup_Grip_VO2_Audit	PSI_3iso_vs_GripLT	psi_ugp2_long_3iso	HAND_GRIP_LT_3_TIME_HELD	1_All_Unadj	22	0.0945	0.67571	0.2558	0.0945	0.67571	0.67799	0.6627	
+WithinGroup_Grip_VO2_Audit	PSI_3iso_vs_GripLT	psi_ugp2_long_3iso	HAND_GRIP_LT_3_TIME_HELD	2_All_AdjCase	22	0.0945	0.67571	0.2558	-0.2092	0.36287	0.6032	0.3638	
+WithinGroup_Grip_VO2_Audit	PSI_3iso_vs_GripLT	psi_ugp2_long_3iso	HAND_GRIP_LT_3_TIME_HELD	3_ME_Only_Unadj	12	-0.1082	0.73778	0.007	-0.1082	0.73778	0.78224	0.7231	
+WithinGroup_Grip_VO2_Audit	PSI_3iso_vs_GripLT	psi_ugp2_long_3iso	HAND_GRIP_LT_3_TIME_HELD	4_HV_Only_Unadj	10	-0.2613	0.46579	-0.2606	-0.2613	0.46579	0.68591	0.4818	
+WithinGroup_Grip_VO2_Audit	PSI_3iso_vs_GripLT	psi_ugp2_long_3iso	HAND_GRIP_LT_3_TIME_HELD	7_All_AdjCase+Sex+Age+Type1+Cis	22	0.0945	0.67571	0.2558	-0.4095	0.10264	0.18381	0.096	
+WithinGroup_Grip_VO2_Audit	PSI_3iso_vs_GripLT	psi_ugp2_long_3iso	HAND_GRIP_LT_3_TIME_HELD	10_Clean21_Unadj	18	0.1829	0.46768	0.4241	0.1829	0.46768	0.53625	0.4528	
+WithinGroup_Grip_VO2_Audit	PSI_3iso_vs_GripLT	psi_ugp2_long_3iso	HAND_GRIP_LT_3_TIME_HELD	11_Clean21_AdjCase	18	0.1829	0.46768	0.4241	-0.1299	0.61917	0.79077	0.6462	
+WithinGroup_Grip_VO2_Audit	PSI_3iso_vs_GripLT	psi_ugp2_long_3iso	HAND_GRIP_LT_3_TIME_HELD	12_Clean21_ME_Only	9	0.2896	0.44966	0.3667	0.2896	0.44966	0.48999	0.4333	
+WithinGroup_Grip_VO2_Audit	PSI_3iso_vs_GripMean	psi_ugp2_long_3iso	HAND_GRIP_MEAN_TIME_HELD	1_All_Unadj	22	0.3902	0.0726	0.4094	0.3902	0.0726	0.04017	0.0735	
+WithinGroup_Grip_VO2_Audit	PSI_3iso_vs_GripMean	psi_ugp2_long_3iso	HAND_GRIP_MEAN_TIME_HELD	2_All_AdjCase	22	0.3902	0.0726	0.4094	0.0112	0.96172	0.97591	0.9635	
+WithinGroup_Grip_VO2_Audit	PSI_3iso_vs_GripMean	psi_ugp2_long_3iso	HAND_GRIP_MEAN_TIME_HELD	3_ME_Only_Unadj	12	0.0215	0.94716	-0.007	0.0215	0.94716	0.96219	0.9445	
+WithinGroup_Grip_VO2_Audit	PSI_3iso_vs_GripMean	psi_ugp2_long_3iso	HAND_GRIP_MEAN_TIME_HELD	4_HV_Only_Unadj	10	0.0065	0.98568	-0.2242	0.0065	0.98568	0.99213	0.9885	
+WithinGroup_Grip_VO2_Audit	PSI_3iso_vs_GripMean	psi_ugp2_long_3iso	HAND_GRIP_MEAN_TIME_HELD	7_All_AdjCase+Sex+Age+Type1+Cis	22	0.3902	0.0726	0.4094	-0.1766	0.49765	0.62549	0.4923	
+WithinGroup_Grip_VO2_Audit	PSI_3iso_vs_GripMean	psi_ugp2_long_3iso	HAND_GRIP_MEAN_TIME_HELD	10_Clean21_Unadj	18	0.4475	0.06255	0.5728	0.4475	0.06255	0.05113	0.0735	
+WithinGroup_Grip_VO2_Audit	PSI_3iso_vs_GripMean	psi_ugp2_long_3iso	HAND_GRIP_MEAN_TIME_HELD	11_Clean21_AdjCase	18	0.4475	0.06255	0.5728	0.1221	0.64057	0.78785	0.6327	
+WithinGroup_Grip_VO2_Audit	PSI_3iso_vs_GripMean	psi_ugp2_long_3iso	HAND_GRIP_MEAN_TIME_HELD	12_Clean21_ME_Only	9	0.4033	0.28178	0.4667	0.4033	0.28178	0.41725	0.2724	
+WithinGroup_Grip_VO2_Audit	PSI_3iso_vs_PeakVO2rel	psi_ugp2_long_3iso	PeakVO2rel	1_All_Unadj	13	0.6338	0.02001	0.5385	0.6338	0.02001	0.02591	0.0238	
+WithinGroup_Grip_VO2_Audit	PSI_3iso_vs_PeakVO2rel	psi_ugp2_long_3iso	PeakVO2rel	2_All_AdjCase	13	0.6338	0.02001	0.5385	0.4659	0.12688	0.29588	0.1276	
+WithinGroup_Grip_VO2_Audit	PSI_3iso_vs_PeakVO2rel	psi_ugp2_long_3iso	PeakVO2rel	3_ME_Only_Unadj	6	0.7486	0.08688	0.2571	0.7486	0.08688	0.36913	0.1028	
+WithinGroup_Grip_VO2_Audit	PSI_3iso_vs_PeakVO2rel	psi_ugp2_long_3iso	PeakVO2rel	4_HV_Only_Unadj	7	0.3295	0.47046	0.1786	0.3295	0.47046	0.52867	0.4689	
+WithinGroup_Grip_VO2_Audit	PSI_3iso_vs_PeakVO2rel	psi_ugp2_long_3iso	PeakVO2rel	7_All_AdjCase+Sex+Age+Type1+Cis	13	0.6338	0.02001	0.5385	0.3874	0.34308	0.48849	0.3425	
+WithinGroup_Grip_VO2_Audit	PSI_3iso_vs_PeakVO2rel	psi_ugp2_long_3iso	PeakVO2rel	10_Clean21_Unadj	11	0.563	0.07132	0.4727	0.563	0.07132	0.10328	0.0732	
+WithinGroup_Grip_VO2_Audit	PSI_3iso_vs_PeakVO2rel	psi_ugp2_long_3iso	PeakVO2rel	11_Clean21_AdjCase	11	0.563	0.07132	0.4727	0.4356	0.2083	0.33507	0.2082	
+WithinGroup_Grip_VO2_Audit	PSI_3iso_vs_PeakVO2rel	psi_ugp2_long_3iso	PeakVO2rel	12_Clean21_ME_Only	4	0.7205	0.27947	0.2	0.7205	0.27947	0.52927	0.3453	

@@ -15,6 +15,8 @@ Standalone reproduction testing eight widely discussed biomarker panels directly
 7. **Peripheral serotonin confounding (Wong et al., *Cell* 2023):** LC-MS SERT-SSRI/SNRIs drop plasma serotonin `68%–91%` (`FE = -1.628 SD, p = 2.04e-14`), and paired `PF4`/`PPBP` explains `23.0%` of SSRI-free variance in Cornell (`rho = +0.479`). SSRI-free Classic ME vs. HC is TOST-null (`k = 4, N = 382, +0.012 SD, TOST p = 0.0127`; Bergen `FC = 1.103, p = 0.719`).
 8. **Out-of-sample Category-I amino acids (Fluge & Mella 2016):** Excluding Bergen, female `Cat-I 7-AA` (`+0.100 SD`) and `6-AA` (`+0.054 SD, TOST p = 0.0183`) across six US cohorts (`N = 420`) show no depletion, as do `Cat-II`/`Cat-III`.
 
+**Cross-Cohort Resting-Omics Transfer Boundary:** Consistent with these null resting-plasma panel checks, zero-shot resting plasma proteomics transfer across independent continents collapses (`Bergen ↔ Cornell` SomaScan `AUC = 0.48–0.55`, despite high within-cohort CV), and `0 / 13` Utah longitudinal clinical outcomes beat baseline clinical predictors (`Y_tp1 + age + sex`) when adding resting omics. By contrast, strictly endogenous resting plasma metabolomics (all xenobiotics/drugs excluded) transfers modestly (`Utah → Cornell` `L2 Ridge AUC = 0.734`, `perm p = 0.0001`), provided external re-users use JCI Insight's 2023 corrected Cornell supplement rather than archived sheets with shifted compound labels.
+
 ## Data Access & Usage
 
 Controlled-access data are not redistributed. Obtain authorized files from **mapMECFS** (NIH/NINDS `U24NS105535`, RTI International), **BioMapAI**, **Metabolomics Workbench** (`ST002000–ST002003`, `ST000450`), **Hoel et al. 2021/2026**, and **Liew et al. 2025** (`Zenodo 14772494`).

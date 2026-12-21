@@ -18,27 +18,32 @@ Recomputes directly from compact anonymized summary TSV/TSV.GZ files in ./data/:
      22/22 chromosome LOCO, 1,000 LD-block bootstraps, 31-supercluster ranking).
   3. 60-run real MAGMA v1.10 torture-test audit (gene-length immunity, giant-gene
      immunity, P < 1e-3 sub-threshold polygenic depth, 20-gene jackknife) plus
-     live 2-Mb independent locus count among positive EMSN slope drivers and
-     striatal pathway module enrichment (M7 striosome / M1 DA-cAMP-PKA-DARPP32).
+     live 2-Mb independent locus count among positive EMSN slope drivers.
   4. Independent non-Siletti brain atlas replication across 5 external references
      (Konopka 2025 human/mammalian dorsal striatum, Saunders 2018 9-region DropViz
      1:1 orthologs, Zeisel 2018 whole CNS L4/L5, Tran 2021 LIBD human 5-region
      reward circuitry, and GTEx v10 13 human brain regions conditioned on cortex).
   5. NIH drug-free CSF catecholamine / HVA:5-HIAA / cAMP <-> EEfRT effort-preference
-     bridge and forensic GPR22 cardiac-safety blocker audit vs PDE1B circuit bridge.
+     bridge (showing overall correlation is carried by healthy controls, null within
+     patients alone) and forensic GPR22 cardiac-safety audit vs PDE1B circuit probe.
   6. 9-trait simultaneous super-conditioning (M7_SUPER6, M9_SUPER9_PART) with live
      3-biobank IVW meta-analysis, plus calibrated 6- and 8-trait 100%-noise-free
-     FULL MAGMA-GLS EIV disattenuation and 31-supercluster ranking.
-  7. 18-GWAS nosological boundary (atomic dissociation from Parkinson's disease,
-     Long COVID null with GC-deflation power caveat, severe COVID negative,
-     tiredness/pain/depression null) and GTEx v10 54-tissue positive controls.
+     FULL MAGMA-GLS EIV disattenuation and 31-supercluster ranking (with explicit
+     coding and variant-set sensitivity caveats documented in README.md).
+  7. 18-GWAS nosological boundary (no evidence of sharing with Parkinson's disease
+     on this cell class, Long COVID null with GC-deflation power caveat, severe COVID
+     negative, tiredness/pain/depression null) and GTEx v10 54-tissue positive controls.
   8. NIH donor-level dual-compartment orthogonality (within-central Clean-30 CSF
-     cAMP <-> EEfRT vs cross-compartment muscle UGP2 508-aa PSI orthogonality,
-     plus honest within-group GripRT between-group covariance audit).
-  9. 35-target quantitative CNS/cardiac/BBB druggability matrix (standardized raw
-     GTEx v10 median TPM: PDE1B Tier-1 lead vs conditional Baricitinib, Tier-2
-     TACR1/DRD1, and hard no-gos CALCRL/OPRM1/PDE10A/SLC9A1/GPR22) and cautious
+     cAMP <-> EEfRT — carried by healthy controls, weak/null in patients alone — vs
+     cross-compartment muscle UGP2 508-aa PSI orthogonality, plus honest within-group
+     GripRT between-group covariance audit).
+  9. 35-target quantitative CNS/cardiac/BBB matrix (standardized raw GTEx v10 median
+     TPM: exploratory cardiac-selective PDE1B probe [no independent genetic replication
+     of its own] vs conditional Baricitinib read-through, exploratory TACR1/DRD1 tools,
+     and low-priority/blocked CALCRL/OPRM1/PDE10A/SLC9A1/GPR22) and cautious
      exploratory downgrade audit of Bekhbat 2025 primate chronic IFN-alpha.
+
+Research use only — not clinical or medical advice.
 
 Usage:
   python3 reproduce.py
@@ -323,7 +328,7 @@ def check_2_eiv_and_polygenic_depth():
 
 
 def check_3_torture_test_and_pathways():
-    section("CHECK 3 — 60-RUN MAGMA v1.10 TORTURE TEST & STRIATAL PATHWAY MODULES")
+    section("CHECK 3 — 60-RUN MAGMA v1.10 TORTURE TEST (CIRCULAR PATHWAY-MODULE ORs REMOVED)")
     tt = pd.read_csv(os.path.join(DATA, "emsn_60run_magma_torture_test.tsv"), sep="\t")
     rob = tt[tt["group"] != "jackknife"]
     jck = tt[tt["group"] == "jackknife"]
@@ -340,11 +345,7 @@ def check_3_torture_test_and_pathways():
         print(f"  {r['test_tag']:45s} | excl={int(r['n_excluded']):4d} | Z={r['EMSN_Z']:+.3f} | P={r['EMSN_P']:.2e} | FDR31={r['EMSN_FDR31']:.4f} | Rank=#{int(r['EMSN_rank_of_31'])}/31")
     worst_j = jck.loc[jck["EMSN_Z"].idxmin()]
     print(f"  Worst single-gene jackknife (of top 20): {worst_j['test_tag']} -> Z={worst_j['EMSN_Z']:.3f}, P={worst_j['EMSN_P']:.2e}, FDR31={worst_j['EMSN_FDR31']:.4f}, Rank=#{int(worst_j['EMSN_rank_of_31'])}/31")
-
-    mods = pd.read_csv(os.path.join(DATA, "emsn_striatal_pathway_modules.tsv"), sep="\t")
-    print("\n[3B] Striatal Functional Module Enrichment (MAGMA --set-annot condZ + Top-200 EMSN Fisher OR):")
-    for _, r in mods.head(5).iterrows():
-        print(f"  {r['module']:40s} | Z_condZ={r['CFS2_condZ_Z']:+.2f} (P={r['CFS2_condZ_P']:.2e}, FDR={r['CFS2_condZ_FDR']:.4f}) | Fisher OR={r['Fisher_OR_top200_EMSN']:.2f} (P={r['Fisher_P_top200_EMSN']:.2e})")
+    print("  [Note] Post-hoc hand-built striatal pathway-module overlap ORs were removed as circular by construction.")
 
 
 def check_4_independent_5atlas_replication():
@@ -378,6 +379,7 @@ def check_5_csf_bridge_and_targets():
         ("NIH_CSF_Metabolon", "Clean30_PQN_DrugQAlbAdj", "5-hydroxyindoleacetate"),
         ("NIH_CSF_Metabolon", "Clean30_Ratio_DrugQAlbAdj", "RATIO_HVA_over_5HIAA"),
         ("NIH_CSF_vs_EEfRT", "All_HV_PostInf_DrugFree", "met_log2_cAMP_pqn"),
+        ("NIH_CSF_vs_EEfRT", "Within_PostInf_Cases_DrugFree", "met_log2_cAMP_pqn"),
         ("NIH_CSF_vs_EEfRT", "Within_PostInf_Cases_DrugFree", "log2_CSF_NE"),
     ]:
         sub = csf[(csf["panel"] == panel) & (csf["regime_or_subset"] == reg) & (csf["feature"] == feat)]
@@ -466,9 +468,10 @@ def check_7_nosological_boundary():
 def check_8_nih_dual_compartment_orthogonality():
     section("CHECK 8 — NIH DONOR-LEVEL DUAL-COMPARTMENT ORTHOGONALITY & GRIP COVARIANCE AUDIT")
     orth = pd.read_csv(os.path.join(DATA, "nih_dual_compartment_orthogonality.tsv"), sep="\t")
-    print("\n[8A] Within-Compartment Central Control vs Cross-Compartment Muscle-UGP2 Orthogonality (n=18-25 NIH donors):")
+    print("\n[8A] Within-Compartment Central Control (Controls vs Patient-Only!) vs Cross-Compartment Muscle-UGP2 Orthogonality:")
     show_a = [
-        ("BENCHMARK_Overlap_CSF_cAMP_Raw30_vs_EEfRT", ["All_Unadj", "All_AdjCase", "DrugFree_AdjCase"]),
+        ("BENCHMARK_Overlap_CSF_cAMP_Raw30_vs_EEfRT", ["All_Unadj", "All_AdjCase", "HV_Only_Unadj", "ME_Only_Unadj", "DrugFree_AdjCase"]),
+        ("BENCHMARK_Overlap_CSF_cAMP_Clean30_vs_EEfRT", ["All_Unadj", "HV_Only_Unadj", "ME_Only_Unadj"]),
         ("PRIMARY_Muscle_UGP2_PSIfull_vs_EEfRT", ["All_Unadj", "All_AdjCase", "ME_Only_Unadj", "HV_Only_Unadj"]),
         ("PRIMARY_Muscle_UGP2_PSI_vs_CSF_cAMP_Clean30_PQN", ["All_AdjCase", "ME_Only_Unadj"]),
         ("PRIMARY_Muscle_UGP2_PSI_vs_CSF_cAMP_Clean30_Raw", ["All_AdjCase", "ME_Only_Unadj"]),
@@ -505,7 +508,7 @@ def check_8_nih_dual_compartment_orthogonality():
 def check_9_druggability_matrix_and_bekhbat_caveat():
     section("CHECK 9 — 35-TARGET CNS/CARDIAC/BBB MATRIX (RAW GTEx v10 TPM) & BEKHBAT 2025 CAVEAT")
     mat = pd.read_csv(os.path.join(DATA, "emsn_35target_druggability_matrix.tsv"), sep="\t")
-    print(f"\n[9A] Key Prioritized vs Blocked Targets from {len(mat)}-Target Audit (Raw GTEx v10 Median TPM):")
+    print(f"\n[9A] Exploratory Circuit-Probe & Safety Matrix ({len(mat)} Targets, Raw GTEx v10 Median TPM — Research Use Only):")
     key_genes = ["PDE1B", "JAK1", "JAK2", "IL6ST", "TACR1", "DRD1", "CALCRL", "OPRM1", "PDE10A", "SLC9A1", "GPR22"]
     for g in key_genes:
         sub = mat[mat["gene"] == g]
@@ -515,7 +518,7 @@ def check_9_druggability_matrix_and_bekhbat_caveat():
             print(
                 f"  {r['gene']:7s} | EMSN4={r['EMSN_4core_CPM']:6.1f} CPM (#{int(r['EMSN_rank31']):2d}) "
                 f"| NAcc={r['GTEx_NAcc_TPM']:6.2f} vs HeartLV={r['GTEx_HeartLV_TPM']:5.2f} ({raw_r}) "
-                f"| Z_CFS2={r['Z_CFS2_META']:+.2f} | {str(r['trial_verdict'])[:56]}"
+                f"| Z_CFS2={r['Z_CFS2_META']:+.2f}, Z_MVP={r['Z_MVP_CFS']:+.2f} | {str(r['trial_verdict'])[:56]}"
             )
     pde = mat[mat["gene"] == "PDE1B"].iloc[0]
     gpr = mat[mat["gene"] == "GPR22"].iloc[0]

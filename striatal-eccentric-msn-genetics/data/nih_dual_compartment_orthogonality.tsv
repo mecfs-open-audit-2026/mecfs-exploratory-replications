@@ -142,4 +142,3 @@ WithinGroup_Grip_VO2_Audit	PSI_3iso_vs_PeakVO2rel	psi_ugp2_long_3iso	PeakVO2rel	
 WithinGroup_Grip_VO2_Audit	PSI_3iso_vs_PeakVO2rel	psi_ugp2_long_3iso	PeakVO2rel	7_All_AdjCase+Sex+Age+Type1+Cis	13	0.6338	0.02001	0.5385	0.3874	0.34308	0.48849	0.3425	
 WithinGroup_Grip_VO2_Audit	PSI_3iso_vs_PeakVO2rel	psi_ugp2_long_3iso	PeakVO2rel	10_Clean21_Unadj	11	0.563	0.07132	0.4727	0.563	0.07132	0.10328	0.0732	
 WithinGroup_Grip_VO2_Audit	PSI_3iso_vs_PeakVO2rel	psi_ugp2_long_3iso	PeakVO2rel	11_Clean21_AdjCase	11	0.563	0.07132	0.4727	0.4356	0.2083	0.33507	0.2082	
-WithinGroup_Grip_VO2_Audit	PSI_3iso_vs_PeakVO2rel	psi_ugp2_long_3iso	PeakVO2rel	12_Clean21_ME_Only	4	0.7205	0.27947	0.2	0.7205	0.27947	0.52927	0.3453	

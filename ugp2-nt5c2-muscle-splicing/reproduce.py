@@ -4,9 +4,10 @@ Standalone 100% Public-Data Reproduction Script:
   UGP2 Muscle-II (508-aa, Promoter P2) Collapse, NT5C2 AS-NMD Poison Exon & DecodeME Colocalization,
   WASF3 / XBP1s (26-nt) Falsification, Metformin RCT Blunting (GSE224900), and Drug-Perturbation Screen.
 
-Zero hardcoded results: every statistic is computed directly from anonymized raw splice-junction count
-tables (derived via src/sra_junction_scan_v2.cpp on public NCBI SRA runs) and live public NCBI GEO
-count matrices (GSE245661 and GSE224900). Zero participant or raw GEO/SRA sample IDs are emitted.
+Zero hardcoded results: every statistic is computed directly from derived per-biopsy splice-junction
+summary tables (computed via src/sra_junction_scan_v2.cpp on open-access NCBI SRA runs; sequencing-depth
+fingerprints and per-sample QC flags removed) and live public NCBI GEO count matrices (GSE245661 and
+GSE224900). Zero participant or raw GEO/SRA sample IDs are emitted.
 
 Usage:
   python reproduce.py --download
@@ -141,11 +142,9 @@ def section1_wasf3_xbp1_falsification(nih: pd.DataFrame, cache_dir: Path, allow_
         f"OR={or_x:.3f}, Fisher p={p_fish_x:.4f}, sample Welch p={p_welch_x:.4f}"
     )
 
-    # Raw-read WASF3 & HSPA5 normalized per 100M bases
-    b100 = nih["total_bases"] / 1e8
-    wasf3_rpm = np.log2(nih["WASF3_j1"] / b100 + 0.1)
-    hspa5_rpm = np.log2(nih["HSPA5_j1"] / b100 + 0.1)
-    t1_raw = nih["MYH7_j1"] / np.maximum(1, nih["MYH7_j1"] + nih["MYH2_j1"] + nih["MYH1_j1"])
+    # Raw-read WASF3 & HSPA5 normalized per 100M bases (precomputed to omit exact SRA depth fingerprints)
+    wasf3_rpm = nih["WASF3_rpm"]
+    hspa5_rpm = nih["HSPA5_rpm"]
     d_w_raw = wasf3_rpm[nih["case"] == 1].mean() - wasf3_rpm[nih["case"] == 0].mean()
     p_w_raw = stats.ttest_ind(wasf3_rpm[nih["case"] == 1], wasf3_rpm[nih["case"] == 0], equal_var=False).pvalue
     d_h_raw = hspa5_rpm[nih["case"] == 1].mean() - hspa5_rpm[nih["case"] == 0].mean()
@@ -232,10 +231,10 @@ def section2_ugp2_discovery_and_specificity(nih: pd.DataFrame, m9: pd.DataFrame,
 
     report_subset("All GSE245661 (psi_long_full)", df, "psi_long_full", ["psi_ex2b_acc", "g_vps_dos"])
     report_subset("All GSE245661 + TIN", df, "psi_long_full", ["psi_ex2b_acc", "g_vps_dos", "tin_5p3p_z"])
-    report_subset("Clean n=21 (excl sex/chrM)", df[df["clean21"] == 1], "psi_long_full", ["psi_ex2b_acc", "g_vps_dos"])
+    report_subset("Sensitivity QC-filtered n=21", df[df["clean21"] == 1], "psi_long_full", ["psi_ex2b_acc", "g_vps_dos"])
     report_subset("VPS54 CC homozygotes (3iso)", df[df["g_vps_call"] == 0], "psi_long_3iso", ["psi_ex2b_acc"])
     report_subset("VPS54 CC homozygotes (full)", df[df["g_vps_call"] == 0], "psi_long_full", ["psi_ex2b_acc"])
-    report_subset("VPS54 CC Clean n=16 (full)", df[(df["clean21"] == 1) & (df["g_vps_call"] == 0)], "psi_long_full", ["psi_ex2b_acc"])
+    report_subset("VPS54 CC QC-filtered n=16 (full)", df[(df["clean21"] == 1) & (df["g_vps_call"] == 0)], "psi_long_full", ["psi_ex2b_acc"])
 
     # 2B. Matched 300-gene dual-promoter rank (apples-to-apples, NO cis adjustment)
     for tlabel, flt in [
@@ -374,7 +373,6 @@ def section3_nt5c2_poison_and_coloc(m9: pd.DataFrame) -> None:
     print("=" * 84)
     m = m9.copy()
     m["psi_nt_poison"] = m["n_pin"] / np.maximum(1, m["n_pin"] + m["n_can"])
-    m["UGP2_long_rpm"] = np.log2(m["uL"] / (m["gb"] * 10.0) + 0.1)
     m["UGP2_long_over_NT5C2"] = m["UGP2_long_rpm"] - m["NT5C2_const_rpm"]
 
     # 3A. 5-week strict bed rest (GSE186045): Control vs Exercise countermeasure
@@ -427,14 +425,14 @@ def section3_nt5c2_poison_and_coloc(m9: pd.DataFrame) -> None:
 
 
 def section4_drug_perturbation_screen() -> None:
-    drug_fp = DATA / "drug_perturbation_splicing_anonymized.tsv"
+    drug_fp = DATA / "drug_perturbation_splicing_derived_sra.tsv"
     if not drug_fp.exists():
         return
     print("\n" + "=" * 84)
-    print("SECTION 4 — HUMAN DRUG & GENETIC PERTURBATION SPLICING SCREEN (RAW SRA READS)")
+    print("SECTION 4 — HUMAN DRUG & GENETIC PERTURBATION SPLICING SCREEN (DERIVED SRA SUMMARIES)")
     print("=" * 84)
     dm = pd.read_table(drug_fp)
-    print(f"  Total perturbation bio samples={len(dm)} ({int(dm['n_runs'].sum())} SRA runs, {dm['gb'].sum():.1f} Gb) | ex2b_A={int(dm['e2b_A'].sum())} vs ex2b_G={int(dm['e2b_G'].sum())}")
+    print(f"  Total perturbation bio samples={len(dm)} ({int(dm['n_runs'].sum())} public SRA runs) | ex2b_A={int(dm['e2b_A'].sum())} vs ex2b_G={int(dm['e2b_G'].sum())}")
     for (coh, arm), g in dm.groupby(["cohort", "arm"]):
         print(
             f"    {coh:32s} | {arm:24s} (n={len(g):2d}): "
@@ -500,8 +498,8 @@ def main() -> None:
         run_sra_scanner(args.scan_sra, args.compile_scanner)
         return
 
-    nih = pd.read_table(DATA / "nih_gse245661_splicing_anonymized.tsv")
-    m9 = pd.read_table(DATA / "muscle_9cohort_n428_splicing_anonymized.tsv")
+    nih = pd.read_table(DATA / "nih_gse245661_splicing_derived_sra.tsv")
+    m9 = pd.read_table(DATA / "muscle_9cohort_n428_splicing_derived_sra.tsv")
     dp300 = pd.read_table(DATA / "nih_300gene_dual_promoter_control.tsv")
 
     section1_wasf3_xbp1_falsification(nih, args.cache_dir, args.download)

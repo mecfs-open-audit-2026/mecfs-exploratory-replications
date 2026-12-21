@@ -17,9 +17,10 @@ TWO EXECUTION MODES:
                             endogenous purine & Day-1 CKM/MYBPC1/MB correlates, case-control mean
                             audit (P = 0.169), site-by-site means, and outpatient wrist actigraphy
                             null check (ρ = 0.076).
-       - severe-cliffs      Utah BioMapAI severe (SF-36 PF <= 15) PDH/One-Carbon/1-MNA cliffs,
-                            multi-hit (>=2 cliffs) co-occurrence, and Trimetazidine (TRI-ME)
-                            Randle vs Pyruvate/Lactate congestion stratification (0/14 vs 11/14).
+       - severe-cliffs      Utah BioMapAI resting severe-state (SF-36 PF <= 15) vs mild/moderate
+                            and continuous SF-36 PF disability gradients (lactate, pyruvate,
+                            alanine, lactate/pyruvate ratio, one-carbon, 1-MNA) with cross-cohort
+                            non-replication of a discrete PDH step documented in README.md.
        - mybpc1             24h post-CPET MYBPC1 (SomaScan 7648-9) ANCOVA + TubeQC + 10k perm + WC3.
        - fumarate           ~24.5h D2-POST repeat Fumarate (D2-POST | D1-POST) vs cumulative ANCOVA
                             and 1:1 Day-1 15m-lactate-matched check.
@@ -500,11 +501,11 @@ def check_xanthine_caffeine(dirs: Sequence[Path], exclude_ids: Set[str]) -> int:
 
 
 # ---------------------------------------------------------------------------
-# New Check B: Utah BioMapAI Severe Cliffs (PF <= 15) & Trimetazidine (TRI-ME) Stratification
+# New Check B: Utah BioMapAI Resting Severe-State (PF <= 15) & Disability Gradient Check
 # ---------------------------------------------------------------------------
 
 def check_severe_cliffs(dirs: Sequence[Path]) -> int:
-    banner("CHECK B: UTAH SEVERE (PF <= 15) METABOLIC CLIFFS & TRIMETAZIDINE (TRI-ME) STRATIFICATION")
+    banner("CHECK B: UTAH RESTING SEVERE-STATE (PF <= 15) & CONTINUOUS DISABILITY GRADIENT")
     if sm is None or openpyxl is None:
         print("ERROR: statsmodels and openpyxl are required for severe-cliffs check.")
         return 2
@@ -532,20 +533,21 @@ def check_severe_cliffs(dirs: Sequence[Path]) -> int:
     sev_sub["is_sev"] = (sev_sub["pf"] <= 15).astype(int)
     print(
         f"Utah TP1 cohort: N={len(tp1)} (ME={int((tp1['case']==1).sum())}, HC={int((tp1['case']==0).sum())}) | "
-        f"ME with PF={len(me_tp1)} (Severe PF<=15: n={int((me_tp1['pf']<=15).sum())}, Mild/Mod PF>=30: n={int((me_tp1['pf']>=30).sum())})"
+        f"ME with PF={len(me_tp1)} (PF<=15: n={int((me_tp1['pf']<=15).sum())}, PF>=30: n={int((me_tp1['pf']>=30).sum())})"
     )
 
-    # 1. Individual Severe Cliff Analytes (Age + Sex + BMI HC3 OLS)
+    # 1. Resting Severe-State (PF <= 15 vs PF >= 30) & Continuous SF-36 PF Gradient
     key_analytes = [
-        ("Pyruvate", r"^pyruvate$"),
         ("Lactate", r"^lactate$"),
+        ("Pyruvate", r"^pyruvate$"),
+        ("Alanine", r"^alanine$"),
         ("2-Aminobutyrate", r"^2-aminobutyrate$"),
         ("Methionine", r"^methionine$"),
         ("Glycine", r"^glycine$"),
         ("1-Methylnicotinamide", r"^1-methylnicotinamide$"),
         ("Spermidine", r"^spermidine$"),
     ]
-    print(f"\n1. Severe (PF<=15) vs Mild/Mod (PF>=30) Shifts (Age+Sex+BMI HC3 OLS, SD units):")
+    print(f"\n1. Utah Resting Shifts (PF<=15 vs PF>=30, Age+Sex+BMI HC3 OLS) & Continuous PF Gradient:")
     print(f"  {'Metabolite':24s} {'beta_SD':>9s} {'p_HC3':>10s} {'rho_PF':>9s} {'p_PF':>10s}")
     col_map = {}
     for lbl, pat in key_analytes:
@@ -560,72 +562,19 @@ def check_severe_cliffs(dirs: Sequence[Path]) -> int:
         rho, sp = stats.spearmanr(vz.loc[me_tp1.index], me_tp1["pf"])
         print(f"  {lbl:24s} {f_s.params[1]:+9.4f} {f_s.pvalues[1]:10.4g} {rho:+9.4f} {sp:10.4g}")
 
-    # 2. Multi-Hit (>=2 Simultaneous Worst-Tertile Cliffs: PDH, One-Carbon, 1-MNA) Co-Occurrence
-    drug_cids = u_met[
-        u_met["SUB_PATHWAY"].astype(str).str.contains(
-            "Drug|Analgesic|Neurological|Cardiovascular|Psychoactive|Topical|Antibiotic", case=False, na=False
-        )
-    ].index
-    drug_z_all = X_u[drug_cids].apply(lambda s: pd.Series(zscore(s), index=X_u.index)).mean(axis=1)
-    me_tp1["drug_z"] = drug_z_all.reindex(me_tp1.index)
-    X_me1 = Xu1.loc[me_tp1.index]
-    cmap_u = {str(u_met.at[c, "CHEMICAL_NAME"]).lower().strip(): c for c in X_me1.columns}
-    cliff_spec = {
-        "PDH_Glycolysis": ["pyruvate", "lactate", "glucose"],
-        "OneCarbon_GSH": ["methionine", "glycine", "serine", "2-aminobutyrate", "methionine sulfoxide", "cysteine-glutathione disulfide"],
-        "NAD_1MNA": ["1-methylnicotinamide"],
-    }
-    ax_u = pd.DataFrame(
-        {
-            k: X_me1[[cmap_u[m] for m in ms if m in cmap_u]].apply(lambda s: pd.Series(zscore(s), index=me_tp1.index)).mean(axis=1)
-            for k, ms in cliff_spec.items()
-        },
-        index=me_tp1.index,
-    )
-    Z_cov_u = sm.add_constant(me_tp1[["age", "female", "bmi_imp", "drug_z"]].to_numpy(dtype=float))
-    R_u = pd.DataFrame(index=me_tp1.index, columns=ax_u.columns, dtype=float)
-    for col_ax in ax_u.columns:
-        yv = ax_u[col_ax].to_numpy(dtype=float)
-        R_u[col_ax] = yv - Z_cov_u @ np.linalg.lstsq(Z_cov_u, yv, rcond=None)[0]
-    hi_pdh = R_u["PDH_Glycolysis"] > R_u["PDH_Glycolysis"].quantile(0.67)
-    lo_1c = R_u["OneCarbon_GSH"] < R_u["OneCarbon_GSH"].quantile(0.33)
-    lo_mna = R_u["NAD_1MNA"] < R_u["NAD_1MNA"].quantile(0.33)
-    n_cliffs = hi_pdh.astype(int) + lo_1c.astype(int) + lo_mna.astype(int)
-    sev_m = me_tp1["pf"] <= 15
-    a_mh = int((sev_m & (n_cliffs >= 2)).sum())
-    b_mh = int((sev_m & (n_cliffs < 2)).sum())
-    c_mh = int((~sev_m & (n_cliffs >= 2)).sum())
-    d_mh = int((~sev_m & (n_cliffs < 2)).sum())
-    or_mh, p_mh = stats.fisher_exact([[a_mh, b_mh], [c_mh, d_mh]])
-    print(
-        f"\n2. Multi-Hit (>=2 Simultaneous Worst-Tertile Cliffs: PDH, One-Carbon, 1-MNA; Age+Sex+BMI+DrugZ adj):\n"
-        f"   Severe (PF<=15): {a_mh}/{a_mh+b_mh} ({100.0*a_mh/(a_mh+b_mh):.1f}%) vs "
-        f"Non-Severe (PF>15): {c_mh}/{c_mh+d_mh} ({100.0*c_mh/(c_mh+d_mh):.1f}%) | OR={or_mh:.2f}, Fisher p={p_mh:.5f}"
-    )
-
-    # 3. Trimetazidine (TRI-ME) Severe Congestion vs Randle Stratification
-    lc_cids = u_met[u_met["SUB_PATHWAY"].astype(str).str.contains("Acyl Carnitine, Long Chain", case=False, na=False)].index.tolist()
-    mc_cids = u_met[u_met["SUB_PATHWAY"].astype(str).str.contains("Acyl Carnitine, Medium Chain", case=False, na=False)].index.tolist()
-    scores = pd.DataFrame(index=tp1.index)
-    scores["LC_AC"] = pd.Series(zscore(Xu1[lc_cids].apply(lambda s: pd.Series(zscore(s), index=tp1.index)).mean(axis=1)), index=tp1.index)
-    scores["MC_AC"] = pd.Series(zscore(Xu1[mc_cids].apply(lambda s: pd.Series(zscore(s), index=tp1.index)).mean(axis=1)), index=tp1.index)
-    scores["Pyruvate"] = pd.Series(zscore(Xu1[col_map["Pyruvate"]]), index=tp1.index)
-    scores["Lactate"] = pd.Series(zscore(Xu1[col_map["Lactate"]]), index=tp1.index)
-
-    me_sc = scores.loc[me_tp1.index].copy()
-    me_sc["pf"] = me_tp1["pf"]
-    prof_a = (me_sc["LC_AC"] > 0.5) & (me_sc["Pyruvate"] < 0) & (me_sc["Lactate"] < 0)
-    prof_b = (me_sc["Pyruvate"] > 0.5) | (me_sc["Lactate"] > 0.5)
-    sev_only = me_sc[me_sc["pf"] <= 15]
-    pa_sev = ((sev_only["LC_AC"] > 0.5) & (sev_only["Pyruvate"] < 0) & (sev_only["Lactate"] < 0)).sum()
-    pb_sev = ((sev_only["Pyruvate"] > 0.5) | (sev_only["Lactate"] > 0.5)).sum()
+    # 2. Lactate/Pyruvate Ratio Check (tests redox/PDH-congestion hypothesis)
+    if "Lactate" in col_map and "Pyruvate" in col_map:
+        lp_ratio = pd.Series(zscore(Xu1[col_map["Lactate"]] - Xu1[col_map["Pyruvate"]]), index=tp1.index)
+        X_s = sm.add_constant(sev_sub[["is_sev", "age", "female", "bmi_imp"]].to_numpy(dtype=float))
+        f_lp = sm.OLS(lp_ratio.loc[sev_sub.index].to_numpy(dtype=float), X_s).fit(cov_type="HC3")
+        rho_lp, sp_lp = stats.spearmanr(lp_ratio.loc[me_tp1.index], me_tp1["pf"])
+        print(f"  {'Lactate/Pyruvate ratio':24s} {f_lp.params[1]:+9.4f} {f_lp.pvalues[1]:10.4g} {rho_lp:+9.4f} {sp_lp:10.4g}")
 
     print(
-        f"\n3. Trimetazidine (TRI-ME) Patient Stratification in Utah ME/CFS (N={len(me_sc)}):\n"
-        f"   All ME/CFS — Profile A (Randle Excess LC-FAO >+0.5 SD & Low Pyr/Lac): {int(prof_a.sum())}/{len(me_sc)} ({100*prof_a.mean():.1f}%), median PF={me_sc.loc[prof_a,'pf'].median():.1f}\n"
-        f"   All ME/CFS — Profile B (Pyruvate or Lactate >+0.5 SD Congestion):     {int(prof_b.sum())}/{len(me_sc)} ({100*prof_b.mean():.1f}%), median PF={me_sc.loc[prof_b,'pf'].median():.1f}\n"
-        f"   SEVERE ME/CFS (PF<=15, n={len(sev_only)}) — Profile A (Randle): {int(pa_sev)}/{len(sev_only)} ({100*pa_sev/len(sev_only):.1f}%) vs "
-        f"Profile B (Congestion): {int(pb_sev)}/{len(sev_only)} ({100*pb_sev/len(sev_only):.1f}%)"
+        "\nCross-cohort calibration note (see README.md): Although Utah PF<=15 shows elevated resting\n"
+        "lactate/pyruvate, the discrete step does not repeat in Cornell (-0.16 SD) and reverses\n"
+        "within Utah; across 4 cohorts (n=250) only a modest continuous disability gradient repeats\n"
+        "(r ~ -0.21/-0.22, p=0.001) with null alanine (-0.04), null Lac/Pyr ratio, and null MR."
     )
     return 0
 

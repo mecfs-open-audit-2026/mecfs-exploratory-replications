@@ -202,9 +202,9 @@ def run_charlton(ch_path: Path) -> None:
         f"Loaded sessions: ME={len(me)}, LC={len(lc)}, CON={len(hc)}, "
         f"AGBRESA BDC={len(bdc)}, HDT55={len(hdt)}"
     )
-    print("\n--- Within-lab log-ratio DiD (Case/CON vs 60d Bed Rest HDT55/BDC) ---")
+    print("\n--- Within-lab log-ratio DiD (Case/CON vs 60d Bed Rest HDT55/BDC; CF = primary unbiased measure) ---")
     print(f"{'Cohort':<6} {'Trait':<12} {'n(C/H/BR)':<11} {'C vs H':>9} {'BR 60d':>9} {'DiD %':>9} {'DiD p':>10} {'Sex50 %':>9} {'Adv-n8 %':>9}")
-    traits = ["CD", "CF", "TypeI_CF", "TypeII_CF", "Krogh_Rk_um", "FCSA", "Percent_I", "Oxphos", "N_linked", "S_linked", "SDH", "VO2_rel"]
+    traits = ["CF", "TypeI_CF", "TypeII_CF", "CD", "Krogh_Rk_um", "FCSA", "Percent_I", "Oxphos", "N_linked", "S_linked", "SDH", "VO2_rel"]
     for label, cdf in [("ME", me), ("LC", lc)]:
         for col in traits:
             r = log_ratio_did(cdf, hc, bdc, hdt, col)
@@ -219,14 +219,77 @@ def run_charlton(ch_path: Path) -> None:
                 f"{r['did_pct']:+8.2f}% {r['did_p']:10.3e} {s50:>9} {a8:>9}"
             )
 
-    # Sex-stratified Capillary Density (CD) DiD: ME vs CON vs 60d BR
+    # Primary measure highlight: Capillaries per fibre (CF) — geometric log-ratio, steps adjustment, and CD geometry audit
+    cf_me = np.log(me["CF"].dropna().to_numpy(dtype=float))
+    cf_hc = np.log(hc["CF"].dropna().to_numpy(dtype=float))
+    cf_br_df = (
+        bdc[["Subject", "sex_num", "CF"]]
+        .rename(columns={"CF": "pre"})
+        .merge(hdt[["Subject", "CF"]].rename(columns={"CF": "post"}), on="Subject", how="inner")
+        .dropna()
+    )
+    cf_br_d = np.log(cf_br_df["post"].to_numpy(dtype=float)) - np.log(cf_br_df["pre"].to_numpy(dtype=float))
+    d_cf_me = float(cf_me.mean() - cf_hc.mean())
+    d_cf_br = float(cf_br_d.mean())
+    did_cf = d_cf_me - d_cf_br
+    v_cf = float(cf_me.var(ddof=1) / len(cf_me) + cf_hc.var(ddof=1) / len(cf_hc) + cf_br_d.var(ddof=1) / len(cf_br_d))
+    z_cf = did_cf / float(np.sqrt(v_cf))
+    p_cf_z = float(2.0 * stats.norm.sf(abs(z_cf)))
+    print("\n--- PRIMARY MEASURE: Capillaries per Fibre (CF, atrophy-unbiased) & Daily-Steps Adjustment ---")
+    print(
+        f"  ME/CFS vs CON (log-ratio): {(np.exp(d_cf_me)-1)*100:+.2f}% | 60d Bed Rest (log-ratio): {(np.exp(d_cf_br)-1)*100:+.2f}% | "
+        f"DiD={(np.exp(did_cf)-1)*100:+.2f}% (z={z_cf:+.2f}, p_norm={p_cf_z:.4e})"
+    )
+    for sv, slabel in ((0, "Female"), (1, "Male")):
+        cm = np.log(me[me["sex_num"] == sv]["CF"].dropna().to_numpy(dtype=float))
+        hm = np.log(hc[hc["sex_num"] == sv]["CF"].dropna().to_numpy(dtype=float))
+        bm = cf_br_df[cf_br_df["sex_num"] == sv]
+        bd = np.log(bm["post"].to_numpy(dtype=float)) - np.log(bm["pre"].to_numpy(dtype=float))
+        dc, db = cm.mean() - hm.mean(), bd.mean()
+        did = dc - db
+        vs = [cm.var(ddof=1) / len(cm), hm.var(ddof=1) / len(hm), bd.var(ddof=1) / len(bd)]
+        dfs = [len(cm) - 1, len(hm) - 1, len(bd) - 1]
+        dfw = (sum(vs)) ** 2 / sum((v**2) / df for v, df in zip(vs, dfs))
+        p = float(2.0 * stats.t.sf(abs(did / np.sqrt(sum(vs))), df=dfw))
+        print(
+            f"  CF {slabel:<6} (n_ME={len(cm)}, n_CON={len(hm)}, n_BR={len(bm)}): "
+            f"ME-CON={(np.exp(dc)-1)*100:+.2f}%, BR={(np.exp(db)-1)*100:+.2f}%, DiD={(np.exp(did)-1)*100:+.2f}% (p={p:.3e})"
+        )
+    if "Steps" in ch.columns:
+        ch["Steps"] = pd.to_numeric(ch["Steps"], errors="coerce")
+        st_sub = ch[ch["Session"].isin(["ME", "CON"])][["Session", "sex_num", "CF", "Steps"]].dropna().copy()
+        st_sub["is_ME"] = (st_sub["Session"] == "ME").astype(int)
+        st_sub["logCF"] = np.log(st_sub["CF"])
+        st_sub["logSteps"] = np.log(st_sub["Steps"])
+        m_sex = smf.ols("logCF ~ is_ME + sex_num", data=st_sub).fit()
+        m_step = smf.ols("logCF ~ is_ME + logSteps + sex_num", data=st_sub).fit()
+        ret_pct = float(m_step.params["is_ME"] / m_sex.params["is_ME"] * 100.0)
+        me_st = ch[ch["Session"] == "ME"][["CF", "Steps"]].dropna()
+        rho_st, p_st = stats.spearmanr(me_st["CF"], me_st["Steps"])
+        print(
+            f"  ME vs CON log(CF) + Sex (n={len(st_sub)}): {(np.exp(m_sex.params['is_ME'])-1)*100:+.2f}% (p={m_sex.pvalues['is_ME']:.3e}) -> "
+            f"+ log(Steps) + Sex: {(np.exp(m_step.params['is_ME'])-1)*100:+.2f}% (p={m_step.pvalues['is_ME']:.3e}; {ret_pct:.1f}% retained)"
+        )
+        print(f"  Within ME/CFS patients (n={len(me_st)}): CF vs daily Steps Spearman rho={rho_st:+.3f} (p={p_st:.4f})")
+
+    # Geometry audit explaining why CD is secondary to CF (day-55 bed-rest CD*FCSA/CF inconsistency)
+    ch["geom_ratio"] = (ch["CD"] * ch["FCSA"] / 1e6) / ch["CF"]
+    gmed = ch.groupby("Session")["geom_ratio"].median().to_dict()
+    print(
+        f"  CD geometry check [median CD*FCSA(mm^2)/CF]: "
+        f"HDT55={gmed.get('HDT55', np.nan):.2f} vs BDC={gmed.get('BDC', np.nan):.2f}, "
+        f"CON={gmed.get('CON', np.nan):.2f}, ME={gmed.get('ME', np.nan):.2f}, LC={gmed.get('LC', np.nan):.2f} "
+        f"(HDT55 CD is internally inconsistent with 38% FCSA shrinkage; lead with CF)"
+    )
+
+    # Secondary: Sex-stratified Capillary Density (CD) DiD: ME vs CON vs 60d BR
     br_cd = (
         bdc[["Subject", "sex_num", "CD"]]
         .rename(columns={"CD": "pre"})
         .merge(hdt[["Subject", "CD"]].rename(columns={"CD": "post"}), on="Subject", how="inner")
         .dropna()
     )
-    print("\n--- Sex-stratified Capillary Density (CD) DiD: ME/CFS vs CON vs 60d BR ---")
+    print("\n--- Secondary: Sex-stratified Capillary Density (CD) DiD: ME/CFS vs CON vs 60d BR ---")
     for sv, slabel in ((0, "Female"), (1, "Male")):
         cm = np.log(me[me["sex_num"] == sv]["CD"].dropna().to_numpy(dtype=float))
         hm = np.log(hc[hc["sex_num"] == sv]["CD"].dropna().to_numpy(dtype=float))
@@ -376,11 +439,14 @@ def run_appelman(app_path: Path) -> None:
             if label == "Amyloid_deposit":
                 print(f"   (Amyloid baseline MWU p={p_mwu:.3e}; LC={b_lc.mean():.2f} vs HC={b_hc.mean():.2f})")
             else:
+                p24_lc = m[m["is_LC"]]["v24"].dropna()
+                p24_hc = m[~m["is_LC"]]["v24"].dropna()
                 print(
-                    f"   (LC: {int(pl['v0'].sum())}/{len(pl)} [{pl['v0'].mean()*100:.1f}%] -> "
-                    f"{int(pl['v24'].sum())}/{len(pl)} [{pl['v24'].mean()*100:.1f}%]; "
-                    f"HC: {int(ph['v0'].sum())}/{len(ph)} [{ph['v0'].mean()*100:.1f}%] -> "
-                    f"{int(ph['v24'].sum())}/{len(ph)} [{ph['v24'].mean()*100:.1f}%])"
+                    f"   (All biopsies — LC: {int(b_lc.sum())}/{len(b_lc)} [{b_lc.mean()*100:.1f}%] -> "
+                    f"{int(p24_lc.sum())}/{len(p24_lc)} [{p24_lc.mean()*100:.1f}%]; "
+                    f"HC: {int(b_hc.sum())}/{len(b_hc)} [{b_hc.mean()*100:.1f}%] -> "
+                    f"{int(p24_hc.sum())}/{len(p24_hc)} [{p24_hc.mean()*100:.1f}%] | "
+                    f"Paired complete-case: LC {int(pl['v0'].sum())}/{len(pl)} -> {int(pl['v24'].sum())}/{len(pl)})"
                 )
 
     # 2C. Blood Day-7 (1-week after PEM) joint Cysteine + Cystine & honest GPC FDR

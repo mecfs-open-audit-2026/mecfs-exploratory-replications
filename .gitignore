@@ -3,6 +3,9 @@ __pycache__/
 data/
 !ugp2-nt5c2-muscle-splicing/data/
 !ugp2-nt5c2-muscle-splicing/data/*.tsv
+!striatal-eccentric-msn-genetics/data/
+!striatal-eccentric-msn-genetics/data/*.tsv
+!striatal-eccentric-msn-genetics/data/*.tsv.gz
 .cache/
 .geo_cache/
 .DS_Store

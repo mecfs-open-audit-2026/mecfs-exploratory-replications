@@ -1,0 +1,61 @@
+test_tag	group	trait	window	cond_model	n_excluded	NGENES_tested	EMSN_BETA	EMSN_SE	EMSN_Z	EMSN_P	EMSN_FDR31	EMSN_rank_of_31	MSN_Z	MSN_P	top1_supercluster	top1_P
+sc_CFS2_META_PNcondZ_excl_ALL_P_CFS2_LT_1E3	siletti_sc	CFS2_META	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	154	15445	1.8714	0.498	3.758	8.6036e-05	0.00267	1	1.865	0.031107	Eccentric medium spiny neuron	8.6036e-05
+sc_CFS2_META_PNcondZ_excl_ALL_P_CFS2_LT_1E4	siletti_sc	CFS2_META	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	54	15545	1.8797	0.5061	3.714	0.00010256	0.00318	1	2.441	0.0073337	Eccentric medium spiny neuron	0.00010256
+sc_CFS2_META_PNcondZ_excl_CHR1_LRRC7_LOCUS	siletti_sc	CFS2_META	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	15	15584	1.8127	0.5126	3.536	0.00020351	0.00631	1	2.43	0.0075509	Eccentric medium spiny neuron	0.00020351
+sc_CFS2_META_PNcondZ_excl_CHR7_GPR22_COG5_LOCUS	siletti_sc	CFS2_META	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	12	15587	1.8959	0.5117	3.705	0.00010605	0.00329	1	2.479	0.0065967	Eccentric medium spiny neuron	0.00010605
+sc_CFS2_META_PNcondZ_excl_FAMOUS_8_GIANTS	siletti_sc	CFS2_META	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	8	15591	1.8547	0.5122	3.621	0.00014741	0.00457	1	2.469	0.0067812	Eccentric medium spiny neuron	0.00014741
+sc_CFS2_META_PNcondZ_excl_LEN_DECILES_9_10	siletti_sc	CFS2_META	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	3120	12479	1.8983	0.6034	3.146	0.00083071	0.02575	1	2.239	0.012597	Eccentric medium spiny neuron	0.00083071
+sc_CFS2_META_PNcondZ_excl_LEN_DECILE_10	siletti_sc	CFS2_META	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	1560	14039	1.7535	0.5576	3.145	0.00083332	0.02583	1	2.56	0.0052349	Eccentric medium spiny neuron	0.00083332
+sc_CFS2_META_PNcondZ_excl_LEN_GT_100KB	siletti_sc	CFS2_META	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	2919	12680	1.7602	0.596	2.954	0.0015749	0.04882	1	2.179	0.014686	Eccentric medium spiny neuron	0.0015749
+sc_CFS2_META_PNcondZ_excl_LEN_GT_200KB	siletti_sc	CFS2_META	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	1208	14391	1.7249	0.5478	3.148	0.0008227	0.0255	1	2.415	0.0078727	Eccentric medium spiny neuron	0.0008227
+sc_CFS2_META_PNcondZ_excl_NONE	siletti_sc	CFS2_META	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	0	15599	1.8703	0.5121	3.652	0.00013041	0.00404	1	2.471	0.0067488	Eccentric medium spiny neuron	0.00013041
+sc_CFS2_META_PNcondZ_excl_TOP10_DRIVERS	siletti_sc	CFS2_META	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	10	15589	1.4744	0.5236	2.816	0.0024346	0.07547	1	2.335	0.0097778	Eccentric medium spiny neuron	0.0024346
+sc_CFS2_META_PNcondZ_excl_TOP10_EMSN_BY_ZCFS2	siletti_sc	CFS2_META	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	10	15589	1.7366	0.5112	3.397	0.0003414	0.01058	1	2.313	0.010382	Eccentric medium spiny neuron	0.0003414
+sc_CFS2_META_PNcondZ_excl_TOP20_DRIVERS	siletti_sc	CFS2_META	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	20	15579	1.1698	0.5294	2.21	0.013575	0.22675	1	2.009	0.02227	Eccentric medium spiny neuron	0.013575
+sc_CFS2_META_PNcondZ_excl_TOP50_DRIVERS	siletti_sc	CFS2_META	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	50	15549	0.4945	0.5535	0.893	0.18584	0.48009	12	1.676	0.046924	Upper-layer intratelencephalic	0.012568
+sc_CFS2_META_PNcondZ_excl_TOP5_DRIVERS	siletti_sc	CFS2_META	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	5	15594	1.6557	0.5186	3.192	0.00070707	0.02192	1	2.454	0.0070697	Eccentric medium spiny neuron	0.00070707
+sc_CFS2_META_PNcondZ_plusLEN	siletti_sc	CFS2_META	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4,LOG10_LEN_KB	0	15599	1.9138	0.5124	3.735	9.4307e-05	0.00292	1	2.624	0.0043481	Eccentric medium spiny neuron	9.4307e-05
+sc_CFS2_META_PNcondZ_plusLEN_NSNPS	siletti_sc	CFS2_META	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4,LOG10_LEN_KB,LOG10_NSNPS	0	15599	1.8792	0.5125	3.667	0.00012333	0.00382	1	2.561	0.0052302	Eccentric medium spiny neuron	0.00012333
+sc_CFS2_META_PNcondZ_plusLEN_exclD10	siletti_sc	CFS2_META	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4,LOG10_LEN_KB	1560	14039	1.7633	0.5584	3.158	0.00079611	0.02468	1	2.583	0.0048999	Eccentric medium spiny neuron	0.00079611
+sc_ME_all_w0_PN	siletti_sc_w0	ME_all	w0	AvgExpr,PanNeuron	0	15605	1.7015	0.5142	3.309	0.00046924	0.01455	1	2.263	0.011839	Eccentric medium spiny neuron	0.00046924
+sc_ME_all_w0_PNcondZ	siletti_sc_w0	ME_all	w0	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	0	15515	1.5897	0.5108	3.112	0.00093005	0.02883	1	2.355	0.0092591	Eccentric medium spiny neuron	0.00093005
+sc_ME_all_w0_PNcondZ_exclD10	siletti_sc_w0	ME_all	w0	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	1560	13955	1.8278	0.5537	3.301	0.0004829	0.01497	1	2.376	0.0087679	Eccentric medium spiny neuron	0.0004829
+sc_ME_all_w0_PNcondZ_plusLEN	siletti_sc_w0	ME_all	w0	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4,LOG10_LEN_KB	0	15515	1.6464	0.5114	3.219	0.00064356	0.01995	1	2.554	0.0053243	Eccentric medium spiny neuron	0.00064356
+sc_ME_all_PNcondZ_excl_ALL_P_CFS2_LT_1E3	siletti_sc	ME_all	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	154	15445	1.6371	0.5095	3.213	0.00065882	0.02042	1	1.941	0.026129	Eccentric medium spiny neuron	0.00065882
+sc_ME_all_PNcondZ_excl_ALL_P_CFS2_LT_1E4	siletti_sc	ME_all	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	54	15545	1.6479	0.5163	3.192	0.00070903	0.02198	1	2.495	0.0063063	Eccentric medium spiny neuron	0.00070903
+sc_ME_all_PNcondZ_excl_CHR1_LRRC7_LOCUS	siletti_sc	ME_all	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	15	15584	1.5606	0.522	2.99	0.0013982	0.04334	1	2.465	0.0068665	Eccentric medium spiny neuron	0.0013982
+sc_ME_all_PNcondZ_excl_CHR7_GPR22_COG5_LOCUS	siletti_sc	ME_all	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	12	15587	1.6486	0.5212	3.163	0.00078264	0.02426	1	2.551	0.0053791	Eccentric medium spiny neuron	0.00078264
+sc_ME_all_PNcondZ_excl_FAMOUS_8_GIANTS	siletti_sc	ME_all	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	8	15591	1.6431	0.5215	3.151	0.00081619	0.0253	1	2.528	0.0057411	Eccentric medium spiny neuron	0.00081619
+sc_ME_all_PNcondZ_excl_LEN_DECILES_9_10	siletti_sc	ME_all	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	3120	12479	1.7942	0.6166	2.91	0.0018125	0.05619	1	2.272	0.011561	Eccentric medium spiny neuron	0.0018125
+sc_ME_all_PNcondZ_excl_LEN_DECILE_10	siletti_sc	ME_all	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	1560	14039	1.8601	0.5688	3.27	0.00053906	0.01671	1	2.736	0.0031135	Eccentric medium spiny neuron	0.00053906
+sc_ME_all_PNcondZ_excl_LEN_GT_100KB	siletti_sc	ME_all	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	2919	12680	1.8366	0.6088	3.017	0.0012803	0.03969	1	2.331	0.0098798	Eccentric medium spiny neuron	0.0012803
+sc_ME_all_PNcondZ_excl_LEN_GT_200KB	siletti_sc	ME_all	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	1208	14391	1.7937	0.5577	3.216	0.00065085	0.02018	1	2.605	0.004597	Eccentric medium spiny neuron	0.00065085
+sc_ME_all_PNcondZ_excl_NONE	siletti_sc	ME_all	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	0	15599	1.6194	0.5215	3.105	0.00095303	0.02954	1	2.521	0.0058618	Eccentric medium spiny neuron	0.00095303
+sc_ME_all_PNcondZ_excl_TOP10_DRIVERS	siletti_sc	ME_all	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	10	15589	1.253	0.5334	2.349	0.0094157	0.112	2	2.369	0.0089172	Medium spiny neuron	0.0089172
+sc_ME_all_PNcondZ_excl_TOP10_EMSN_BY_ZCFS2	siletti_sc	ME_all	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	10	15589	1.4925	0.5208	2.866	0.0020826	0.06456	1	2.379	0.008677	Eccentric medium spiny neuron	0.0020826
+sc_ME_all_PNcondZ_excl_TOP20_DRIVERS	siletti_sc	ME_all	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	20	15579	1.0249	0.5394	1.9	0.028724	0.17809	5	2.1	0.017882	Upper-layer intratelencephalic	0.011784
+sc_ME_all_PNcondZ_excl_TOP50_DRIVERS	siletti_sc	ME_all	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	50	15549	0.454	0.559	0.812	0.20835	0.47939	12	1.705	0.044142	Upper-layer intratelencephalic	0.012267
+sc_ME_all_PNcondZ_excl_TOP5_DRIVERS	siletti_sc	ME_all	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	5	15594	1.4235	0.5283	2.695	0.0035285	0.0993	1	2.489	0.0064066	Eccentric medium spiny neuron	0.0035285
+sc_ME_all_PNcondZ_plusLEN	siletti_sc	ME_all	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4,LOG10_LEN_KB	0	15599	1.668	0.5219	3.196	0.00069874	0.02166	1	2.691	0.0035712	Eccentric medium spiny neuron	0.00069874
+sc_ME_all_PNcondZ_plusLEN_NSNPS	siletti_sc	ME_all	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4,LOG10_LEN_KB,LOG10_NSNPS	0	15599	1.6255	0.522	3.114	0.00092562	0.02869	1	2.617	0.0044402	Eccentric medium spiny neuron	0.00092562
+sc_ME_all_PNcondZ_plusLEN_exclD10	siletti_sc	ME_all	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4,LOG10_LEN_KB	1560	14039	1.8728	0.5696	3.288	0.00050603	0.01569	1	2.767	0.0028332	Eccentric medium spiny neuron	0.00050603
+jack_02_CACNG5	jackknife	CFS2_META	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	1	15598	1.8028	0.5128	3.515	0.0002204	0.00683	1	2.475	0.0066676	Eccentric medium spiny neuron	0.0002204
+jack_01_PBX3	jackknife	CFS2_META	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	1	15598	1.8176	0.5133	3.541	0.00019989	0.0062	1	2.42	0.007768	Eccentric medium spiny neuron	0.00019989
+jack_05_VAX1	jackknife	CFS2_META	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	1	15598	1.8227	0.513	3.553	0.00019107	0.00592	1	2.49	0.0063849	Eccentric medium spiny neuron	0.00019107
+jack_07_EYA2	jackknife	CFS2_META	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	1	15598	1.824	0.5131	3.555	0.00018961	0.00588	1	2.476	0.0066584	Eccentric medium spiny neuron	0.00018961
+jack_08_PTPRQ	jackknife	CFS2_META	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	1	15598	1.8261	0.513	3.56	0.00018623	0.00577	1	2.409	0.0080085	Eccentric medium spiny neuron	0.00018623
+jack_04_PRSS35	jackknife	CFS2_META	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	1	15598	1.8288	0.5133	3.563	0.00018393	0.0057	1	2.477	0.0066347	Eccentric medium spiny neuron	0.00018393
+jack_11_LRRC7	jackknife	CFS2_META	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	1	15598	1.8286	0.5119	3.572	0.00017742	0.0055	1	2.423	0.0077071	Eccentric medium spiny neuron	0.00017742
+jack_17_GNAL	jackknife	CFS2_META	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	1	15598	1.8319	0.5127	3.573	0.00017709	0.00549	1	2.391	0.0084049	Eccentric medium spiny neuron	0.00017709
+jack_20_MN1	jackknife	CFS2_META	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	1	15598	1.8324	0.5127	3.574	0.00017632	0.00547	1	2.399	0.0082179	Eccentric medium spiny neuron	0.00017632
+jack_14_VWDE	jackknife	CFS2_META	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	1	15598	1.8323	0.5121	3.578	0.00017361	0.00538	1	2.428	0.007596	Eccentric medium spiny neuron	0.00017361
+jack_09_WFS1	jackknife	CFS2_META	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	1	15598	1.837	0.5127	3.583	0.00017064	0.00529	1	2.459	0.0069781	Eccentric medium spiny neuron	0.00017064
+jack_06_SCN5A	jackknife	CFS2_META	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	1	15598	1.8405	0.5132	3.587	0.00016822	0.00521	1	2.467	0.0068236	Eccentric medium spiny neuron	0.00016822
+jack_19_PDE1B	jackknife	CFS2_META	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	1	15598	1.8415	0.5125	3.593	0.00016389	0.00508	1	2.421	0.0077516	Eccentric medium spiny neuron	0.00016389
+jack_18_ZNF804B	jackknife	CFS2_META	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	1	15598	1.8435	0.5125	3.597	0.00016156	0.00501	1	2.491	0.0063798	Eccentric medium spiny neuron	0.00016156
+jack_15_LOC285556	jackknife	CFS2_META	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	1	15598	1.8467	0.5129	3.6	0.00015947	0.00494	1	2.422	0.0077185	Eccentric medium spiny neuron	0.00015947
+jack_16_DIRAS3	jackknife	CFS2_META	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	1	15598	1.8469	0.5129	3.601	0.00015925	0.00494	1	2.471	0.0067467	Eccentric medium spiny neuron	0.00015925
+jack_10_LOXHD1	jackknife	CFS2_META	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	1	15598	1.8502	0.5132	3.605	0.0001567	0.00486	1	2.425	0.0076555	Eccentric medium spiny neuron	0.0001567
+jack_12_RXRG	jackknife	CFS2_META	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	1	15598	1.8586	0.5131	3.622	0.00014651	0.00454	1	2.456	0.0070322	Eccentric medium spiny neuron	0.00014651
+jack_13_RXFP1	jackknife	CFS2_META	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	1	15598	1.8595	0.5132	3.623	0.00014604	0.00453	1	2.482	0.0065401	Eccentric medium spiny neuron	0.00014604
+jack_03_NPFFR2	jackknife	CFS2_META	w35_10	AvgExpr,PanNeuron,Z_FM,Z_DEP,Z_EA4	1	15598	1.865	0.5146	3.624	0.00014541	0.00451	1	2.475	0.0066762	Eccentric medium spiny neuron	0.00014541

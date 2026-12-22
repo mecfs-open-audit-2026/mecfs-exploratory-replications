@@ -388,7 +388,7 @@ def check_5_csf_bridge_and_targets():
             print(f"  {panel:24s} | {reg:34s} | {feat:24s} | n={int(r['n']):2d} | beta={r['std_beta']:+.3f}, r={r['r_part']:+.3f}, P={r['p']:.4e}, permP={r['p_perm']:.4f}, FDR={r['fdr']:.4f}")
 
     tgt = pd.read_csv(os.path.join(DATA, "gpr22_cardiac_audit_and_pde1b_bridge.tsv"), sep="\t")
-    print("\n[5B] GPR22 Cardiac-Safety Downgrade vs Clinical-Stage Striatal Modulators (raw GTEx v10 median TPM):")
+    print("\n[5B] GPR22 and Striatal Expression/Genetics Summary (raw GTEx v10 median TPM):")
     for g in ["GPR22", "PDE1B", "DRD1", "ADORA2A", "OPRM1", "GPR6", "PDE10A", "CHRM4", "GPR88", "GPR52"]:
         sub = tgt[tgt["gene"] == g]
         if not sub.empty:
@@ -398,7 +398,7 @@ def check_5_csf_bridge_and_targets():
             ratio_str = f"{nacc/hlv:6.1f}x" if (pd.notna(hlv) and hlv > 0 and pd.notna(nacc)) else "   inf "
             print(
                 f"  {g:8s} | Z_CFS2={r['Z_CFS2_META']:+.2f}, Z_RES={r['Z_CFS2_minus_FM_MDD_EA']:+.2f}, Z_FM={r['Z_FM']:+.2f}, Z_DEP={r['Z_DEP']:+.2f} "
-                f"| GTEx_v10_TPM NAcc={nacc:6.2f} vs Heart_LV={hlv:5.2f} (NAcc/Heart={ratio_str}) | Stage={r['OT_max_stage']} | Tier={r['genetic_tier']}"
+                f"| GTEx_v10_TPM NAcc={nacc:6.2f} vs Heart_LV={hlv:5.2f} (NAcc/Heart={ratio_str}) | Tier={r['genetic_tier']}"
             )
 
 
@@ -505,10 +505,10 @@ def check_8_nih_dual_compartment_orthogonality():
                 )
 
 
-def check_9_druggability_matrix_and_bekhbat_caveat():
-    section("CHECK 9 — 35-TARGET CNS/CARDIAC/BBB MATRIX (RAW GTEx v10 TPM) & BEKHBAT 2025 CAVEAT")
-    mat = pd.read_csv(os.path.join(DATA, "emsn_35target_druggability_matrix.tsv"), sep="\t")
-    print(f"\n[9A] Exploratory Circuit-Probe & Safety Matrix ({len(mat)} Targets, Raw GTEx v10 Median TPM — Research Use Only):")
+def check_9_expression_genetics_matrix_and_bekhbat_caveat():
+    section("CHECK 9 — 35-TARGET EXPRESSION & GENETICS MATRIX (RAW GTEx v10 TPM) & BEKHBAT 2025 CAVEAT")
+    mat = pd.read_csv(os.path.join(DATA, "emsn_35target_expression_and_genetics.tsv"), sep="\t")
+    print(f"\n[9A] Exploratory Striatal Expression & Genetics Matrix ({len(mat)} Genes, Raw GTEx v10 Median TPM — Research Use Only):")
     key_genes = ["PDE1B", "JAK1", "JAK2", "IL6ST", "TACR1", "DRD1", "CALCRL", "OPRM1", "PDE10A", "SLC9A1", "GPR22"]
     for g in key_genes:
         sub = mat[mat["gene"] == g]
@@ -518,7 +518,7 @@ def check_9_druggability_matrix_and_bekhbat_caveat():
             print(
                 f"  {r['gene']:7s} | EMSN4={r['EMSN_4core_CPM']:6.1f} CPM (#{int(r['EMSN_rank31']):2d}) "
                 f"| NAcc={r['GTEx_NAcc_TPM']:6.2f} vs HeartLV={r['GTEx_HeartLV_TPM']:5.2f} ({raw_r}) "
-                f"| Z_CFS2={r['Z_CFS2_META']:+.2f}, Z_MVP={r['Z_MVP_CFS']:+.2f} | {str(r['trial_verdict'])[:56]}"
+                f"| Z_CFS2={r['Z_CFS2_META']:+.2f}, Z_MVP={r['Z_MVP_CFS']:+.2f}, Z_FM={r['Z_FM']:+.2f}, Z_DEP={r['Z_DEP']:+.2f}"
             )
     pde = mat[mat["gene"] == "PDE1B"].iloc[0]
     gpr = mat[mat["gene"] == "GPR22"].iloc[0]
@@ -550,7 +550,7 @@ def main():
     check_6_superconditioning_and_full_eiv()
     check_7_nosological_boundary()
     check_8_nih_dual_compartment_orthogonality()
-    check_9_druggability_matrix_and_bekhbat_caveat()
+    check_9_expression_genetics_matrix_and_bekhbat_caveat()
     print("\n[ALL 9 VERIFICATION CHECKS PASSED — EXIT 0]")
 
 

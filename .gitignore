@@ -8,7 +8,7 @@ data/
 !striatal-eccentric-msn-genetics/data/*.tsv.gz
 !striatal-eccentric-msn-genetics/data/bekhbat2025_ifna_exploratory_redteam.tsv
 !striatal-eccentric-msn-genetics/data/comparator_gwas_qc_and_gtex_controls.tsv
-!striatal-eccentric-msn-genetics/data/emsn_35target_druggability_matrix.tsv
+!striatal-eccentric-msn-genetics/data/emsn_35target_expression_and_genetics.tsv
 !striatal-eccentric-msn-genetics/data/nih_dual_compartment_orthogonality.tsv
 !striatal-eccentric-msn-genetics/data/nosological_18gwas_boundary.tsv
 !striatal-eccentric-msn-genetics/data/siletti31_super6_full_eiv_ranking.tsv

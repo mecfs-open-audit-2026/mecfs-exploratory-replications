@@ -2,7 +2,7 @@
 
 > **Research use only — not clinical advice:** Methodological trial-engineering benchmarks and spontaneous-report queries only; not medical or prescribing advice.
 
-**Verdict / Evidence Strength:** *Methodological benchmarks — confirms backward normalization leakage, pulse-lag ambiguity, one-arm assay pass inflation, and higher 28-day `log(Steps)` precision (ratio 2.66, CI 1.1–6.0 in `n = 27`); our own true-`PF4`/`PPBP` proteomics re-run confirms `ANTXR2` holds as the #1 daily-step protein (not yet externally audited) while downgrading `ALDOA` and `LEP`.*  
+**Verdict / Evidence Strength:** *Methodological benchmarks — confirms backward normalization leakage, pulse-lag ambiguity, one-arm assay pass inflation, and higher 28-day `log(Steps)` precision (ratio 2.66, CI 1.1–6.0 in `n = 27`); in our own true-`PF4`/`PPBP` proteomics re-run (not yet externally audited), `ANTXR2` still holds as the #1 daily-step protein while `ALDOA` and `LEP` drop out.*  
 **Access:** 100% Public (public supplements, live OpenFDA API, simulations)  
 **Sources:** [Bergen wearables](https://doi.org/10.1371/journal.pone.0274472) (`s003`, `s005`, `s006`), [SigCom LINCS](https://maayanlab.cloud/sigcom-lincs), [OpenFDA FAERS](https://api.fda.gov/drug/event.json), `NCT03674541`.
 

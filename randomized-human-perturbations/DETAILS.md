@@ -57,9 +57,9 @@ In `GSE252527` (immortalised human astrocyte lines — an engineered `IDH1` wild
 
 ---
 
-## 3. Contextual Late-2026 Blinded Chronic Long COVID & ME/CFS RCT Ledger
+## 3. Contextual Late-2026 Blinded Long COVID RCT Ledger
 
-Tracked in full in the companion audit repository, the core blinded chronic Long COVID/ME/CFS randomized-trial ledger spans **29 trials (`N = 4,244`)**, of which **27 of 29 missed their primary endpoint**:
+Tracked in full in the companion audit repository, of **29 listed blinded Long COVID trials (`N = 4,244`; no ME/CFS trial is in this table)**, **27 found no significant benefit on their main outcome** (this is not a complete census; at least ten further published blinded trials are not yet audited there):
 - **`PreVitaCOV` (`NCT05638633`, `PMC13720163`, Gagyor et al., *eClinicalMedicine* Oct 2026; `N = 323` / 310 analyzed, quadruple-blind 2x2 low-dose prednisolone + vitamins B1/B6/B12 x 28 days):** B vitamins were null (p = 0.85). Prednisolone broke the Day-28 statistical null on the primary PROMIS score (`-1.4 [-2.5, -0.4], p = 0.008`) and 1-minute sit-to-stand (`+1.8, p = 0.005`) with intact blinding, yet fell below the pre-specified 3.0-point minimal clinically important difference (MCID), faded to non-significance off-drug at Day 60 (p = 0.35) and Day 180 (p = 0.38), and increased total adverse events by +24.5%.
 - **Late-2026 blinded chronic additions:** `Baden RECOVER-VITAL` (`PMC13673146`, `N = 964/959` mITT, 15d/25d Paxlovid: all 3 primary endpoints null; exercise secondary worse on 25d Paxlovid `-13.8%, p = 0.01`), `Puntmann Myoflame-19` (`PMC13424660`, `N = 279`, Losartan+Prednisolone: primary ΔLVEF null `+0.74 pp, p = 0.10`), `Temelimab` (`NCT05497089`, `N = 203`, anti-HERV-W mAb: null, placebo beat drug), `Ginseng Guben` (`ChiCTR2300069518`, `N = 264`: null p = 0.404), `Photobiomodulation` (`PMC12947646`, `N = 43`: null p = 0.088), and `VSL#3` (`PMC13455643`, `N = 53` rand / 48 per-protocol: small caveated PP nominal positive, p = 0.0374).
 

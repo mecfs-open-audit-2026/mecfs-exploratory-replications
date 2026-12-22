@@ -44,20 +44,22 @@ This companion document contains the full quantitative outputs for all seven sub
 
 ---
 
-## 2. Objective Daily Steps as a Proteomic Trial Covariate (`ANTXR2` & `LAMA2`, Pending Platelet-Probe Re-Run)
+## 2. Objective Daily Steps as a Proteomic Trial Covariate (`ANTXR2` & `LAMA2`, True-`PF4`/`PPBP` Re-Run)
 
-*Caveat — pending re-run:* This exploratory cross-cohort script used mislabelled platelet probes (`CCL8`/`KLKB1` instead of `PF4`/`PPBP`; see [`../proteomics-iron-lipids-clocks/DETAILS.md`](../proteomics-iron-lipids-clocks/DETAILS.md)) and needs to be re-run with real `PF4`/`PPBP` probes before treating the `ANTXR2` or `LAMA2` estimates below as verified.
+*Provenance note:* Earlier exploratory runs used mislabelled platelet probes (`2785-15` `CCL8` and `4152-58` `KLKB1`); we have now completed our own side-by-side re-run using the true platelet alpha-granule probes **`PF4` (`2697-7`)** and **`PPBP` (`4544-4`)** (`r = 0.434–0.968` across all 4 cohorts vs `|r| <= 0.147` for the old probes; see [`../proteomics-iron-lipids-clocks/DETAILS.md`](../proteomics-iron-lipids-clocks/DETAILS.md)). This re-run is our own and has **not yet been audited by an independent external checker**.
 
-In the preliminary cross-cohort meta-analysis of 1,359 validated (`ProteinBridge`-clean) SomaScan proteins across ME/CFS patients in Bergen (`N = 50`, 49 with objective daily steps; `rho(SF-36 PF, Steps) = +0.690, p = 4.06e-8`) and Cornell (`N = 78`, 56 with actigraphy counts; `rho = +0.166, p = 0.221`):
+Across 1,359 validated (`ProteinBridge`-clean) SomaScan proteins in ME/CFS patients (`N = 142` ME for `S1` across Bergen + Cornell + NIH; `N = 104` ME for `S2` / Direct Steps across Bergen + Cornell; `N = 92` Cornell ME + HC with wrist actigraphy):
 
-| Protein (`SeqId`) | Case-Control `b_SD` (p) | Within-ME `S1` (`SF-36 PF`, p, q) | Within-ME `S2` (`+Steps`, p, q) | `S1 → S2` Attenuation | Direct Daily Steps `b_SD` (p, BH-FDR) |
-|---|---:|---:|---:|---:|---:|
-| `ANTXR2` (`15559-5`) | -0.687 (2.1e-10) | -0.336 (6.3e-6, q = 0.0043) | -0.122 (0.183, q = 0.80) | **66.4%** | **+0.4715 (5.62e-10, q = 7.64e-7)** |
-| `LAMA2` (targeted) | -0.651 (3.1e-6) | -0.189 (0.018, q = 0.30) | -0.060 (0.592, q = 0.81) | **69.2%** | +0.217 (0.014) |
-| `PROS1` (`2700-56`, comparator) | -0.049 (0.68) | -0.314 (9.4e-5, q = 0.018) | -0.262 (0.028, q = 0.76) | 21.8% | +0.251 (0.011) |
-| `GSTM1` (`15395-15`, comparator) | +0.062 (0.63) | -0.232 (0.011, q = 0.36) | -0.508 (1.2e-5, q = 0.0157) | -43.5% | +0.013 (0.90) |
+| Protein (`SeqId`) | 4-Coh CC (`Old -> True`) | Within-ME `S1` (`True`, `p`, `q`) | Within-ME `S2` (`+Steps`, `p`, `q`) | Pooled ME Step Atten | Direct Daily Steps FE (`True`, `p`, `q`) | Cornell `N = 92` CC Step Atten `[Boot 95% CI]` |
+|---|---:|---:|---:|---:|---:|---|
+| **`ANTXR2`** (`15559-5`) | `-0.701 -> -0.715` | `-0.355` (`9.1e-6`, `q = 0.0044`) | `-0.132` (`0.196`) | **66.5%** | **`+0.513` (`3.76e-10`, `q = 5.12e-7`)** | **57.8% `[+18.7%, +161.0%]`** |
+| **`LAMA2`** (`18347-15`) | `-0.590 -> -0.566` | `-0.150` (`0.074`) | `-0.002` (`0.986`) | **98.6%** | `+0.182` (`0.048`) | `9.2% [-70.4%, +171.0%]` (imprecise) |
+| **`GSTM1`** (`15395-15`, comparator) | `+0.072 -> +0.073` | `-0.264` (`0.0070`) | `-0.519` (`3.9e-5`, `q = 0.0529`) | -40.7% | `+0.007` (`0.954`) | NA (CC null `+0.024`) |
+| **`PROS1`** (`2700-56`, comparator) | `-0.058 -> -0.037` | `-0.299` (`3.5e-4`, `q = 0.080`) | `-0.263` (`0.039`) | 14.6% | `+0.183` (`0.076`) | NA (CC null `+0.091`) |
+| **`ALDOA`** (`5864-10`, downgraded) | **`-0.335 -> -0.113`** | `-0.113` (`0.0075`, `q = 0.466`) | `-0.026` (`0.615`) | 75.8% | `+0.150` (`0.0012`) | NA (CC collapsed `+0.046`) |
+| **`LEP`** (`8484-24`, downgraded) | `+0.249 -> +0.217` | `+0.059` (`0.265`, null) | `+0.069` (`0.334`, null) | 15.2% | `-0.082` (`0.172`) | `66.5% [-114.3%, +319.9%]` |
 
-In that un-rerun script, `ANTXR2` tracked daily steps in both cohorts (Bergen `+0.62, p = 3.2e-7`; Cornell `+0.28, p = 0.016`) more closely than self-report. *Additional caveats:* re-run with real `PF4`/`PPBP` probes is required, only within-patient `SF-36 PF` slopes were adjusted for daily steps (matching objective steps are not available in all control groups), step-adjusted `PROS1` remains nominal (`S2 q = 0.76`), and `GSTM1` requires targeted mass-spectrometry and deletion-genotype confirmation.
+In this true-`PF4`/`PPBP` re-run, **`ANTXR2` holds at #1 proteome-wide** for measured daily steps (Bergen `+0.619, p = 3.5e-7`, within-ME attenuation `55.6% [95% CI +16.8%, +104.9%]`; Cornell `+0.335, p = 0.0043`, case-control attenuation `57.8% [+18.7%, +161.0%]`), and removing true platelet noise expands direct-step BH-FDR hits from `5` to **`11`** (led by `ANTXR2`, `HMOX1 +0.377`, `ENPP5`, `CLEC3B`, `CCL22`, `COMP`, `A4GNT`, `FAP`, `CCL16`, `VWC2`, `PIR`). Conversely, true platelet control downgrades three prior candidates: **`ALDOA` collapses 60%–67%** (`S1 q = 0.025 -> 0.466`, `S2 p = 0.615`, consistent with ex vivo platelet degranulation), **`LEP` within-ME severity drops to null**, and **`GSTM1` moves from `S2 q = 0.009` to borderline `q = 0.0529`** (`0` S2 FDR hits; still requiring mass-spectrometry and deletion-genotype verification), while `PROS1` stays nominal (`S2 p = 0.039`). *Caveat:* this re-run is not bundled in `reproduce.py`, has not yet been externally checked, and Bergen healthy controls lack matching actigraphy.
 
 ---
 

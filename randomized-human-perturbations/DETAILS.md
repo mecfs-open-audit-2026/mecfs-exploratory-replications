@@ -44,16 +44,16 @@ This companion file contains full quantitative breakdowns, CLI instructions for 
 
 ---
 
-## 2. Contextual Public Perturbation: Living Human Astrocyte `ATRA` (`GSE252527`)
+## 2. Contextual Public Perturbation: Living Human Astrocyte `ATRA` (`GSE252527` — Open Label Question)
 
-Across 25 human and cross-species nuclear-receptor perturbation arms audited from public GEO repositories, retinoic-acid receptor activation (`ATRA` 1 µM for 48h) in living human astrocytes (`GSE252527`) was the only non-hepatic receptor class raising both `UGP2` and glycogen-synthesis scaffolding (`PPP1R3C/PTG`). Raw-count verification caught a metadata sample-label inversion in `GSE252527` confirmed by 5 of 5 canonical RAR target genes (`CYP26A1 +5.49`, `RARB +6.07`, `DHRS3 +5.64`, `TGM2 +8.07`, `STRA6 +5.41`, all p <= 3.1e-4). After restoring verified polarity:
+In `GSE252527` (`1 µM ATRA` vs `DMSO` for 48 h in human `IDH-WT` and `IDH-MUT` astrocytes; sample counts omitted), the deposited sample labels appear inverted relative to five canonical retinoic-acid target genes (`CYP26A1`, `RARB`, `DHRS3`, `TGM2`, `STRA6`). **With the deposited labels, the direction of `UGP2` and glycogen genes is opposite; an independent check of `GSE252527` is pending.** For reference only, under the inverted-label reading:
 
-| Cell System (`GSE252527`, 1 µM `ATRA` 48h) | n | Positive Control | `UGP2` log2FC [95% CI] | `UGP2` p | Glycogen Pathway Companion Shifts |
-|---|---:|---|---:|---:|---|
-| Human Astrocytes (`IDH-WT`) | 3 vs 3 | `CYP26A1` +5.49 (p = 9.9e-5) | +0.454 [+0.110, +0.798] | 0.0227 | `PPP1R3C` +1.015 (p = 0.0099), `PGM1` +0.136 (0.045), `AGL` +0.547 (0.0024), `PYGB` -0.472 (0.031), `SLC2A1` +0.039 (0.85) |
-| Human Astrocytes (`IDH-MUT`) | 3 vs 3 | `DHRS3` +4.48 (p = 4.2e-4) | +0.431 [+0.374, +0.489] | 0.0019 | `PPP1R3C` +0.44 (p = 0.076); pooled `UGP2` across both genotypes: **+0.443 (p = 0.0076)** |
+| Cell System (`GSE252527`, 1 µM `ATRA` 48 h; inverted-label reading) | Positive Control (inverted reading) | `UGP2` log2FC [95% CI] | `UGP2` p | Companion Shifts (inverted reading) |
+|---|---|---:|---:|---|
+| Human Astrocytes (`IDH-WT`) | `CYP26A1` +5.49 | +0.454 [+0.110, +0.798] | 0.0227 | `PPP1R3C` +1.015 (p = 0.0099), `PGM1` +0.136 (0.045), `AGL` +0.547 (0.0024), `PYGB` -0.472 (0.031), `SLC2A1` +0.039 (0.85) |
+| Human Astrocytes (`IDH-MUT`) | `DHRS3` +4.48 | +0.431 [+0.374, +0.489] | 0.0019 | `PPP1R3C` +0.44 (p = 0.076); pooled `UGP2` under inverted reading: +0.443 (p = 0.0076) |
 
-*Limits:* `ATRA` also induces `DDIT4` (+0.869, p = 0.024) and `NR2F1/NR2F2` in astrocytes, lowers `UGP2` in glioblastoma cells (`GSE61002`, -0.294, p = 0.015), and does **not** generalize across 9 independent RAR-engaged human cohorts (random-effects `UGP2 = -0.158, p = 0.31`, dropping to `-0.965, p = 0.027` in human striated iPSC-cardiomyocytes via `RARA`; see [`../ugp2-nt5c2-muscle-splicing/DETAILS.md`](../ugp2-nt5c2-muscle-splicing/DETAILS.md)). `PPARA` agonists (`WY-14643` in `GSE17251` primary human hepatocytes) raise `UGP2` (+0.362 to +0.432) but suppress `PPP1R3C` and `GYS1` (a hepatic fasting pattern). This is an in-vitro probe rather than a clinical recommendation.
+*Limits:* Regardless of how the `GSE252527` label question resolves, `ATRA` does **not** raise `UGP2` across 9 independent RAR-engaged human cohorts (random-effects `UGP2 = -0.158, p = 0.31`; 4 independent neural cohorts excluding `GSE252527`: `-0.299, p = 0.36`), lowers `UGP2` in human striated iPSC-cardiomyocytes via `RARA` (`GSE176303` `-0.965, p = 0.027`), lowers `UGP2` in glioblastoma cells (`GSE61002`, `-0.294, p = 0.015`), and in astrocytes under the inverted reading also raises `DDIT4` (`+0.869, p = 0.024`; see [`../ugp2-nt5c2-muscle-splicing/DETAILS.md`](../ugp2-nt5c2-muscle-splicing/DETAILS.md)). `PPARA` agonists (`WY-14643` in `GSE17251` primary human hepatocytes) raise `UGP2` (+0.362 to +0.432) but suppress `PPP1R3C` and `GYS1` (a hepatic fasting pattern). This is an in-vitro probe rather than a clinical recommendation.
 
 ---
 

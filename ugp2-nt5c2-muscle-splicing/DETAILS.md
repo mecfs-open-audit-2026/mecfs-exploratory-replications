@@ -1,0 +1,107 @@
+# Detailed Technical Supplement: Skeletal Muscle `UGP2`, `NT5C2`, and `CSE1L` Splicing, Regulatory, and Perturbation Audit
+
+> **Research use only — not clinical advice:** All transcriptomic, splicing, sequence-to-function (`Borzoi`), 3D structural (`Boltz-2`, 3 seeds per construct; p-values reflect single-model seed reproducibility, not experimental binding), `Pangolin`/`SpliceAI`, and ASO window results below are preclinical computational and observational research hypotheses. Nothing here constitutes medical advice, diagnostic guidance, or treatment recommendations.
+
+This supplement accompanies [README.md](README.md) and documents the complete multi-cohort tables, raw-read counts, perturbation screens, and sensitivity checks for `ugp2-nt5c2-muscle-splicing/`.
+
+---
+
+## 1. NIH Living Muscle Biopsy Audit (`GSE245661`, `n = 25`: 13 PI-ME/CFS vs 12 HV)
+
+### 1.1 `UGP2` 508-aa Promoter P2 Share vs. Direct 61-bp Exon-2 Inclusion
+
+- **Allele-specific splice-donor ablation at `rs6546029`:** Across 9 core in vivo muscle cohorts reproduced in `data/` (`n = 428` biopsies), `sra_junction_scan_v2.cpp` counts `9,766` `rs6546029-A` vs `0` `rs6546029-G` spliced Exon-2b exit reads (100.0%). Across the full 25-cohort scan (`748` libraries, `2.889 Tb`, including 15 in vivo biopsy cohorts `n = 601` plus 10 perturbation models), counts reach `16,689` A vs `0` G.
+- **Two overlapping estimates of the 508-aa share (nominal, post-hoc selected; independent replication mandatory):**
+  - *Raw-read junction scan (`psi_long_3iso`, cross-checked against HISAT2/STAR `r = 0.9179, p = 1.04e-10`):* `24.87% -> 18.00%` (**-6.9 percentage points, 95% CI -11.0 to -2.7**, Welch `p = 0.00279`, MWU `p = 0.00361`, permutation `p = 0.0017`). Cis-adjusted (`+PSI_ex2b + VPS54_dosage`): `β = -7.42%, OLS p = 0.000595, HC3 p = 0.00244` (`+TIN`: `-7.41%, OLS p = 0.000784`). In genetically identical `VPS54 CC` (`rs6546029 AA`) homozygotes (`n = 19`: 8 HV vs 11 ME): `30.03% -> 19.74%` (`-10.29%, Welch p = 0.00162, MWU p = 0.000503`). Quality-flagged libraries were excluded in a sensitivity analysis without changing the qualitative `UGP2` 508-aa estimate.
+  - *Full 2-pass `STAR` + decoy-aware `Salmon` (`GENCODE v46`):* `ENST00000337130` (508-aa) transcript fraction drops `18.26% -> 14.14%` (**M1 `p = 0.0063`, panel FDR `0.22`** over 142 targeted tests; **M2 fuller model `p = 0.0325`, panel FDR `0.47`**; genome-wide null), alongside `STAR` total `UGP2` (`β_M1 = -0.232, P = 0.0094`) and reciprocal 497-aa fraction (`49.26% -> 53.72%, P_M1 = 0.0307`).
+  - *Direct 61-bp exon-2 inclusion (`PSI_Exon2_61bp_Incl`):* **Null and slightly opposite (`9.40%` vs `8.56%`, `p = 0.62`, panel FDR `0.94`)**. Because exon-2 inclusion is the specific cassette event controlled by `rs6546029`, this null removes support from the biopsy for the germline splicing mechanism.
+  - *300-gene matched autosomal dual-promoter control (apples-to-apples, no cis adjustment):* `UGP2` ranks 1st of 139 expressed controls by p-value (2nd by rank test; controls median `ΔPSI = -0.11%`; **BH FDR `0.26` OLS / `0.52` Welch across 139**; in the 37-gene high-depth tier, BH FDR `0.07` OLS / `0.14` Welch).
+- **Companion `VGLL2` (`6q22.1`) biopsy check:** In-vivo Exon-3 skipping is nominal, not confirmed (`1.70×`, `p = 0.020`, panel FDR `0.14`, genotype split `0/8/17`).
+
+### 1.2 `WASF3`, `XBP1s`, and `HSPA5` (`BiP`) Check in `GSE245661`
+
+- **`WASF3` RNA:** Unadjusted `GSE245661` estimate `+0.25 log2` (`95% CI -0.13 to +0.63`; `+0.203, p = 0.242` in live GEO counts) correlates strongly negatively with Type I oxidative fiber fraction (`MYH7 / [MYH7+MYH2+MYH1]`, `Spearman rho = -0.637, p = 0.00062`), attenuating to `+0.017 (p = 0.890)` upon fiber adjustment (`raw junction RPM -0.074, p = 0.503`). *Caveat:* Wang et al. (*PNAS* 2023, `10.1073/pnas.2302738120`) measured `WASF3` **protein** and discussed post-transcriptional control; RNA does not test that protein finding.
+- **`XBP1s` 26-nt excision:** Rests on only `13` total spliced reads (`2.51%` [6/239] vs `3.66%` [7/191], **`OR = 0.68, 95% CI 0.18–2.40`**, Fisher `p = 0.576`, Welch `p = 0.697`) — no significant difference, wide interval.
+- **`HSPA5` (`BiP`):** Nominally lower (`-0.163 log2`, Welch `p = 0.0084`, **genome-wide FDR `0.53`**; raw junction `-0.281, p = 0.063`) — the **same direction** as the lower BiP protein reported in Wang et al. (*PNAS* 2023, framed there as ER stress response failure).
+
+---
+
+## 2. Extended 15-Cohort In Vivo Muscle Atlas (`n = 601`: 25 NIH + 576 Non-ME/CFS) and Upstream Regulators
+
+No similar fall in `UGP2` 508-aa share is detected across **14 non-ME/CFS in vivo human muscle biopsy cohorts (`n = 576`)**, though confidence intervals for the smaller cohorts (aging, bed rest, mitochondrial myopathy) remain wide enough to include a 6.9-point shift:
+
+- **Core 8 non-ME/CFS in vivo cohorts in `data/` (`n = 403`):** 5-week strict bed rest `GSE186045` (`+0.47%, p = 0.93`), aging `GSE144304` (`-1.74%, p = 0.59`), sarcopenic frailty (`+0.39%, p = 0.89`), heart failure `GSE262824` (`+0.13%, p = 0.96`), obesity `GSE231509` (`+1.25%, p = 0.59`), T2D (`+2.42%, p = 0.31`), critical limb ischemia `GSE120642` (`+1.74%, p = 0.54`), and primary mitochondrial myopathy `GSE129811` (`37.50% -> 45.08%, +7.58%`).
+- **Additional 5 in vivo biopsy cohorts (`n = 137`) + 2 human muscle perturbation models:**
+  1. **Glucocorticoid (`NR3C1`) activation:** `Methylprednisolone` 6h in primary human muscle cells (`GSE112101`, 4/4 donors) surges Promoter P2 `4.17×` (`+2.059 log2, paired p = 0.00076`, `PSI_full +18.35%, p = 0.012`) while P1 stays flat (`+0.042, p = 0.74`). Replicates in vivo in a double-blind crossover `Prednisone` RCT (`GSE220158`, `n = 11` paired: `22.11% -> 34.86%, +12.75%, paired p = 0.025`).
+  2. **Prolonged glycogen depletion (`3h` run, `GSE273041`, `n = 60` paired):** Raises `PSI_full` `+7.35%` (`26.11% -> 33.46%` at 2h recovery, `paired p = 1.72e-6`; similar in high-carb `+7.25%` and keto `+7.44%`; resting keto flat `+1.74%, p = 0.39`), suppresses `RBM38` (`-0.759 log2, p = 1.3e-4`), and excises the `NT5C2` poison exon `-34.71%` (`50.39% -> 15.68%, p = 6.5e-9`).
+  3. **Viral/inflammatory myopathy & regeneration:** COVID-19 myopathy (`GSE260786`, `+Cis p = 0.67`), dermatomyositis (`p = 0.39`), and CKD/dialysis (`GSE157712`, `n = 18`, `-0.18%, p = 0.93`) do not lower P2; myositis (`GSE102138`, IBM `+13.65%, p = 0.042`) rises with regeneration (`MYH3 rho = +0.906, p = 1.2e-9`; 14-cohort meta `n = 565` `MYH3 Z = +7.96`). Direct `IFN-β` in 3D human muscle (`GSE243339`) raises P2 (`36.24% -> 42.45%, Fisher p = 0.024`).
+- **Pan-cohort upstream regulators:** 9-cohort (`n = 428`) raw-probe FE meta on `log2(P2/P1)`: `RBM38` (`Z = -7.10, p = 1.3e-12`; 14-cohort `n = 565`: `Z = -9.34`), `STBD1` (`-5.54`), `PRKAA2` (`+5.22`). 6-cohort (`n = 234`) full-transcriptome meta: `PPARD` (`Z = -9.77`; `+RPLP0 -5.24`), `RBM38` (`-5.67`), `STBD1` (`-3.90`), `PYGM` (`-6.03`) negative; `PRKAA1` (`+5.29`), `PRKAA2` (`+4.49`), `PPP1R3A` (`+5.80`), `GBE1` (`+5.02`) positive.
+- **Metformin bed-rest recovery (`GSE224900` RCT, `n = 102`):** Placebo rebounds on `UGP2` (`+0.467 log2`) and `PPARGC1A` (`+0.609`) during 7d recovery after 5d bed rest; Metformin shows flat `UGP2` (`-0.007`; 7d Met−Pla `-0.344, Welch p = 0.067`) and halved `PPARGC1A` rebound (`+0.306`).
+- **Core human perturbation splicing checks (`89` runs in `data/`):** `LHCN-M2` myogenesis (`GSE282850`, `n = 15`) lowers P2 (`62.95% -> 41.96%, p = 1.1e-4`), palmitate is null (`p = 0.67`), acute `AICAR` `-6.93% (p = 0.12)`. Human cardiomyocytes (`GSE160987`, 32 runs): 28d `AICAR` raises P2 (`+6.88%, Fisher p = 0.0052, Welch p = 0.26`), reversed by PPARδ agonist `GW0742` (`-8.18%, Fisher p = 1.8e-4, Welch p = 0.088`). `oeRBM38` (`GSE253253`, `n = 6`) doubles Exon-2b inclusion (`5.02% -> 9.29%, Welch p = 0.014`) without repressing P2 (`p = 0.58`). Muscle `NR` RCT (`GSE133261`, `n = 36`, shallow 75-bp SE): null (`+3.30%, p = 0.35`).
+- **`NT5C2` AS-NMD & `10q24.32` coloc:** 5-week bed rest (`GSE186045`) lowers `NT5C2` poison-exon PSI `-15.15%` (`57.31% -> 42.16%, paired p = 0.013`), blocked by exercise (`+0.79%, p = 0.93`); 24h resistance exercise (`GSE252357`) raises `UGP2_long / NT5C2` (`DiD = +1.333, p = 1.5e-4`). DecodeME Signal 1 (`rs5011520-G`) colocalizes with GTEx muscle 5' splicing (`PP.H4 = 0.701` ME+MVP / `0.841` GWAS1) and `NT5C2-219` (`0.688`/`0.828`), replicated via `rs10430665` (`+7.06%/allele, p = 0.013`); the internal poison exon has no muscle cis-sQTL (`p = 0.20`) and distinct blood haplotype (`PP.H3 = 0.907`). Signal 2 (`rs1630303-G`) colocalizes with whole-blood `CNNM2` eQTL (`PP.H4 = 0.966`).
+
+---
+
+## 3. Shared Genetic Signal for `UGP2` RNA in Astrocytes and Muscle, 4-Branch Biochemical Decision, and `0/5` Matriglycan Falsification
+
+- **Shared `2p15` RNA cis-QTL architecture (not directly measuring glycogen):** `rs6546029-G` (mutating `-2` of the 61-bp 5'-UTR exon `CAG|GTGGGT -> CGG|GTGGGT`, `MaxEntScan 8.56 -> 6.14`, `SpliceAI DS_DG = 0.54`, creating an `HNRNPH1/F` G-run) colocalizes between ME/CFS and skeletal muscle `UGP2` sQTL (`PP.H4 = 0.980`, `NES = -1.112, p = 3.8e-158`) and SingleBrain astrocyte (`PP.H4 = 0.983`, `beta = -0.197, p = 3.3e-14`) and inhibitory neuron (`0.978`, `-0.236, p = 9.5e-23`) total `UGP2` eQTLs (`Astrocyte ↔ Muscle PP.H4 = 0.994, HEIDI = 0.953`). Total `UGP2` drops across 6/6 GTEx brain tissues yet rises in Whole Blood (`+0.067, p = 2.0e-6`), arguing against constitutive NMD and pointing toward glial-enhancer / EMATS transcriptional coupling. In DecodeME, `rs6546029-G` is enriched in infectious onset (`Z = +4.87` vs non-infectious `+1.18`, `P_diff = 0.036`) and already operates in fetal neocortex (`Walker 2019 H4 = 0.961`). As detailed in [`../striatal-eccentric-msn-genetics/DETAILS.md`](../striatal-eccentric-msn-genetics/DETAILS.md), 2-SNP COJO with upstream `rs11677338-T` (`5/5 +++++`, `P = 2.54e-6`) is suggestive of two nested signals, but `SuSiE` does not separate them (`n_cs = 0` on all 7 outcomes). `rs6546029` sits in `r² = 0.69` LD with Watanabe (2022) insomnia lead `rs12713498`.
+- **4-Branch downstream decision matrix (`UGP2` and `FKTN` strictly excluded from all pathway tests):**
+
+| Downstream `UGP2` Branch | `DepMap 26Q1` cancer lines | Rare (UKB+AoU) & `MAGMA` GWAS | Human brain astrocyte specificity (`Siletti` Astro vs Neuron) | Muscle & metabolomics check | Verdict |
+|---|---|---|---|---|---|
+| **Branch 1: ER N-Glycosylation / CDG-I (24 genes)** | Dominant (`PGM3 q = 2.1e-36`, `PMM2`, `ALG6/8`) | Null (`LoF p = 0.49`, subtracted ME/CFS GWAS `P = 0.39`) | Null / housekeeping (`-0.057 log2FC, p = 0.59`; `PGM3/PMM2/ALG6/8` brain `rho = 0.005–0.048`) | Muscle null (`p = 0.86`, `rho = +0.027`); blood `GlcNAc-Asn P = 0.48`, `mannose P = 0.37` | Proliferating cancer-cell artifact |
+| **Branch 2: Glycosphingolipids / `UGCG` (4 genes)** | Moderate (`UGCG q = 8.2e-4`) | Null (`LoF p = 0.97`, subtracted ME/CFS GWAS `P = 0.34`) | Neuron-enriched, opposite (`-0.710 log2FC`, `UGCG -1.10`) | Muscle null (`p = 0.95`); blood `HexCer/Cer` ratio null (`P = 0.85`); `HexCer/LacCer` up, null in `N = 826` (`P = 0.16`) | Opposite sign in vivo |
+| **Branch 3: Glycogen Metabolism (7 genes)** | Absent (tumor lines in 25 mM glucose) | Null (`LoF p = 0.43`, subtracted ME/CFS GWAS `P = 0.82`) | **Astrocyte-enriched (`+2.106 log2FC, P_perm = 0.0020`: `PYGM +5.56, PPP1R3C +5.37, PGM1 +1.49, GYS1 +0.79`)** | #1 muscle co-expression (`GYS1 rho = +0.758`), pan-brain (`rho = +0.159, p = 0.031`), astrocyte `PGM1 rho = +0.654`; Amsterdam `UDP-hexose` null (`p = 0.84`) | **Best in vivo astrocyte & muscle fit** |
+| **Branch 4: Matriglycan / DGC / `HSPG2` (35 genes)** | — | Null (`LoF Z = +0.014, P = 0.68`; `MAGMA P = 0.62–0.90`; `0/35` coloc) | `UGP2` vs `FKTN` negative (`r = -0.136`); `FKTN` anti-correlates with `HSPG2` (`-0.457`) and `CLDN5` (`-0.590`) | NIH muscle matriglycan/DGC move **UP** (`P = 0.012 / 0.001`); plasma `DAG1` null (`p = 0.83`); `HSPG2` attenuates `-72%` (`p = 0.23`) after `CDH5+VWF+NRP1+LAMA2` | **Not supported across 0/5 modalities** |
+
+- **Primary mtDNA myopathy contrast (`PXD083307`, *Genome Med* Dec 2026, `PMC13846075`):** Quadriceps biopsies (`8` primary mtDNA disease vs `10` HC, plus paired 4-wk NR `V5 vs V1`) show `UGP2` UP (`lfc = +0.654, g = +1.38 [+0.35, +2.42], q = 0.032`), slow-fiber `MYH7` UP (`g = +1.16`), and capillary endothelial UP (`g = +1.12, p = 0.024`); paired oral NR raises OXPHOS/TCA (`q = 0.03–0.05`) without shifting `UGP2` (`p = 0.77`). *Caveat:* baseline controls were acquired before NR trial runs (`med_log2 p = 8.7e-6`), requiring cross-batch caution on `V1 vs Controls` whereas paired `V5 vs V1` is interleaved.
+
+---
+
+## 4. `Borzoi` ISM, `Boltz-2` `UGP2` (`4R7P`) Allosteric Null, and Living-Cell Perturbations (`GSE252527`, `GSE178071`)
+
+- **`Borzoi` 524-kb ISM (`UGP2` & `CSE1L`):**
+  - `UGP2` Hap B `rs6742187 C>T` (`chr2:63,764,825`, `r² = 0.979` with `rs11677338`, `EH38E2003247` dELS): ME/CFS risk allele `C` preserves a canonical `TGACCT`/`AGGTCA` hormone-receptor motif (`RXRG p = 7.6e-6`, `RARG 3.1e-5`, `PPARA 6.5e-5`, `NR1H3/2`, `NR4A2`, `r_ISM = +0.57 to +0.76`) while lowering `UGP2` in 41 of 50 GTEx tissues (`Artery_Tibial p = 1.5e-18`, `Muscle_Skeletal -0.086, p = 1.3e-4`, `Brain_Caudate -0.065, p = 0.042`) and raising it in Whole Blood (`+0.034, p = 0.0045`).
+  - `UGP2` Hap A promoter `rs6710763 G>T` (`r² = 0.850` with `rs6546029`, `EH38E2003299` PLS): disrupts ChIP-verified `TFAP2A/C` and `ZIC1::ZIC2` (`r_ISM = +0.46 to +0.59`).
+  - `20q13.13 CSE1L` promoter `rs2252259 T>G` (TSS+40 bp, `r² = 0.787–0.949`): Borzoi predicts `logSED_Brain = -0.260`, `Muscle = -0.079` (`30×` stronger than `ARFGEF2` `-0.0088`).
+  - `Pangolin`/`SpliceAI-10k` (`±5 kb`): confirms `Hap B rs11677338` is a direct-splicing null (`max UGP2 SAI = 0.0075`), nominating deep-intronic `rs13028805` (`SAI = 0.105`) for `GTEx Muscle CS2`.
+- **`Boltz-2` `UGP2` (`PDB 4R7P`) structural null (computational, 3 seeds):** Reproduces crystal `4R7P` (`Cα RMSD = 0.89–1.34 Å`), places N-term `aa 1–11` `25.5 Å` from the active site (`508-aa` vs `497-aa` predicted catalytically equivalent: `UDP-Glucose P(bind) = 0.789 vs 0.784`, `UTP 0.716 vs 0.718`), and places **10 of 10 physiological metabolites** (`UDP-glucose`, `UTP`, `G1P`, `G6P`, `F1,6BP`, `PPi`, `ATP`, `AMP`, `NADH`, `citrate`) strictly inside the active cleft (`1.22–5.49 Å` from crystal `UDP-glucose`; **0 of 10** bridge the homodimer interface). *(For the companion 46-ligand `Boltz-2` `FKTN` screen — `citicoline` orthosteric warning, `FAD`/`FMN` 3-seed C-loop rescue, distal `uridine`, `dipyridamole` WT caveat, `D-ribitol` substrate-pool only — see [`../striatal-eccentric-msn-genetics/DETAILS.md`](../striatal-eccentric-msn-genetics/DETAILS.md).)*
+- **Living human astrocyte `ATRA` (`GSE252527`), cortisol (`GSE178071`), and 25-arm hormone-receptor perturbation audit:**
+  - *GEO metadata swap caught in `GSE252527`:* In human `IDH-WT` and `IDH-MUT` astrocytes (1 µM `ATRA` vs `DMSO`, 48h), 5/5 canonical RAR targets (`CYP26A1 +5.49`, `RARB +6.07`, `DHRS3 +5.64`, `TGM2 +8.07`, `STRA6 +5.41`, all `p <= 3.1e-4`) showed the GEO metadata triads were inverted. Restoring true polarity shows `ATRA` upregulates `UGP2` in both `IDH-WT` (`+0.454 [+0.110, +0.798], p = 0.023`) and `IDH-MUT` (`+0.431 [+0.374, +0.489], p = 0.0019`; pooled **`+0.443, p = 0.0076`**) alongside glycogen anabolism (`PPP1R3C +1.015, p = 0.0099`; `PGM1 +0.136, p = 0.045`; `AGL +0.547, p = 0.0024`), lowers glycogen phosphorylase `PYGB` (`-0.472, p = 0.031`), and leaves `SLC2A1` intact (`+0.039, p = 0.85`), though `ATRA` also raises `DDIT4` (`+0.869, p = 0.024`) and lowers `UGP2` in GBM cells (`GSE61002`).
+  - *Other hormone-receptor arms:* `PPARA` in primary human hepatocytes (`GSE17251` `WY-14643` 6h/24h `+0.362/+0.432, p = 0.014/0.0048`; all 6 engaged arms positive) raises `UGP2` but suppresses `PPP1R3C` (`-0.47 to -0.96`) and `GYS1` (`-0.39`) (fasting pattern). `RXR` (`bexarotene` GBM `-0.445`, `9-cis-RA` stellate `-0.565`, monocyte null), `LXR` (`GW3965` liver null, macrophages `-0.305`), `PPARD`/`PPARG` (null; `GSE8157` pioglitazone `-0.026, q = 0.83`), `NCOR1` siRNA (null), mouse `Nr2f1` cKO (null), and `NR2F2` shRNA (`-0.493`, opposite to derepression) fail to induce `UGP2`.
+  - *Cortisol (`GSE178071`) & 50-arm screen:* Cortisol raises astrocytic `UGP2` (`+0.384 to +0.423, q <= 5.1e-5`) but suppresses `SLC2A1/GLUT1` (`-0.88 to -0.44`) and surges `DDIT4` (`q <= 4e-13`). Across 50 prior astrocyte/muscle arms, 0/50 non-glucocorticoids safely raised `UGP2` (`q < 0.05`) without `GLUT1` drop or `DDIT4` surge. Standalone galactose salvage via `GALT/GALE` yields 0 net de novo UDP-glucose without `UGP2`.
+  - *Preclinical `18-nt` ASO candidate windows (in-silico only):* Downstream intronic (`+7..+24`) `HNRNPH1/F` window `5'-CCCAACAGTCCCGGCAAA-3'` (`ΔSAI_don = +0.126, ΔPG_Brain = +0.101`, `0` 18-mer / `1` 16-mer hg38 off-targets) and exonic `5'-CTCAGTCCTCCCGCTTCC-3'`.
+
+---
+
+## 5. Independent `20q13.13 CSE1L` Myofiber, Cell-Free RNA (`GSE293840`), and Living Muscle (`GSE245661`) Audit
+
+- **Genetics & Varshney myofiber coloc (Huang Dec 2026, `zenodo.24772218`):** `rs2252259-G` (bi-allelic in gnomAD, `A` AF = 0.0000; `META5_EHR Z = +5.60, P = 2.1e-8`; `NonUKB_META4 Z = +1.82, p = 0.069`; proxy `rs3091427` `NonUKB4 P = 0.043`) lowers `CSE1L` in 45/50 GTEx tissues (`Muscle_Skeletal NES = -0.333, p = 6.7e-59`; `Brain_Cortex -0.175, p = 1.2e-9`), colocalizing in Varshney single-nucleus skeletal muscle **Type IIa (`PP.H4 = 0.650`) and Type I (`0.561`) myofibers**, whereas `ARFGEF2` is null in muscle (`p = 0.50`, myofiber `H4 = 0.145 / 0.041`). `CSE1L` is highly constrained (`pLI = 1.000, LOEUF = 0.117`; rare `LoF+RareMis` null `p = 0.76`) with zero approved/clinical agonists in OpenTargets.
+- **Plasma cell-free RNA (`GSE293840`, `93` ME vs `75` HC, 12-model `edgeR`/`limma-voom` sensitivity):**
+  - Exact Huang model (`TMM + voomQW`, `~batch+site+sex+cond`): `log2FC = -0.218 [-0.311, -0.125], p = 7.66e-6, genome-wide BH = 0.0143`. Not site-confounded: strongest in balanced **Ithaca, NY alone (`51` vs `57`: `-0.312 [-0.434, -0.190], p = 1.70e-6, BH = 0.0051`)**, concordant in NYC (`-0.185, p = 0.074`).
+  - **Normalization & cell-origin sensitivity:** Drops without compositional normalization (`raw library size`: `-0.068, p = 0.125`) because ME/CFS cfRNA shifts platelet/erythroid/monocyte fractions (`TMM norm.factors p = 0.0013`). Adjusting for all **5 circulating blood-cell-origin scores** attenuates `CSE1L` by 34% (`-0.218 -> -0.143, targeted p = 6.45e-4, genome-wide BH = 0.215`; Ithaca `-0.164, p = 0.00165`) alongside `XPO1` (`-0.098, p = 0.030`), whereas `ARFGEF2`, `STAU1`, and `DDX27` are null (`p >= 0.31`).
+- **Living NIH muscle (`GSE245661`) vs blood/PBMC:** Four blood/PBMC cohorts (`NIH GSE251872`, `GSE227375` HiSeq women, `Cornell Vu 2023`, `GSE128078` 2-day CPET) are uniformly null for `CSE1L` (`p >= 0.22`), and SomaScan 5K/7K has no `CSE1L` aptamer. In living NIH ME/CFS muscle (`13` vs `12`), **`CSE1L` is UP (`+0.160 [+0.003, +0.318], p = 0.0467`, `NonDisuse Z = +2.86`, `6/6 Bed Rest Z = +0.05`)** alongside `KPNA3` (`+0.217, p = 0.0091`) and `KPNA4` (`+0.155, p = 0.024`). Across all 25 biopsies, `CSE1L` tracks the non-disuse `KEAP1/CHAC1/NQO1` **`NRF2_Deficit_Score` (`r = +0.667, p = 2.7e-4; rho = +0.698, p = 1.0e-4`; case+age+sex-adjusted `beta = +0.890, p = 0.0012`)**, `KPNA3` (`r = +0.679`), and `XPO1` (`r = +0.700`; within ME/CFS alone `n = 13`: `XPO1 r = +0.773, p = 0.0020`; `KPNB1 r = +0.641, p = 0.018`), while showing zero adjusted correlation with `ARFGEF2` (`p = 0.99`).
+
+---
+
+## 6. Directory Layout, Optional Raw `.sra` Scanner, and Public Sources
+
+Note: The tables in `data/` are derived summaries computed strictly from open-access NCBI SRA RNA-seq runs (not controlled-access data).
+
+```text
+ugp2-nt5c2-muscle-splicing/
+├── README.md
+├── DETAILS.md
+├── reproduce.py                                     # End-to-end verification script (~5 s)
+├── src/sra_junction_scan_v2.cpp                     # Optional C++17 libncbi-vdb direct .sra scanner
+├── probes/probes_ugp2_nt5c2_wasf3_xbp1.tsv          # 212 GRCh38/GENCODE-v47 24-bp/36-bp probes
+└── data/                                            # 7 derived summary TSVs from public SRA/GWAS
+```
+
+Optional live `.sra` scanning (`g++` + `libncbi-vdb.so.3`):
+```bash
+g++ -O3 -std=c++17 src/sra_junction_scan_v2.cpp -o src/sra_junction_scan_v2 -l:libncbi-vdb.so.3
+python reproduce.py --scan-sra /path/to/local_file.sra
+```
+
+- **Public sources:** `GSE245661` / `PRJNA954397` (Walitt et al., *Nat Commun* 2024); external muscle/cell GEO cohorts `GSE186045`, `GSE252357`, `GSE302582`, `GSE144304`, `GSE262824`, `GSE231509`, `GSE120642`, `GSE129811`, `GSE107934`, `GSE224900`, `GSE282850`, `GSE160987`, `GSE133261`, `GSE253253`, `GSE260786`, `GSE102138`, `GSE157712`, `GSE220158`, `GSE273041`, `GSE112101`, `GSE243339`; astrocyte & NR perturbation cohorts `GSE252527`, `GSE178071`, `GSE17251`, `GSE53399`, `GSE224279`, `GSE124053`, `GSE121023`, `GSE61002`, `GSE292959`, `GSE66988`, `GSE158022`, `GSE40789`, `GSE295444`, `GSE8157`, `GSE308413`, `GSE233131`, `GSE237653`; cfRNA `GSE293840`; blood/PBMC `GSE251872`, `GSE227375`, `GSE214283`, `GSE128078`; proteomics `PXD083307`; Huang (`zenodo.24772218`); DecodeME; US MVP; FinnGen R12/R13; GTEx v10/v11; eQTL Catalogue; SingleBrain (`zenodo.14908182`).

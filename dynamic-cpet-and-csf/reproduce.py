@@ -403,7 +403,7 @@ def check_xanthine_caffeine(dirs: Sequence[Path], exclude_ids: Set[str]) -> int:
 
     # 1. Pre-specified caveat check: Case-Control Overnight Mean ΔXanthine (P = 0.169)
     Xm = sm.add_constant(cov[["case", "age", "male", "bmi", "site2", "site3"]].to_numpy(dtype=float))
-    fit_cc = sm.OLS(dx_xan.to_numpy(dtype=float), Xm).fit(cov_type="HC3")
+    fit_cc = sm.OLS(dx_xan.to_numpy(dtype=float), Xm).fit(cov_type="HC3", use_t=True)
     print(
         f"\n1. Case-Control Overnight Mean ΔXanthine (Null Group-Mean Caveat):\n"
         f"   ME mean = {dx_xan[me_m].mean():+.4f} | HC mean = {dx_xan[hc_m].mean():+.4f}\n"
@@ -558,7 +558,7 @@ def check_severe_cliffs(dirs: Sequence[Path]) -> int:
         col_map[lbl] = cid
         vz = pd.Series(zscore(Xu1[cid]), index=tp1.index)
         X_s = sm.add_constant(sev_sub[["is_sev", "age", "female", "bmi_imp"]].to_numpy(dtype=float))
-        f_s = sm.OLS(vz.loc[sev_sub.index].to_numpy(dtype=float), X_s).fit(cov_type="HC3")
+        f_s = sm.OLS(vz.loc[sev_sub.index].to_numpy(dtype=float), X_s).fit(cov_type="HC3", use_t=True)
         rho, sp = stats.spearmanr(vz.loc[me_tp1.index], me_tp1["pf"])
         print(f"  {lbl:24s} {f_s.params[1]:+9.4f} {f_s.pvalues[1]:10.4g} {rho:+9.4f} {sp:10.4g}")
 
@@ -566,7 +566,7 @@ def check_severe_cliffs(dirs: Sequence[Path]) -> int:
     if "Lactate" in col_map and "Pyruvate" in col_map:
         lp_ratio = pd.Series(zscore(Xu1[col_map["Lactate"]] - Xu1[col_map["Pyruvate"]]), index=tp1.index)
         X_s = sm.add_constant(sev_sub[["is_sev", "age", "female", "bmi_imp"]].to_numpy(dtype=float))
-        f_lp = sm.OLS(lp_ratio.loc[sev_sub.index].to_numpy(dtype=float), X_s).fit(cov_type="HC3")
+        f_lp = sm.OLS(lp_ratio.loc[sev_sub.index].to_numpy(dtype=float), X_s).fit(cov_type="HC3", use_t=True)
         rho_lp, sp_lp = stats.spearmanr(lp_ratio.loc[me_tp1.index], me_tp1["pf"])
         print(f"  {'Lactate/Pyruvate ratio':24s} {f_lp.params[1]:+9.4f} {f_lp.pvalues[1]:10.4g} {rho_lp:+9.4f} {sp_lp:10.4g}")
 

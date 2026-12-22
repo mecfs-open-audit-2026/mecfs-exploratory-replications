@@ -1,25 +1,43 @@
-# Resting-Plasma Null Checks and Medication/Platelet Confound Audits
+# Resting-Plasma Null Checks, Confound Audits, and Replicated Blood Signals
 
-Standalone reproduction testing eight widely discussed biomarker panels directly on resting multi-cohort proteomics (four Classic ME/CFS SomaScan cohorts plus separated UK Olink 3072 Pure Long COVID, **Liew et al. 2025**, `Zenodo 14772494`) and metabolomics matrices.
+> **Research use only — not clinical advice:** Observational, hypothesis-generating blood biomarker audits for research, not medical advice or diagnostic guidance.
 
-**Important scope & equivalence-testing note:** These tests evaluate **average resting bulk-plasma/serum concentrations** across ambulatory cohorts. Formal **TOST equivalence testing** (`|d| < 0.25 SD`) is established only where explicitly reported below (notably SSRI-free serotonin, `29/69` soluble coagulation proteins, basal `TPSAB1`, resting cortisol/DHEA-S, and out-of-sample `6-AA`); other resting-blood markers simply show **no detectable average shift in resting bulk plasma** rather than formally proving statistical equivalence. None of these resting bulk-plasma checks test fluorescence-microscopy fibrin-amyloid microclots, acute-flare mast-cell degranulation or `TPSAB1` ddPCR for HαT, or dynamic post-exertional/local-tissue mechanisms.
+**Verdict / Evidence Strength:** *Mixed resting baseline — uncorrected ±0.25 SD equivalence holds for cortisol, `DHEA-S`, pregnenolone sulfate, tryptase, and 29 of 69 clotting proteins; most markers remain undecided, `PRCP` and `IL13` are nominally higher, and `methionine sulfoxide` and lower PUFA-acylcarnitines replicate across four US cohorts.*
 
-## Live-Verified Resting-Baseline & Confound Results
+Access: Controlled-access + Public (`mapMECFS`, `BioMapAI`, `ST002000–ST002003`, `ST004940`/`ST004941`, `Hoel 2021/2026`, `Zenodo 14772494`, `MSV000098368`; [DETAILS.md](DETAILS.md)).
 
-1. **Coagulation / fibrinolysis / complement proteins:** `0/69` assayed soluble plasma markers survive `M4_Full` BH-FDR `< 0.05` & LOCO (`29/69` TOST `|d| < 0.25 SD`; `FGA`/`FGB`/`FGG`, `F2`, `VWF`, `PLG`, `SERPINE1`, `C3`, `C4A`, and UK Olink `SERPINF2` show no average resting difference; SomaScan `3024-18` cross-reacts with `LCAT`). *(Tests soluble plasma protein abundance, not microscopy microclots.)*
-2. **"Mold / CIRS" panel markers:** `MMP9` moves **opposite** (`-0.541 SD, p = 1.76e-6`; UK-LC `-0.394`) to commercial elevation claims; `TGFB1` (`r_plt = +0.42`), `SERPINE1` (`+0.47`), and `VEGFA` (`+0.22`) strongly track platelet-release variance; `C4A`, `C3`, `VIP`, `POMC`, and `VWF` show no average resting difference.
-3. **Intestinal-barrier / LPS-response & bile-acid markers:** Resting `LBP`, `CD14`, `FABP2`, `HP`, `TFF3`, and `FGF19` show no average elevation in Classic ME (`p = 0.47–0.93`, TOST `p = 0.020–0.088`; UK-LC `LBP`/`CD14` trend down); plasma `Citrulline` is flat across six US cohorts (`N = 688, -0.133 SD, p = 0.084`) and Bergen (`FC = 0.930, q = 0.221`).
-4. **Kallikrein–kinin ("bradykinin") pathway proteins:** Resting `KNG1`, `KLKB1`, `ACE`, `ACE2`, `SERPING1`, `CPB2`, and UK-LC `F12` show no average difference (`TOST p = 0.017–0.069`).
-5. **Resting basal tryptase / MCAS markers:** Resting `TPSAB1` (`-0.033 SD, TOST p = 0.032`), `TPSB2`, `KIT`, `KITLG`, `FCER1A`, `AOC1`, `HNMT`, `IL4`, `IL5`, and `CCL11` show no average resting elevation in Classic ME. *(Does not replace acute-flare tryptase or `TPSAB1` ddPCR.)*
-6. **Resting steroidome:** US `Cortisol` (`-0.029 SD, TOST p = 0.023`; steroid-free `-0.002 SD, p = 0.983`), `Cortisone`, `Corticosterone`, `DHEA-S` (`TOST p = 0.005`), and `Pregnenolone sulfate` (`TOST p = 0.007`) show no resting depletion; Bergen shows *higher* cortisol (`FC = 1.703, q = 0.003`).
-7. **Peripheral serotonin confounding (Wong et al., *Cell* 2023):** LC-MS SERT-SSRI/SNRIs drop plasma serotonin `68%–91%` (`FE = -1.628 SD, p = 2.04e-14`), and paired `PF4`/`PPBP` explains `23.0%` of SSRI-free variance in Cornell (`rho = +0.479`). SSRI-free Classic ME vs. HC is TOST-null (`k = 4, N = 382, +0.012 SD, TOST p = 0.0127`; Bergen `FC = 1.103, p = 0.719`).
-8. **Out-of-sample Category-I / II / III amino acids (Fluge & Mella 2016):** Excluding Bergen, female `Cat-I 7-AA` (`+0.100 SD`) and `6-AA` (`+0.054 SD, TOST p = 0.0183`) across six US cohorts (`N = 420`) show no depletion, concordant with an independent four-cohort female check (`204` ME / `121` HC: `Cat-I +0.07 SD`, `Cat-II -0.07 SD [-0.31, +0.17]`, `Cat-III +0.17 SD [-0.08, +0.41]`). *Sampling caveat:* Fluge & Mella (2016) assayed **non-fasting serum**, whereas the US replication cohorts primarily profile **fasting/mixed plasma** — a matrix and prandial-state difference that could mask feeding-dependent amino-acid shifts.
+## Summary
 
-**Cross-Cohort Resting-Omics Transfer Boundary:** Consistent with these null resting-plasma panel checks, zero-shot resting plasma proteomics transfer across independent continents collapses (`Bergen ↔ Cornell` SomaScan `AUC = 0.48–0.55`, despite high within-cohort CV), and `0 / 13` Utah longitudinal clinical outcomes beat baseline clinical predictors (`Y_tp1 + age + sex`) when adding resting omics. By contrast, strictly endogenous resting plasma metabolomics (all xenobiotics/drugs excluded) transfers modestly (`Utah → Cornell` `L2 Ridge AUC = 0.734`, `perm p = 0.0001`), provided external re-users use JCI Insight's 2023 corrected Cornell supplement rather than archived sheets with shifted compound labels.
+We tested eight blood panels plus redox, lipid, and hormone assays on resting blood across four ME/CFS cohorts (two serum, two plasma) and two Long COVID cohorts. Average resting levels show equivalence within a quarter of a standard deviation (uncorrected) for cortisol, `DHEA-S`, pregnenolone sulfate, tryptase, and 29 of 69 clotting proteins, while most markers are undecided and `PRCP` and `IL13` are nominally higher. Across four US cohorts, higher oxidized methionine (`methionine sulfoxide`) and lower polyunsaturated acylcarnitines replicate without lipid peroxidation, while chronic Long COVID lipids yield 0 of 1,729 hits at 5% within-assay false-discovery control. Bulk resting averages do not test microclots, acute flares, or post-exertional tissue shifts.
 
-## Data Access & Usage
+## Main findings
 
-Controlled-access data are not redistributed. Obtain authorized files from **mapMECFS** (NIH/NINDS `U24NS105535`, RTI International), **BioMapAI**, **Metabolomics Workbench** (`ST002000–ST002003`, `ST000450`), **Hoel et al. 2021/2026**, and **Liew et al. 2025** (`Zenodo 14772494`).
+At an exploratory ±0.25 SD margin (a small difference) across four ME/CFS aptamer cohorts (`Bergen`/`NIH` serum; `Cornell`/`Columbia` plasma), UK Olink Long COVID, and US/Norwegian metabolomics, uncorrected equivalence holds for `DHEA-S` (90% CI -0.16 to +0.16), pregnenolone sulfate (-0.14 to +0.17), US cortisol (-0.21 to +0.15; Hoel 2021 also reported null Bergen morning cortisol despite supplement FC = 1.70), and `TPSAB1` (-0.23 to +0.16). Equivalence holds for 29 of 69 clotting proteins uncorrected (1 corrected; 7 nominal, 33 undecided; `FGA`, `FGG`, `VWF`, `SERPINE1` fail). `PRCP` (+0.34, p = 0.004) and `IL13` (+0.31, p = 0.007) are nominally higher.
+
+| Panel / assay | Cohorts | Primary result (90% or 95% CI) | Boundary / caveat |
+|---|---|---|---|
+| Clotting & complement (69) | 4 ME + Olink | 0/69 FDR; 29/69 TOST ±0.25 (1 corr) | 7 nominal, 33 undecided (`FGA`/`FGG`/`VWF`/`SERPINE1` fail) |
+| CIRS, gut, kinin, MCAS | 4 ME + Olink + 6 US | `TPSAB1`/`KIT`/`KNG1` pass; `PRCP` +0.34, `IL13` +0.31 | `MMP9` -0.54 aptamer (not UKB +0.085); citrulline p = 0.056 |
+| Thyroid & steroidome | NIH/Utah + US/Bergen | US cortisol & `DHEA-S` pass; NIH `T3` > -0.24 | Bergen morning cortisol null (supp FC 1.70); `T4` varies |
+| Serotonin & Cat I–III AAs | 4–6 US + Bergen | No 5-HT gap; 3 screened -0.02 (-0.29, +0.25) | Equivalence not shown in 3 screened (p = 0.08); assay SSRIs |
+| Redox (`MetSO`, PUFA-AC) | 4 US (N = 422) + 69 oxylipins | `MetSO` +0.310 (BH 0.029, I² = 0%); PUFA-AC down | 0/69 oxylipins FDR; no frank ferroptosis |
+| PASC lipids (`MSV000098368`) | 1,729 `LipiDex2` lipids | 0/1,729 at 5% within-ome FDR (q = 0.072–0.191) | 696/1,729 Acute COVID; PUFA ratio null (p = 0.46) |
+
+Serotonin shows no average gap across four cohorts with or without assay-detected `SSRI`/`SNRI` users (68%–91% lower). SSRI use was read from the assay, not records (Utah covers only a venlafaxine metabolite); in the three screened cohorts (n = 190), equivalence is not shown (-0.02, 90% CI -0.29 to +0.25, p = 0.08). Citrulline is slightly lower (-0.14 [-0.29, +0.004], p = 0.056). Conversely, `methionine sulfoxide` rises (+0.310, BH = 0.029, I² = 0%) and PUFA-acylcarnitines fall across 4/4 US cohorts while 0/69 oxylipins pass.
+
+## What holds up and limits
+
+Resting proteomics fails continental transfer (`Bergen ↔ Cornell` AUC 0.48–0.55) and 0 of 13 Utah outcomes beat baselines; drug-free metabolomics transfers modestly (`Utah → Cornell` AUC = 0.734, p = 0.0001). US amino-acid checks (`6-AA` +0.054, TOST p = 0.018) use fasting/mixed plasma, not Fluge & Mella's (2016) non-fasting serum. At ±0.20 SD, `DHEA-S` and pregnenolone sulfate pass; cortisol and `TPSAB1` fail. For Japanese serum (`ST004940`, 28 vs 10), storage time differs by three years (2020 vs 2023), separate analytical runs are not stated, and medication covariates are absent; ask depositors before publishing (`ST004941` feces, 15 vs 15: 0/28 FDR).
+
+## Open questions and next checks
+
+1. Does resting `methionine sulfoxide` replicate on quantitative LC-MS with antioxidants?
+2. Would non-fasting serum reconcile US amino-acid nulls with Fluge & Mella (2016)?
+3. Do `PRCP` (+0.34) and `IL13` (+0.31) replicate, and can `ST004940` depositors clarify batching and drugs?
+
+## Reproduce
+
+Obtain files listed in [DETAILS.md](DETAILS.md) (1–3 min), which holds full 90% CIs, TOST lists, labs, oxylipins, lipids, and transfer checks.
 
 ```bash
 python reproduce.py --mapmecfs-dir /path/to/mapmecfs --bergen-dir /path/to/bergen \

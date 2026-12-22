@@ -100,7 +100,7 @@ def _batch_ols(y_vec: np.ndarray, df_meta: pd.DataFrame, case_groups: list[str],
     else:
         X = sub[["is_case"]].astype(float)
     X = sm.add_constant(X)
-    fit = sm.OLS(y, X).fit(cov_type="HC3")
+    fit = sm.OLS(y, X).fit(cov_type="HC3", use_t=True)
     return float(fit.params["is_case"]), float(fit.bse["is_case"]), float(fit.pvalues["is_case"]), n_case, n_ctrl
 
 
@@ -153,7 +153,7 @@ def check_cic(data_dir: Path | None, cic_dir: Path | None) -> bool:
     pg_clean = pg[clean_mask].copy().reset_index(drop=True)
     print(f"  Raw proteinGroups={len(pg)}, clean (non-rev/site/contam/keratin)={len(pg_clean)}")
 
-    shared_idx = meta.index[meta["batch"].isin(["1336", "1367", "1481"])].to_numpy()
+    shared_idx = meta.index[meta["batch"].isin(["1336", "1367", "1480", "1481"])].to_numpy()
     meta_s = meta.loc[shared_idx].copy().reset_index(drop=True)
     lfq_cols = [f"LFQ intensity {e}" for e in meta_s["Experiment"]]
     lfq_s = pg_clean[lfq_cols].to_numpy(float)

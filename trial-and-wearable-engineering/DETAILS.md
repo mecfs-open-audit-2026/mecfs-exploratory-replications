@@ -1,0 +1,71 @@
+# Technical Details: Clinical Trial Design and Wearable Engineering Audits
+
+This companion document contains the full quantitative outputs for all seven sub-checks in `reproduce.py`, the cross-cohort objective-step proteomics covariate evidence (`ANTXR2` and `LAMA2`), and methodological caveats summarized in [README.md](README.md). Research use only; not clinical advice.
+
+---
+
+## 1. Full Quantitative Outputs of `reproduce.py` Sub-Checks
+
+### 1.1 `ranking-leakage` — Backward Leakage from Per-Day Rank Normalization
+- **Design:** Self-contained simulation (`N = 450`, 3 days × 900 minutes per participant). Morning and shared 6-hour windows are drawn from identical distributions with higher true AR(1) roughness on short days.
+- **Result:** Under a frozen baseline scale, the shared-window contrast is `+0.09985 [+0.09577, +0.10393]`. Applying per-day rank normalization flips the sign to `-0.10733 [-0.11117, -0.10350]`. Replacing only future afternoon hours shifts the morning score by -0.16078, and Shapley decomposition attributes +171.3% of the net reversal to later afternoon records (-71.5% shared window, +0.2% morning).
+
+### 1.2 `pulse-twins` — Observational Equivalence of Movement-to-Pulse Lags
+- **Design:** Exact mathematical covariance rotation across lags -18..18 plus public Bergen daily resting pulse (`PLoS ONE 2022`, `pone.0274472.s005.xlsx`, `N = 27`).
+- **Result:** A latent-state lag model and a direct delayed-reversal model achieve identical cross-covariances (`max |Cov_A - Cov_B| = 6.939e-18`, spectral density lower bound 0.4724) and identical daily step-to-pulse slopes (`D1 = +0.0680`, `D2 = -0.0310`, `D3 = -0.0420`). Applying lag-heavy smartwatch daily resting-heart-rate smoothing flips `D2` from -0.0310 to +0.0223 without any physiological change. In public Bergen daily resting pulse (`s005.xlsx`, `N = 27`), empirical slopes are `D1 = +0.0570 [+0.0332, +0.0808]`, `D2 = +0.0474 [+0.0045, +0.0902]`, and `D3 = +0.0231 [-0.0270, +0.0732]`.
+
+### 1.3 `pacing-math` — Heart-Rate Pacing Formula Geometry
+- **Design:** Self-contained synthetic cohort (`N = 1,000` per phenotype) comparing `Karvonen 50% HRR`, `55%/60% APMHR`, `Workwell RHR + 15`, and `min(RHR + 20, 0.55 × APMHR)` across three synthetic profiles: chronotropic incompetence (`CI = 0.62`, where the simulated anaerobic threshold is set roughly 14 bpm above resting heart rate), normal chronotropy (`CI = 0.85`), and high-RHR POTS-like (`CI = 0.92`).
+- **Result:** In the simulated low-CI profile (where the threshold assumption favors `RHR + 15` by design), `Karvonen 50% HRR` overshoots the simulated threshold by `+39.3 bpm` (100.0% > +10 bpm) versus `Workwell RHR + 15` (`+1.2 bpm`, 0.0% > +10 bpm). In the other two simulated profiles (`CI = 0.85` and `CI = 0.92`), `RHR + 15` sits 18 to 22 bpm below the simulated threshold—illustrating that fixed resting-offset formulas trade overshoot protection in low-CI patients against substantial under-targeting in normal-CI and POTS-like profiles. Empirical patient-level CPET + tilt-table evaluation uses controlled-access cohorts and is omitted from this public script.
+
+### 1.4 `power-sim` — 28-Day `log(Steps)` Precision & Analytic J2R Power Approximation
+- **Source:** Public Bergen wearable dataset (`PLoS ONE 2022`, `10.1371/journal.pone.0274472`, `s003`, `s005`, `s006`, `N = 27`).
+- **Test-retest precision (`N = 26–27`):** `28d log(Steps)` achieves `r(0, 24w) = 0.8990` (unexplained variance `1 - r² = 0.1919`) versus `7d Raw Steps` `r = 0.7002` (`1 - r² = 0.5097`) and `SF-36 PF` `r = 0.7376` (0.4560, `N = 26`). Comparing the best and worst of five tested step windows gives a variance-reduction ratio of **2.66 (95% CI 1.1 to 6.0)** assuming an identical standardized effect on both scales; for an equal 15% proportional step gain, the efficiency ratio is **1.7 (95% CI 0.7 to 4.0)**. Empirical missingness across 162 28-day blocks (4,536 days) is 0.99% (`>= 24/28 days` observed in 98.1%).
+- **Paired Fitbit vs SenseWear (`s006.xlsx`, `N = 26`, 421 days):** Fitbit averages `+982 steps/day` higher than SenseWear (the original paper reports 974; mean +36.7%, median +30.0%, `r = 0.947`). Across participants, percentage overcount does not significantly correlate with activity level (`per-person ρ = -0.27, p = 0.18`; day-level correlation is avoided because repeated days are non-independent and percentage error shares its denominator).
+- **Analytic J2R power approximation (`N = 120`, `α = 0.025`, `d = 0.50`):** Drawing test statistics analytically under jump-to-reference attenuation (rather than simulating patient-level longitudinal multiple imputation), 20% J2R dropout yields 99.2% digital-only and 99.6% dual-primary power for `28d log(Steps)` versus 76.4% and 93.6% for `7d Raw Steps`; at 47% J2R dropout, 76.4% and 91.5% versus 36.6% and 83.2%.
+
+### 1.5 `lincs-antagonism` — Cross-Tissue LINCS L1000 Correlation & Permutation Floor
+- **Source:** Externally supplied pre-scored SigCom LINCS `l1000_mean_cp` matrix (33,608 compounds × 6 tissue tracks; query signatures are not bundled inside `reproduce.py`).
+- **Result:** Cross-tissue compound scores split into opposing poles: `CD14_Mono ↔ Vascular ρ = +0.5898` and `CD8 ↔ Muscle ρ = +0.4797`, whereas `CD14_Mono ↔ Muscle ρ = -0.4136`, `Vascular ↔ CD8 ρ = -0.3583`, and `Vascular ↔ Muscle ρ = -0.4288`. Across 33,608 compounds, 0 pass BH-FDR < 0.05 (3-axis perm `min q = 0.6721`, 4-axis perm `min q = 0.9781`, 4-axis Gaussian `min q = 0.0520`). *Important statistical caveat:* with 50,000 permutations, the smallest possible BH-adjusted q-value for a single compound is `33,608 / 50,001 = 0.6721` (at least 14 tied top compounds would be needed to clear `q < 0.05`), so the permutation test had too few draws to detect a single compound alone. In addition, LINCS profiles transformed cancer lines exposed at ~10 µM.
+
+### 1.6 `did-gate` — One-Arm vs Two-Arm Biomarker Pass Criteria
+- **Design:** Self-contained 30,000-replicate simulation and exact noncentral-t power calculation (`n = 20/arm`), using assumed assay means (`patient 1.38 → 1.06 → 1.34`, `baseline control 1.00`) and assumed standard deviations (`SD = 0.0783` optimistic, `SD = 0.15` realistic).
+- **Result:** A one-arm depletion/reconstitution pass rule passes identically (99.68% standalone 30k reps; 99.75% full-grid lock) whether 84.2%, 50.0%, 23.2% (proportional loss), or 0.0% (equal absolute loss, `control 1.00 → 0.68`) of the 0.38 patient–control excess disappears. Requiring a two-arm paired Difference-in-Differences (`Δ[Patient - Control]`) plus ratio gate reduces false passes to 0.0% at 0% and 23% excess loss, while showing `n = 20/arm` provides only 35.3% power (`α = 0.01` one-sided, `SD = 0.0783`; 9.5% at `SD = 0.15`) to confirm `> 50%` excess removal under a plausible `h = 0.08` control drop (63.2% excess erased).
+
+### 1.7 `faers` — Live OpenFDA Spontaneous-Report Disproportionality
+- **Source:** Live OpenFDA FAERS API (`All = 21,054,159`; `HCP = 10,076,796`; `>= 65y HCP = 2,358,051` at snapshot). Spontaneous reports cannot establish incidence or causality.
+- **Reproduced all-salt RORs [95% CI] and co-prescribing caveats:**
+  - `Midodrine` supine hypertension: `>= 65y HCP 489.41 [304.53, 786.55]`; `HCP 476.44 [320.52, 708.19]`.
+  - `Fludrocortisone` supine hypertension (`HCP 359.41 [224.46, 575.50]`) and hypokalaemia (`HCP 4.60 [3.77, 5.61]`): **strong co-reporting caveat**—excluding reports that also name midodrine or droxidopa lowers the fludrocortisone supine-hypertension ROR from 359 to `20 [2.8, 141]` on very few reports.
+  - `Pyridostigmine` supine hypertension (`HCP 4/5,122, ROR 66.71 [24.62, 180.76]`): likewise reflects neurogenic orthostatic-hypotension co-prescribing with concurrent pressors.
+  - `IV FCM` vs `IV FDI` hypophosphataemia: `All 447.23 [418.89, 477.49]` vs `59.64 [42.84, 83.03]`.
+  - `Metoclopramide` tardive dyskinesia (`HCP 3.13 [2.53, 3.88]`); `Haloperidol` EPS (`HCP 39.93 [38.02, 41.93]`).
+  - *Saccharomyces boulardii* fungaemia/sepsis (`All 4.28 [2.98, 6.15]`): nearly all contributing reports list sepsis rather than isolated fungaemia, and sepsis or critical illness may be the reason the product was administered rather than a caused event.
+
+---
+
+## 2. Objective Daily Steps as a Proteomic Trial Covariate (`ANTXR2` & `LAMA2`)
+
+Contextual cross-cohort meta-analysis of 1,359 validated (`ProteinBridge`-clean) SomaScan proteins across ME/CFS patients in Bergen (`N = 50`, 49 with objective daily steps; `rho(SF-36 PF, Steps) = +0.690, p = 4.06e-8`) and Cornell (`N = 78`, 56 with actigraphy counts; `rho = +0.166, p = 0.221`) demonstrates why objective actigraphy is indispensable alongside self-reported physical function:
+
+| Protein (`SeqId`) | Case-Control `b_SD` (p) | Within-ME `S1` (`SF-36 PF`, p, q) | Within-ME `S2` (`+Steps`, p, q) | `S1 → S2` Attenuation | Direct Daily Steps `b_SD` (p, BH-FDR) |
+|---|---:|---:|---:|---:|---:|
+| `ANTXR2` (`15559-5`) | -0.687 (2.1e-10) | -0.336 (6.3e-6, q = 0.0043) | -0.122 (0.183, q = 0.80) | **66.4%** | **+0.4715 (5.62e-10, q = 7.64e-7)** |
+| `LAMA2` (targeted) | -0.651 (3.1e-6) | -0.189 (0.018, q = 0.30) | -0.060 (0.592, q = 0.81) | **69.2%** | +0.217 (0.014) |
+| `PROS1` (`2700-56`, comparator) | -0.049 (0.68) | -0.314 (9.4e-5, q = 0.018) | -0.262 (0.028, q = 0.76) | 21.8% | +0.251 (0.011) |
+| `GSTM1` (`15395-15`, comparator) | +0.062 (0.63) | -0.232 (0.011, q = 0.36) | -0.508 (1.2e-5, q = 0.0157) | -43.5% | +0.013 (0.90) |
+
+`ANTXR2` replicates as a direct daily-step tracker in both cohorts independently (Bergen `+0.62, p = 3.2e-7`; Cornell `+0.28, p = 0.016`), tracking measured daily steps more closely than self-report. *Calibration note:* only the within-patient `SF-36 PF` slopes were adjusted for daily steps (matching objective steps are not available in all control groups), and step-adjusted `PROS1` remains nominal (`S2 q = 0.76`), while `GSTM1` requires targeted mass-spectrometry and deletion-genotype confirmation.
+
+---
+
+## 3. Companion Trial-Design Safeguards & Usage Reference
+
+- **Dual-baseline safeguard (`home + rested pretest`):** In Cornell 2-day CPET symptom diaries (`n = 72`), Day-8 PEM worsening (`>= 2` points) classified 33 of 72 (45.8%) patients as worse relative to a rested pre-test baseline versus only 2 of 72 (2.8%) relative to an earlier ordinary home questionnaire—requiring both baselines in future PEM challenge and treatment protocols.
+- **Sex-stratified block randomization (`NCT03674541`):** The clinical trial registry itself documents a randomization error in which all 6 men were allocated to placebo and states that men were excluded from the primary analysis (an exclusion noted in the registry and a conference abstract, though omitted from the published abstract and unforeseen in the September 2020 analysis plan), shifting primary `ΔVO2peak` from `+53.6 mL/min (p = 0.043)` in 39 women to `+12.1 mL/min (p = 0.690)` across all 45 randomized participants.
+
+```bash
+# Full live run with all optional public inputs:
+python reproduce.py --check all --bergen-dir ./data \
+  --lincs-file /path/to/l1000_matrix.tsv.gz --live-faers
+```

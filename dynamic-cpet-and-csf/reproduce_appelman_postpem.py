@@ -88,17 +88,23 @@ def zscore(series_like) -> np.ndarray:
     return (v - np.nanmean(v)) / sd
 
 
-def log2_positive_wide(df: pd.DataFrame) -> pd.DataFrame:
-    cols = {}
-    for c in df.columns:
-        v = pd.to_numeric(df[c], errors="coerce")
-        vmin = v.min()
-        vmax = v.max()
+def log2_positive_wide_pair(df_pre: pd.DataFrame, df_post: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Decide log2 transformation ONCE per variable across both visits so pre and post stay on the same scale."""
+    cols_pre, cols_post = {}, {}
+    shared = df_pre.columns.intersection(df_post.columns)
+    for c in shared:
+        v_pre = pd.to_numeric(df_pre[c], errors="coerce")
+        v_post = pd.to_numeric(df_post[c], errors="coerce")
+        v_all = pd.concat([v_pre, v_post], ignore_index=True)
+        vmin = v_all.min()
+        vmax = v_all.max()
         if pd.notna(vmin) and vmin > 0 and (vmax / (vmin + 1e-12)) > 4.0:
-            cols[c] = np.log2(v.where(v > 0))
+            cols_pre[c] = np.log2(v_pre.where(v_pre > 0))
+            cols_post[c] = np.log2(v_post.where(v_post > 0))
         else:
-            cols[c] = v
-    return pd.DataFrame(cols, index=df.index)
+            cols_pre[c] = v_pre
+            cols_post[c] = v_post
+    return pd.DataFrame(cols_pre, index=df_pre.index), pd.DataFrame(cols_post, index=df_post.index)
 
 
 def split_pre_post(df: pd.DataFrame):
@@ -116,7 +122,7 @@ def run_appelman_postpem(
     local_xlsx: Optional[Path] = None,
 ) -> int:
     print("=" * 88)
-    print("PUBLIC REPRODUCTION: APPELMAN ET AL. 2024 (NAT COMMUN) POST-PEM MUSCLE & WHOLE BLOOD")
+    print("PUBLIC REPRODUCTION: APPELMAN ET AL. 2024 (NAT COMMUN) POST-PEM MUSCLE & PLASMA")
     print("Source: 10.1038/s41467-023-44432-3 MOESM4_ESM.xlsx (Long COVID vs Healthy Controls)")
     print("=" * 88)
 
@@ -145,8 +151,8 @@ def run_appelman_postpem(
     m_pre, m_post = split_pre_post(sf6a)
     b_pre, b_post = split_pre_post(sf6b)
 
-    ml_pre, ml_post = log2_positive_wide(m_pre), log2_positive_wide(m_post)
-    bl_pre, bl_post = log2_positive_wide(b_pre), log2_positive_wide(b_post)
+    ml_pre, ml_post = log2_positive_wide_pair(m_pre, m_post)
+    bl_pre, bl_post = log2_positive_wide_pair(b_pre, b_post)
 
     for df_m in (ml_pre, ml_post):
         df_m["ATP/AMP"] = df_m["ATP"] - df_m["AMP"]
@@ -168,8 +174,9 @@ def run_appelman_postpem(
     #    (Sex + BMI adjusted HC3 OLS on standardized SD scale)
     # -------------------------------------------------------------------------
     targets = [
-        ("Muscle_Hist", "SDH", f3_pre, f3_post),
-        ("Muscle_Hist", "OXPHOS", f3_pre, f3_post),
+        ("Muscle_Hist_Stain", "SDH", f3_pre, f3_post),
+        ("Muscle_Hist_Stain", "OXPHOS", f3_pre, f3_post),
+        ("Muscle_Respirometry", "s_linked_complex_2", s5_pre, s5_post),
         ("Muscle", "Uric acid", ml_pre, ml_post),
         ("Muscle", "Xanthine", ml_pre, ml_post),
         ("Muscle", "Hypoxanthine", ml_pre, ml_post),
@@ -185,16 +192,16 @@ def run_appelman_postpem(
         ("Muscle", "Aspartate", ml_pre, ml_post),
         ("Muscle_Ratio", "Succ/aKG", ml_pre, ml_post),
         ("Muscle_Ratio", "ATP/AMP", ml_pre, ml_post),
-        ("Blood", "Allantoin", bl_pre, bl_post),
-        ("Blood", "Xanthine", bl_pre, bl_post),
-        ("Blood", "2-PY", bl_pre, bl_post),
-        ("Blood_Ratio", "Lac/Pyr", bl_pre, bl_post),
+        ("Plasma", "Allantoin", bl_pre, bl_post),
+        ("Plasma", "Xanthine", bl_pre, bl_post),
+        ("Plasma", "2-PY", bl_pre, bl_post),
+        ("Plasma_Ratio", "Lac/Pyr", bl_pre, bl_post),
     ]
 
     def hc3_case_fit(yser: pd.Series, ids):
         df = pd.concat([yser.rename("y"), clin.loc[ids, ["case", "female", "bmi"]]], axis=1).dropna()
         X = sm.add_constant(df[["case", "female", "bmi"]].to_numpy(dtype=float))
-        fit = sm.OLS(df["y"].to_numpy(dtype=float), X).fit(cov_type="HC3")
+        fit = sm.OLS(df["y"].to_numpy(dtype=float), X).fit(cov_type="HC3", use_t=True)
         return int(df["case"].sum()), int((df["case"] == 0).sum()), float(fit.params[1]), float(fit.pvalues[1])
 
     cc_rows = []

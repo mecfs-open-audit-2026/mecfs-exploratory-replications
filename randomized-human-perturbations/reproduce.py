@@ -60,7 +60,7 @@ PUBLIC_URLS = {
         "https://journals.plos.org/plosone/article/file"
         "?type=supplementary&id=10.1371/journal.pone.0307484.s004"
     ),
-    "siltuximab": "https://zenodo.org/api/records/7010937/files/source.xlsx/content",
+    "siltuximab": "https://zenodo.org/api/records/7010937/files/Source_Data_Zenodo.xlsx/content",
     "covacta": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10470387.1/mmc2.csv",
     "imatinib": (
         "https://pmc-oa-opendata.s3.amazonaws.com/PMC10811341.1/"
@@ -89,7 +89,7 @@ def _download_file(url: str, dest: Path, timeout: int = 120) -> Path:
     if dest.exists() and dest.stat().st_size > 0:
         return dest
     print(f"  [download] {url} -> {dest}")
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "mecfs-exploratory-replications/1.0", "Accept": "*/*"})
     with urllib.request.urlopen(req, timeout=timeout) as resp, dest.open("wb") as fh:
         while True:
             chunk = resp.read(1 << 16)

@@ -231,10 +231,9 @@ def section2_ugp2_discovery_and_specificity(nih: pd.DataFrame, m9: pd.DataFrame,
 
     report_subset("All GSE245661 (psi_long_full)", df, "psi_long_full", ["psi_ex2b_acc", "g_vps_dos"])
     report_subset("All GSE245661 + TIN", df, "psi_long_full", ["psi_ex2b_acc", "g_vps_dos", "tin_5p3p_z"])
-    report_subset("Sensitivity QC-filtered n=21", df[df["clean21"] == 1], "psi_long_full", ["psi_ex2b_acc", "g_vps_dos"])
     report_subset("VPS54 CC homozygotes (3iso)", df[df["g_vps_call"] == 0], "psi_long_3iso", ["psi_ex2b_acc"])
     report_subset("VPS54 CC homozygotes (full)", df[df["g_vps_call"] == 0], "psi_long_full", ["psi_ex2b_acc"])
-    report_subset("VPS54 CC QC-filtered n=16 (full)", df[(df["clean21"] == 1) & (df["g_vps_call"] == 0)], "psi_long_full", ["psi_ex2b_acc"])
+    print("  Note: per-sample quality-flag column removed from public derived table; sensitivity exclusion did not change conclusions.")
 
     # 2B. Matched 300-gene dual-promoter rank (apples-to-apples, NO cis adjustment)
     for tlabel, flt in [

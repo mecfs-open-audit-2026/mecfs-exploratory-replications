@@ -17,7 +17,7 @@
 
 - **Source-paper attribution:** This is our re-analysis of Liu et al. (2026, `PXD065439`). The published paper reported lower `FCN2` and named neither `FCN3` nor `IGLV2-11`.
 - **Batch quarantine & sensitivity notes:**
-  - Quarantined batches: `1380` (3 ME-only samples) and `1493` (11 MS-Control-only samples) are completely confounded by diagnosis and excluded from healthy-control comparisons.
+  - Quarantined batches: `1380` (a small ME-only batch) and `1493` (11 MS-Control-only samples) are completely confounded by diagnosis and excluded from healthy-control comparisons.
   - Scripted retained batches: `reproduce.py` retains all four balanced batches (`1336`, `1367`, `1480`, and `1481`; 783 raw -> 685 clean protein groups) using HC3 standard errors with finite-sample t-reference inference (`use_t=True`).
   - **Batch `1480` sensitivity note:** Balanced batch `1480` (5 patients, 6 controls) was excluded in an earlier 3-batch run (195 ME, 175 PCSCFS, 199 pooled proteins); adding batch `1480` shifts classic ME/CFS `FCN3` FDR from `0.0855` to `0.29`.
   - **Inference reference sensitivity:** Switching from a normal approximation to finite-sample t-reference inference (`use_t=True`, now the default in `reproduce.py`) shifts post-COVID `FCN3` from `p = 4e-5` to `5e-4`, and `IGLV2-11` from `p = 3e-9` to `9e-7`.
@@ -35,7 +35,7 @@
   - Roughly `0.6%` (`0.3%–1.0%`) of common-variant ME/CFS heritability sits in the `25–35 Mb` MHC window; subtype differences are not detectable.
   - One credible set is resolvable in the 489-person 1000G EUR LD panel (`6p22.2 H4C8`, pleiotropic).
   - No complement `C4A`/`C4B` effect exceeds `OR 1.08`, and sex differences are not testable at available power.
-  - `HLA-C*03:03` is the top allele of one scan (`q = 0.16` across 664 tests, unreplicated); `DQB1*03:03` (Lande 2020) is not replicated and not falsified; `0/37` viral-specific colocalizations pass.
+  - `HLA-C*03:03` is the top allele of one scan (`q = 0.16` across 664 tests, unreplicated); `DQB1*03:03` (Lande 2020, published OR 1.5) is excluded at its published effect size in DecodeME (`OR = 1.038`, upper limit `1.09`), while smaller effects or ancestry/ascertainment differences remain open; `0/37` viral-specific colocalizations pass.
 
 ### 2.3 Rare-Variant Exome Burden (`wes`, UKB Genebass & Non-UKB Non-Replication)
 

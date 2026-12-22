@@ -76,16 +76,15 @@ Because `PXD072203` did not deposit a protein table, the analyzed protein and pe
 
 ---
 
-## 4. Exploratory Context: Complement Nodes & Next Assay Design (Not Clinical Advice)
+## 4. Exploratory Context: Complement Nodes & Next Assay Design (Research Only)
 
-Because neat plasma is null across 4 post-COVID cohorts (`N = 383`), Oslo SEC-EVs did not replicate (`N = 99`), and `PXD065439` is a single-cohort exploratory observation driven by higher `C4_gamma`/`C4_beta` in Protein G eluates, **independent replication in Protein G / Fc-capture immune complexes is required before any clinical trial design**.
+Because neat plasma is null across 4 post-COVID cohorts (`N = 383`), Oslo SEC-EVs neither confirm nor exclude the ratio (`N = 99`), and `PXD065439` is a single-cohort exploratory observation driven by higher `C4_gamma`/`C4_beta` in Protein G eluates, **independent replication in Protein G / Fc-capture immune complexes is required before evaluating any mechanistic pathway target**.
 
 - **Recommended next bench experiment:** An injection-interleaved, blinded targeted PRM/SRM LC-MS assay on freshly Protein G-captured serum immune complexes plus matched neat plasma from an independent ME/CFS, Long COVID, and autoimmune-control cohort (`N >= 60` per arm), quantifying heavy-isotope-labeled `C4A = C4B` zero-SNP `C4d` peptides (`VLSLAQEQVGGSPEK`, `GHLFLQTDQPIYNPGQR`, `GQIVSPEAVLQIEEK`) against shared `C4_gamma` (`EELVYELNPLDHR`), `C4_beta` (`VGDTLNLNLR`), IgG heavy chain, and `ALEILQEEDLIDEDDIPVR`, paired with erythrocyte `CR1` (`CD35`) and plasma `C4BP`/`CFI` cofactor activity.
-- **Hypothesis-generating drug-target map (strictly contingent on independent replication; not clinical advice):**
-  - `C1s` (`Sutimlimab`, approved for cold agglutinin disease): directly inhibits classical IgG/IgM cleavage of `C4` at `R756|A757` while preserving alternative-pathway defense.
-  - `C1-INH` (`SERPING1`: `Berinert`, `Cinryze`, `Ruconest`, approved for HAE): endogenous classical/lectin/contact-pathway inhibitor.
-  - `CFB` (`Iptacopan`, oral, approved for PNH/IgAN/C3G): dampens alternative-pathway amplification; note CIC `CFB` rose in Early-3 (`p = 0.0004`) but not in Batch `1481` or `PXD072203`. **`CFD` (`Danicopan`) was removed** after aptamer auditing showed `seq.13678.169` is cross-reactive (`r = 0.349`), 6-cohort clean `CFD` meta (`N = 453`) is null (`+0.031, p = 0.728`), and cis-pQTL MR trends opposite to Factor D inhibition.
-  - `C3` / `C3b` (`Pegcetacoplan`, approved for PNH/GA): broad central convertase blockade carrying higher encapsulated-infection risk management requirements.
+- **Complement pathway nodes examined in these datasets (mechanistic biology only; not tested in ME/CFS):**
+  - Classical-pathway cleavage (`C1s` and endogenous regulator `SERPING1` / C1-INH) and central `C3` convertase are candidate biochemical nodes only if independent Protein G eluate replication succeeds; none has supportive germline cis-pQTL MR in ME/CFS.
+  - Alternative-pathway `CFB` rose in Early-3 interleaved batches (`p = 0.0004`) but did not replicate in Batch `1481` or `PXD072203`.
+  - Factor D (`CFD`) showed no resting blood difference across 6 clean cohorts (`N = 453`, `+0.031, p = 0.728`; SomaScan `seq.13678.169` cross-reactivity `r = 0.349`) and no supportive cis-pQTL MR signal.
 
 ## 5. Script Output Manifest (`reproduce.py --out-dir ./results`)
 

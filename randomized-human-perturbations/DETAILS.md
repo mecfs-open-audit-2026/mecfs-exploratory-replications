@@ -29,7 +29,7 @@ This companion file contains full quantitative breakdowns, CLI instructions for 
 
 ### 1.4 `bc007` — `reCOVer` Post-COVID RCT & Unassisted Assay-Loss Subgroup
 - **Source:** [reCOVer RCT, *eClinicalMedicine* 2025](https://doi.org/10.1016/j.eclinm.2025.103358) (`mmc2.docx`, `n = 30` post-COVID syndrome). Embedded scatter coordinates match published table means/SDs within `< 0.0051`.
-- **Randomized trial result:** Rovunaptabin favored placebo on three unadjusted fatigue scales: Fatigue Severity Scale (`FSS`) `-0.43 [-0.75, -0.11]`, Bell `+7.5 [3.4, 11.6]`, and FACIT `+2.9 [0.2, 5.7]`, with no statistically significant difference on Chalder Fatigue, DSQ-PEM, or 6-minute walk (no multiplicity correction).
+- **Randomized trial result:** Rovunaptabin favored the drug over placebo on three unadjusted fatigue scales: Fatigue Severity Scale (`FSS`) `-0.43 [-0.75, -0.11]`, Bell `+7.5 [3.4, 11.6]`, and FACIT `+2.9 [0.2, 5.7]`, with no statistically significant difference on Chalder Fatigue, DSQ-PEM, or 6-minute walk (no multiplicity correction).
 - **Observational autoantibody-assay loss:** 16 of 30 participants lost both measured GPCR-autoantibody signals by day 7 (`V5`) and remained negative at day 28 (`V7`). Assay loss occurred as often on saline (`9 of 16`) as on active drug (`7 of 14`), showing the assay did not track treatment. In the saline-first early-loss subgroup (`n = 9`), mean `FSS` moved from 6.32 to 6.47 versus 6.33 to 5.98 in saline-first participants who stayed assay-positive (`n = 7`). This subgroup is observational within the saline arm and does not test active clearance.
 
 ### 1.5 `imatinib` — `CounterCOVID` Acute Hospitalized COVID-19 RCT

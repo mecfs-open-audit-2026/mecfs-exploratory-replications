@@ -16,7 +16,7 @@ This companion document contains the full quantitative outputs for all seven sub
 
 ### 1.3 `pacing-math` — Heart-Rate Pacing Formula Geometry
 - **Design:** Self-contained synthetic cohort (`N = 1,000` per phenotype) comparing `Karvonen 50% HRR`, `55%/60% APMHR`, `Workwell RHR + 15`, and `min(RHR + 20, 0.55 × APMHR)` across three synthetic profiles: chronotropic incompetence (`CI = 0.62`, where the simulated anaerobic threshold is set roughly 14 bpm above resting heart rate), normal chronotropy (`CI = 0.85`), and high-RHR POTS-like (`CI = 0.92`).
-- **Result:** In the simulated low-CI profile (where the threshold assumption favors `RHR + 15` by design), `Karvonen 50% HRR` overshoots the simulated threshold by `+39.3 bpm` (100.0% > +10 bpm) versus `Workwell RHR + 15` (`+1.2 bpm`, 0.0% > +10 bpm). In the other two simulated profiles (`CI = 0.85` and `CI = 0.92`), `RHR + 15` sits 18 to 22 bpm below the simulated threshold—illustrating that fixed resting-offset formulas trade overshoot protection in low-CI patients against substantial under-targeting in normal-CI and POTS-like profiles. Empirical patient-level CPET + tilt-table evaluation uses controlled-access cohorts and is omitted from this public script.
+- **Result:** In the simulated low-CI profile (where the threshold assumption favors `RHR + 15` by design), `Karvonen 50% HRR` overshoots the simulated threshold by `+39.3 bpm` (100.0% > +10 bpm) versus `Workwell RHR + 15` (`+1.2 bpm`, 0.0% > +10 bpm). In the other two simulated profiles (`CI = 0.85` and `CI = 0.92`), `RHR + 15` sits 18 to 22 bpm below the simulated threshold—a mathematical consequence of how fixed resting-offset formulas behave relative to those assumed synthetic thresholds (not a clinical pacing rule). Empirical patient-level CPET + tilt-table evaluation uses controlled-access cohorts and is omitted from this public script.
 
 ### 1.4 `power-sim` — 28-Day `log(Steps)` Precision & Analytic J2R Power Approximation
 - **Source:** Public Bergen wearable dataset (`PLoS ONE 2022`, `10.1371/journal.pone.0274472`, `s003`, `s005`, `s006`, `N = 27`).
@@ -44,9 +44,11 @@ This companion document contains the full quantitative outputs for all seven sub
 
 ---
 
-## 2. Objective Daily Steps as a Proteomic Trial Covariate (`ANTXR2` & `LAMA2`)
+## 2. Objective Daily Steps as a Proteomic Trial Covariate (`ANTXR2` & `LAMA2`, Pending Platelet-Probe Re-Run)
 
-Contextual cross-cohort meta-analysis of 1,359 validated (`ProteinBridge`-clean) SomaScan proteins across ME/CFS patients in Bergen (`N = 50`, 49 with objective daily steps; `rho(SF-36 PF, Steps) = +0.690, p = 4.06e-8`) and Cornell (`N = 78`, 56 with actigraphy counts; `rho = +0.166, p = 0.221`) demonstrates why objective actigraphy is indispensable alongside self-reported physical function:
+*Caveat — pending re-run:* This exploratory cross-cohort script used mislabelled platelet probes (`CCL8`/`KLKB1` instead of `PF4`/`PPBP`; see [`../proteomics-iron-lipids-clocks/DETAILS.md`](../proteomics-iron-lipids-clocks/DETAILS.md)) and needs to be re-run with real `PF4`/`PPBP` probes before treating the `ANTXR2` or `LAMA2` estimates below as verified.
+
+In the preliminary cross-cohort meta-analysis of 1,359 validated (`ProteinBridge`-clean) SomaScan proteins across ME/CFS patients in Bergen (`N = 50`, 49 with objective daily steps; `rho(SF-36 PF, Steps) = +0.690, p = 4.06e-8`) and Cornell (`N = 78`, 56 with actigraphy counts; `rho = +0.166, p = 0.221`):
 
 | Protein (`SeqId`) | Case-Control `b_SD` (p) | Within-ME `S1` (`SF-36 PF`, p, q) | Within-ME `S2` (`+Steps`, p, q) | `S1 → S2` Attenuation | Direct Daily Steps `b_SD` (p, BH-FDR) |
 |---|---:|---:|---:|---:|---:|
@@ -55,13 +57,13 @@ Contextual cross-cohort meta-analysis of 1,359 validated (`ProteinBridge`-clean)
 | `PROS1` (`2700-56`, comparator) | -0.049 (0.68) | -0.314 (9.4e-5, q = 0.018) | -0.262 (0.028, q = 0.76) | 21.8% | +0.251 (0.011) |
 | `GSTM1` (`15395-15`, comparator) | +0.062 (0.63) | -0.232 (0.011, q = 0.36) | -0.508 (1.2e-5, q = 0.0157) | -43.5% | +0.013 (0.90) |
 
-`ANTXR2` replicates as a direct daily-step tracker in both cohorts independently (Bergen `+0.62, p = 3.2e-7`; Cornell `+0.28, p = 0.016`), tracking measured daily steps more closely than self-report. *Calibration note:* only the within-patient `SF-36 PF` slopes were adjusted for daily steps (matching objective steps are not available in all control groups), and step-adjusted `PROS1` remains nominal (`S2 q = 0.76`), while `GSTM1` requires targeted mass-spectrometry and deletion-genotype confirmation.
+In that un-rerun script, `ANTXR2` tracked daily steps in both cohorts (Bergen `+0.62, p = 3.2e-7`; Cornell `+0.28, p = 0.016`) more closely than self-report. *Additional caveats:* re-run with real `PF4`/`PPBP` probes is required, only within-patient `SF-36 PF` slopes were adjusted for daily steps (matching objective steps are not available in all control groups), step-adjusted `PROS1` remains nominal (`S2 q = 0.76`), and `GSTM1` requires targeted mass-spectrometry and deletion-genotype confirmation.
 
 ---
 
 ## 3. Companion Trial-Design Safeguards & Usage Reference
 
-- **Dual-baseline safeguard (`home + rested pretest`):** In Cornell 2-day CPET symptom diaries (`n = 72`), Day-8 PEM worsening (`>= 2` points) classified 33 of 72 (45.8%) patients as worse relative to a rested pre-test baseline versus only 2 of 72 (2.8%) relative to an earlier ordinary home questionnaire—requiring both baselines in future PEM challenge and treatment protocols.
+- **Dual-baseline safeguard (`home + rested pretest`):** In Cornell 2-day CPET symptom diaries (`n = 72`), Day-8 PEM worsening (`>= 2` points) classified 33 of 72 (45.8%) patients as worse relative to a rested pre-test baseline versus fewer than five of 72 (< 7%) relative to an earlier ordinary home questionnaire—requiring both baselines in future PEM challenge and treatment protocols.
 - **Sex-stratified block randomization (`NCT03674541`):** The clinical trial registry itself documents a randomization error in which all 6 men were allocated to placebo and states that men were excluded from the primary analysis (an exclusion noted in the registry and a conference abstract, though omitted from the published abstract and unforeseen in the September 2020 analysis plan), shifting primary `ΔVO2peak` from `+53.6 mL/min (p = 0.043)` in 39 women to `+12.1 mL/min (p = 0.690)` across all 45 randomized participants.
 
 ```bash

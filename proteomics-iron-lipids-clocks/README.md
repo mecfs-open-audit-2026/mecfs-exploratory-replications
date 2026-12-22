@@ -26,7 +26,7 @@ Across all women in the four cohorts, hepcidin (`HAMP`) is -0.52 SD (I² = 0%, q
 
 ## What holds up and limits
 
-In the 1,359-protein sex scan (0 FDR hits), the four iron markers re-describe these cohorts; choline, `PC(P-16:0/18:2)`, and `C6-DC/C11` replicate across US and Norwegian plasma; and 0 of 9 organ and 0 of 5 DNAm clocks run fast. Step-severity (`ANTXR2` +0.472; `GSTM1` q = 0.016; vascular markers flat) and 2-day CPET scans used wrong platelet probes and need re-running. `reproduce.py` uses true `PF4`/`PPBP` (`MMP9` -0.54) but omits vascular markers, UKB, `MSV000098368`, step-severity, and DNAm clocks.
+In the 1,359-protein sex scan (0 FDR hits), the four iron markers re-describe these cohorts; choline, `PC(P-16:0/18:2)`, and `C6-DC/C11` replicate across US and Norwegian plasma; and 0 of 9 organ and 0 of 5 DNAm clocks run fast. Step-severity (`ANTXR2` +0.472; `GSTM1` q = 0.016; vascular markers flat) and 2-day CPET scans used wrong platelet probes and need re-running. Independent review re-derived the four resting ME/CFS proteomics cohorts (`NOTCH3`, `MMP9`, female hepcidin) and the UK Biobank `NOTCH3`/`MMP9` replication; the UKB multi-disease specificity screen, lipids, organ/DNAm clocks, and spinal-fluid checks were not externally re-run. `reproduce.py` uses true `PF4`/`PPBP` (`MMP9` -0.54) but omits vascular markers, UKB, `MSV000098368`, step-severity, and DNAm clocks.
 
 ## Open questions and next checks
 

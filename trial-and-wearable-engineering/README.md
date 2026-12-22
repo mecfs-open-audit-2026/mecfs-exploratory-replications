@@ -28,7 +28,7 @@ Multi-week objective steps strengthen endpoints and biomarker adjustment. Across
 
 ## What holds up and limits
 
-Companion safeguards: dual baselines (`home` + `rested pre-test`: Day-8 worsening `>= 2` occurs in 33/72 Cornell patients vs rested vs 2/72 vs home) and sex-stratified randomization (`NCT03674541` cites a "randomization error" placing all 6 men in placebo, shifting `ΔVO2peak` from +53.6 in 39 women to +12.1, p = 0.69 in 45). Limits: Bergen `N = 27` gives wide CIs (per-person Fitbit error vs steps rho = -0.27, p = 0.18), step adjustment applies to within-patient `SF-36 PF` slopes, and OpenFDA reflects co-prescribing (excluding midodrine/droxidopa drops fludrocortisone supine-HTN ROR from 359 to 20 [2.8, 141]).
+Companion safeguards: dual baselines (`home` + `rested pre-test`: Day-8 worsening `>= 2` occurs in 33/72 Cornell patients vs rested vs 2/72 vs home) and sex-stratified randomization (`NCT03674541` cites a "randomization error" placing all 6 men in placebo, shifting `ΔVO2peak` from +53.6 in 39 women to +12.1, p = 0.69 in 45). Limits: Bergen `N = 27` gives wide CIs (per-person Fitbit error vs steps rho = -0.27, p = 0.18), step adjustment applies to within-patient `SF-36 PF` slopes, and OpenFDA reflects co-prescribing (excluding midodrine/droxidopa drops fludrocortisone supine-HTN ROR from 359 to 20 [2.8, 141]). Independent review re-derived the wearable precision, leakage, pacing, and DiD assay benchmarks; the `ANTXR2`/`LAMA2` step-covariate proteomics, LINCS antagonism, and OpenFDA FAERS queries were not externally re-run.
 
 ## Open questions / next checks
 

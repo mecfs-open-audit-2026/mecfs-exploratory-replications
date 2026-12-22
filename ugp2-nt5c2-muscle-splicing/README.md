@@ -1,45 +1,46 @@
-# Skeletal Muscle `UGP2`, `NT5C2`, and `CSE1L` Splicing, Regulatory, and Perturbation Audit
+# Skeletal Muscle `UGP2`, `NT5C2`, `CSE1L`, and `NRF2` Perturbation Audit
 
 > **Research use only — not clinical advice:** Exploratory research hypotheses only; not medical advice, diagnoses, or treatments.
 
-**Verdict / Evidence strength:** **Nominal biopsy shift only — germline splicing mechanism unsupported in living biopsies; perturbation leads need lab testing.** Two overlapping estimates of the longer `UGP2` share are nominally lower in the sole open ME/CFS biopsy cohort (n = 25), yet the risk-controlled exon does not differ, and `WASF3` RNA does not test published protein findings.  
-**Access:** Public GEO/SRA RNA-seq, GTEx v10/v11, SingleBrain, DecodeME, and PRIDE summaries only (zero controlled-access data).  
-**Sources:** Walitt (`GSE245661`), 21 muscle/cell GEO cohorts, `GSE252527`, `GSE293840`, `PXD083307`, [Huang (2026)](https://doi.org/10.5281/zenodo.24772218), DecodeME, SingleBrain, GTEx ([`DETAILS.md`](DETAILS.md)).
+**Verdict / Evidence strength:** **Nominal biopsy shift and narrowed perturbation leads — NIH biopsy splicing does not support the germline mechanism, retinoic acid fails to raise `UGP2` across 9 cohorts (dropping in cardiomyocytes via `RARA`), `CSE1L`–`NRF2` form a two-way loop, and clinical `NRF2` drugs fail calibrated ME/CFS muscle reversal.**  
+**Access:** Public GEO/SRA, ChIP-Atlas/ENCODE, GTEx, SingleBrain, DecodeME, Replogle Perturb-seq, and PRIDE summaries (zero controlled-access data).  
+**Sources:** `GSE245661`, 21 muscle/cell GEO cohorts, `GSE252527`, `GSE301755`, `GSE176303`, `GSE295225`, `GSE137129`, `GSE290584`, `GSE96852`, `GSE262158`, `GSE306153`, `GSE295444`, `GSE293840`, [Huang (2026)](https://doi.org/10.5281/zenodo.24772218) ([`DETAILS.md`](DETAILS.md)).
 
 ## Summary
 
-We analyzed raw RNA-seq splice junctions, genetic variants, cell perturbations, and protein models around `UGP2` (an enzyme supplying sugar-nucleotides for glycogen storage), `NT5C2`, and `CSE1L` in human skeletal muscle and brain astrocytes. In the only open ME/CFS muscle biopsy dataset (13 patients vs. 12 controls), the longer `UGP2` share is nominally lower, yet the 61-base-pair exon controlled by the risk variant does not differ, so those biopsies do not support the genetic splicing mechanism and require independent replication. Across astrocytes and muscle, `UGP2` tracks glycogen metabolism rather than cancer glycosylation, and retinoic acid raises `UGP2` and glycogen-storage genes in living human astrocytes. Independently, `CSE1L` converges across muscle-fiber genetics and blood cell-free RNA while rising slightly in living ME/CFS muscle alongside oxidative-stress genes.
+We audited RNA splicing, genetic variants, nuclear-receptor binding maps, and cell perturbations around `UGP2` (a glycogen-building enzyme), `NT5C2`, `CSE1L`, and `NRF2` redox regulators. In the sole open ME/CFS biopsy cohort (13 vs. 12), the longer `UGP2` share is nominally lower, yet the 61-bp exon controlled by the risk variant does not differ, so biopsies do not support the genetic splicing mechanism. Across 9 human cohorts with active retinoic-acid signaling, `UGP2` is null overall—rising only as a delayed 48 h neural response while dropping in heart-muscle cells via `RARA`—and receptor binding sits at the `UGP2` promoter/intron 1 rather than the distal GWAS enhancer. Across 6 human knockdown cohorts, `CSE1L` loss lowers core antioxidant enzymes while raising iron-stress genes and transport feedback (working in reverse on `NRF2` knockdown), whereas clinical `NRF2` drugs spike `CHAC1` at higher doses and score 0/8 at reversing the ME/CFS muscle core.
 
 ## Main findings
 
-Raw-read scanning across 748 public RNA-seq libraries shows 100% allele-specific splice-donor loss at `2p15` `rs6546029` (16,689 A vs. 0 G reads). In NIH biopsies (`GSE245661`, n = 25), two overlapping estimates of the 508-aa `UGP2` share are nominally lower, while direct inclusion of the 61-bp exon-2 cassette controlled by `rs6546029` does not differ (9.40% vs. 8.56%, p = 0.62), giving no support to the germline splicing mechanism. No similar fall is seen across 14 other in vivo muscle cohorts (n = 576; intervals for smaller cohorts still include -6.9 points), whereas glucocorticoids and 3-hour glycogen-depleting running raise the 508-aa share.
+Across 748 RNA-seq runs, `rs6546029` causes 100% allele-specific splice-donor loss (16,689 A vs. 0 G reads). In NIH biopsies (`GSE245661`, n = 25), two overlapping 508-aa `UGP2` shares are nominally lower, while direct inclusion of the risk-controlled exon-2 cassette does not differ (9.40% vs. 8.56%, p = 0.62); 14 other biopsy cohorts (n = 576) show no similar fall (smaller intervals include -6.9 pp), whereas steroids and 3-hour running raise it. At `2p15`, risk variants align with `UGP2` RNA in astrocytes and muscle (`SuSiE n_cs = 0`), glycogen dominates in vivo over cancer-cell glycosylation, and 0/5 modalities support a `UGP2`–`FKTN` matriglycan pathway.
 
-At `2p15`, a shared genetic signal links lower `UGP2` RNA in astrocytes and muscle splicing (`rs6546029` null in AoU EUR and EstBB); conditional analysis with `rs11677338` is suggestive of two signals (`SuSiE n_cs = 0`). Across four candidate downstream `UGP2` branches, glycogen metabolism is selectively enriched in human astrocytes and muscle, whereas `DepMap` cancer-cell hits reflect ER N-glycosylation and glycosphingolipid artifacts and 0/5 modalities support a `UGP2–FKTN` matriglycan pathway.
+Across 9 RAR-engaged human cohorts (`DHRS3` up 9/9), `UGP2` is null overall (re = -0.158, p = 0.31, I² = 96.9%): it rises only as a delayed 48 h response in neural stem cells/astrocytes (`GSE301755` `TTNPB` +0.41, `GSE252527` +0.44; flat at 6 h -0.04) and drops in human iPSC-cardiomyocytes (`GSE176303` `AM80` -0.965, p = 0.027, plus glycogen enzymes down, abolished by `siRARA`), warning against systemic retinoid rescue in muscle. Across 275 ChIP-seq datasets, 0/275 bind `rs6742187` (`chr2:63,764,825`, `EH38E2003247`), while strong `RARA`/`RXRA`/`PPARA`/`NR2F1`/`NR2F2`/`NCOR1` binding sits at the `UGP2` promoter (`rs6546029`/`rs6710763`) and intron 1. In `GSE137129` neural stem cells (`n = 2/arm`), `UGP2` KO lowers glycogen enzymes (-0.757, p = 0.021), activates ER/UPR (+1.144, p = 0.0016), and raises `CSE1L` (+0.449, auth FDR = 0.037), while partial short-isoform KI lowers `GYS1`/`NRF2_10` without UPR.
 
-`Borzoi` mutagenesis identifies a hormone-receptor `AGGTCA` switch at `rs6742187` (`UGP2` Hap B), a `TFAP2A/C` promoter hit at `rs6710763` (Hap A), and a `CSE1L` promoter signal at `rs2252259` 30× stronger than `ARFGEF2`. In living astrocytes (`GSE252527`, after correcting a GEO label swap verified on 5/5 RAR targets), 1 µM `ATRA` raises `UGP2` and glycogen-anabolism genes (`PPP1R3C`, `PGM1`, `AGL`), lowers `PYGB`, and spares `SLC2A1`, unlike fasting-like `PPARA` suppression and `LXR`/`RXR`/`NR2F2` failures. Huang (Dec 2026) independently converges on `CSE1L` in myofibers (`ARFGEF2` null) and plasma cfRNA (`GSE293840`), whereas NIH muscle `CSE1L` rises slightly alongside `KEAP1`/`CHAC1`/`NQO1` oxidative-stress genes.
+Huang (2026) highlights `CSE1L` in myofibers and cfRNA (`GSE293840`), whereas NIH muscle `CSE1L` rises slightly with `KEAP1`/`CHAC1`/`NQO1`. Across 6 `CSE1L` KD cohorts, depletion triggers transport feedback (`KPNA4`/`KPNA3`/`NFE2L2` up; `XPO1`/`KEAP1` down), spikes heme/iron genes (`HMOX1`/`FTH1`/`FTL`), and drops core ARE redox enzymes (`NQO1`/`TXNRD1`/`SLC7A11`/`PRDX1`/`SRXN1`/`GCLM`/`GCLC`) in 6/6 cohorts (`SLC7A11` -0.484, p = 2.4e-12; phenocopied by `KPNB1` KD); conversely, `siNFE2L2` in vascular cells (`GSE262158`) raises `CSE1L` (+0.375, p = 0.0036). Across 11 cohorts (+15 negative-control drugs), FDA `NRF2` activators (`omaveloxolone`, `DMF`/`MMF`/`DRF`, `sulforaphane`, `bardoxolone`) engage `NQO1`/`HMOX1` with a sharp `CHAC1` dose inversion (lower at low doses, spiking +0.45 to +4.55 at higher doses) and score 0/8 on calibrated NIH muscle-core reversal (emp p = 0.59–0.86) without rescuing `UGP2`/`CSE1L`/`FKTN`.
 
 | Axis | Headline public result | Calibration & caveat |
 |---|---|---|
-| NIH muscle `UGP2` (`GSE245661`) | 508-aa -6.9 pp (CI -11.0 to -2.7, p = 0.0028); `Salmon` M1 0.0063 / M2 0.033 | Nominal, not confirmed: FDR 0.22–0.47 (panel) & 0.26 (139 controls); exon-2 p = 0.62 |
-| `2p15` RNA & 4 branches | Astrocyte (`H4 0.983`) & muscle (0.980); glycogen wins (`P_perm 0.0020`, `GYS1 +0.758`) | `SuSiE n_cs = 0`; glycogen unmeasured (`UDP-hexose` null, p = 0.84); 0/5 matriglycan |
-| Astrocyte `ATRA` (`GSE252527`) | 1 µM `ATRA` raises `UGP2` (+0.443, p = 0.0076) & `PPP1R3C` (+1.015), lowers `PYGB` | GEO swap caught on 5/5 RAR targets; `ATRA` raises `DDIT4`; `PPARA`/`LXR`/`RXR`/`NR2F2` fail |
-| `Boltz-2` `UGP2` & `FKTN` | 0/10 metabolites outside `UGP2` cleft (508-aa = 497-aa); `FKTN` `FAD`/`FMN`, `uridine` | 3-seed computational models (not experimental binding); `citicoline` orthosteric warning |
-| `20q13.13 CSE1L` | Huang myofiber (IIa 0.650, I 0.561); Ithaca cfRNA -0.312 (BH 0.0051; 5-cell p = 6.5e-4) | NIH muscle `CSE1L` UP (+0.160, p = 0.047, non-disuse Z = +2.86, `NRF2` rho = +0.698) |
-| `WASF3`/`XBP1s`/`HSPA5` | `WASF3` (+0.25, CI -0.13 to +0.63) & `XBP1s` (13 reads, OR 0.68) NS; `HSPA5` -0.163 | Does not test 2023 *PNAS* `WASF3` protein; lower `HSPA5` (FDR 0.53) matches lower BiP |
+| NIH muscle `UGP2` | 508-aa -6.9 pp (p = 0.0028); `Salmon` M1 0.0063 / M2 0.033 | Nominal: FDR 0.22–0.47 (panel), 0.26 (139); exon-2 p = 0.62 |
+| ChIP & `UGP2` KO | 0/275 at `rs6742187` (promoter bound); NSC KO UPR +1.14 | `SuSiE n_cs = 0`; `UDP-hexose` null; 0/5 matriglycan; `n = 2/arm` |
+| Retinoids (9 cohorts) | `UGP2` null (-0.158, p = 0.31); heart `AM80` -0.965 (`siRARA` rescues) | Delayed 48 h neural rise only (flat 6 h); no human myotube GEO |
+| `CSE1L` (6 KD cohorts) | 6/6 drop core ARE redox (`SLC7A11` -0.484), spike `HMOX1`/`KPNA4` | Phenocopied by `KPNB1` KD; `siNFE2L2` raises `CSE1L` (+0.375) |
+| FDA `NRF2` (11 cohorts) | `NQO1` +1.57; `CHAC1` down low-dose, spikes +0.45–+4.55 high-dose | 0/8 muscle-core reversal (emp p = 0.59–0.86); `UGP2`/`CSE1L`/`FKTN` null |
+| `Boltz-2` & `WASF3` | 0/10 outside `UGP2` cleft; `WASF3` +0.25 & `XBP1s` NS; `HSPA5` -0.16 | Computational; `WASF3` protein untested; `HSPA5` matches BiP |
 
 ## What holds up and limits
 
-Credit belongs to Walitt (2024), Huang (Dec 2026), and Wang (*PNAS* 2023). `GSE245661` (n = 25) is the sole open ME/CFS muscle RNA-seq cohort, quality-flagged libraries were excluded in a sensitivity analysis without changing qualitative results, both `UGP2` 508-aa and `VGLL2` exon-3 skipping (p = 0.020, FDR 0.14) are nominal, and independent biopsy replication is mandatory. `UGP2` colocalizations measure RNA rather than glycogen, `WASF3` RNA does not test post-transcriptional protein control, `HSPA5` RNA matches lower BiP protein, and `Borzoi`/`Boltz-2`/ASO outputs are computational hypotheses (`PXD083307` baseline controls carry a batch-timing caveat).
+Credit Walitt (2024), Huang (2026), Wang (*PNAS* 2023), and Perenthaler (2020). `GSE245661` (n = 25) is the sole open biopsy cohort (quality-flagged libraries excluded in sensitivity without changing results; independent replication is mandatory). Public GEO lacks `n >= 3` human primary skeletal myotube RNA-seq for RAR agonists or clinical `NRF2` activators and lacks muscle/astrocyte NR ChIP-seq (plus any human `RXRG` ChIP-seq); `GSE137129` has `n = 2/arm` (`PAX6` shift in `NSC KI`). Independent review audited the NIH `UGP2` junction table and `WASF3`/`HSPA5`; raw reads, colocs, computational models, and the multi-cohort `ATRA`/`CSE1L`/`NRF2` analyses were not externally re-run.
 
 ## Open questions and next checks
 
-1. Do independent ME/CFS or long-COVID biopsies replicate a lower `UGP2` 508-aa share by proteomics or RT-qPCR?
-2. Do selective retinoids raise `UGP2` and glycogen storage in `rs6742187` `C/C` vs. `T/T` astrocytes without inducing `DDIT4`?
-3. Do `CSE1L` `rs2252259-G` carriers show blunted `CSE1L`/`XPO1` or steeper `NQO1`/`CHAC1` shifts in living muscle?
+1. Do independent ME/CFS biopsies replicate a lower `UGP2` 508-aa share by proteomics or RT-qPCR?
+2. Does `ATRA` or selective `RARA` agonism in primary human myotubes suppress `UGP2` via `RARA` (as in cardiomyocytes) or induce it (as in astrocytes)?
+3. Does partial `CSE1L` KD reduce nuclear `NRF2` at `NQO1`/`TXNRD1`/`SLC7A11` while sparing `HMOX1`/`FTH1`?
+4. In primary human myotubes, does low-dose `omaveloxolone` or `MMF` restore `NQO1` and lower `CHAC1` without `KEAP1` rebound?
 
 ## Reproduce
 
-Runs in ~5 s (`--download` fetches `GSE245661`/`GSE224900`, or offline on `data/`). Extended tables: [`DETAILS.md`](DETAILS.md).
+Runs in ~5 s (`--download` or offline on `data/`). Full tables: [`DETAILS.md`](DETAILS.md).
 
 ```bash
 python reproduce.py --download   # or offline: python reproduce.py

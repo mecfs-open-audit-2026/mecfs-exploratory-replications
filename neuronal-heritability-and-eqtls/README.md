@@ -28,7 +28,7 @@ Across 757 SingleBrain donors, 14 genes at 7 loci share signals without a signif
 
 ## What holds up and limits
 
-Credit belongs to DecodeME (2025), Maccallini (*Research Square*, 15 May 2026, doi:10.21203/rs.3.rs-9702020/v1), and Lee (June 2026). The "brain, not immune" contrast applies only to unadjusted GWASs: after linear removal of fibromyalgia, depression, and UK Biobank education (Loh 2018, `GCST90029013`), neuronal (+1.8 ± 2.5) and immune (-0.4 ± 3.2) enrichments carry no information either way, and UK Biobank participation alone shows neuronal enrichment (+4.24 ± 0.59). `HEAL2` (p = 0.084) does not test rare variants, most loci are untestable in OneK1K, and germline bounds do not address acquired immune changes.
+Credit belongs to DecodeME (2025), Maccallini (*Research Square*, 15 May 2026, doi:10.21203/rs.3.rs-9702020/v1), and Lee (June 2026). The "brain, not immune" contrast applies only to unadjusted GWASs: after linear removal of fibromyalgia, depression, and UK Biobank education (Loh 2018, `GCST90029013`), neuronal (+1.8 ± 2.5) and immune (-0.4 ± 3.2) enrichments carry no information either way, and UK Biobank participation alone shows neuronal enrichment (+4.24 ± 0.59). `HEAL2` (p = 0.084) does not test rare variants, most loci are untestable in OneK1K, and germline bounds do not address acquired immune changes. Independent review re-derived the open-chromatin enrichment and MHC/HLA bounds; `SingleBrain`/methylation colocalizations and external brainstem/barrier MAGMA runs were not externally re-run.
 
 ## Open questions and next checks
 

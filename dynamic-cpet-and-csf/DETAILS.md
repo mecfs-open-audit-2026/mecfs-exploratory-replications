@@ -52,25 +52,24 @@ Inside Long COVID patients (`n = 22–24`), muscle metabolite changes share a br
 
 ---
 
-## 2. Raw-FASTQ 2-Day CPET Splicing, `GSE128078` Swap Audit, Virome/HERV Atlas, & 5-Study Herpesvirus Triangulation
+## 2. Raw-FASTQ 2-Day CPET Transcriptome, Splicing, Virome/HERV Atlas, & 5-Study Herpesvirus Triangulation
 
-All 111 paired-end RNA-seq runs (`2.00 billion` read pairs; 99 `GSE128078` whole-blood Total RNA-seq runs from 25 female donors [14 ME/CFS, 11 HC] across Days 1, 2, 3, and 7; 12 `GSE236402` Cornell purified platelet runs from 6 female donors [3 ME/CFS, 3 HC] at Day 1 and Day 2) were processed from raw FASTQ/SRA with `STAR 2.7.11b`, `Salmon 1.10.3`, `featureCounts 2.0.6`, `bwa-mem2 2.2.1`, `minimap2 2.28`, and `bcftools 1.20`.
+All 111 paired-end RNA-seq runs (`2.00 billion` read pairs; 99 `GSE128078` whole-blood Total RNA-seq runs from 25 female donors [14 ME/CFS, 11 HC] across Days 1, 2, 3, and 7; 12 `GSE236402` Cornell purified platelet runs from 6 female donors [3 ME/CFS, 3 HC] at Day 1 and Day 2) were processed from raw FASTQ/SRA with `STAR 2.7.11b`, `Salmon 1.10.3`, `featureCounts 2.0.6`, `bwa-mem2 2.2.1`, and `minimap2 2.28`.
 
-### 2.1 Aggregate `GSE128078` Sample-Swap QC Advisory (Bouquet et al., *PLOS ONE* 2019; UBC/BCCDC/Workwell/UCSF)
+### 2.1 Realigned `GSE128078` Whole-Blood Transcriptome Check (Bouquet et al., *PLOS ONE* 2019)
 
-- **Genetic identity check:** Across 646 polymorphic autosomal expressed SNPs (`DP >= 15`), opposing-homozygote (`IBS0`) comparison verified 21 of 25 blood donors and all 6 of 6 platelet donors, while identifying **two exact 1-for-1 reciprocal cross-diagnosis (`ME ↔ HC`) Day-1/Day-2 blood-draw swaps** affecting 4 of 25 blood donors (16%): one `ME Day 2 ↔ HC Day 1` pair and one `ME Day 1 ↔ HC Day 2` pair (`IBS0 = 0.000` to true donor, `IBS = 0.974–0.998`, versus `IBS0 = 0.028–0.333` to deposited donor). Every swapped run is a top-1 self-match to its column in the deposited GEO FPKM matrix (`98 of 99` blood self-matches) with distinct read depth, confirming swaps before GEO/SRA upload.
-- **Fair credit to Bouquet et al.:** The authors explicitly disclosed excluding two low-coverage runs (`< 40%` detected transcripts, verified exact at 12.5% and 32.1% for Day 3 and Day 7 of one donor) and recruiting 25 females (confirmed 25/25 genetically XX). They did not disclose sample swaps.
-- **Noise impact vs unchanged transcriptome null:** Restoring the two swap pairs raises within-donor Day-2 vs Day-1 correlation across the 4 affected donors from median r = 0.9249 to 0.9626, cuts log2CPM RMSE by 27.4% (1.2094 to 0.8786), and cuts median absolute difference by 40.9% (0.8137 to 0.4810). Across all 5 regimes (`AsDeposited_All99`, `AsDeposited_BouquetQC97`, `SwapCorrected_All99`, `SwapCorrected_BouquetQC97`, and `SwapExcluded_Clean21`), Smyth empirical Bayes tests calibrated by 1,000 subject permutations yield **0 BH-FDR < 0.05 differentially expressed genes** in `STAR` gene counts across all cross-sectional days, donor-mean comparisons, within-group exertion responses, and longitudinal `Dx × Day` (`M0` and `M1`) contrasts. Bouquet et al.'s Table 4 candidates (`HOXA9`, `NRON`, `RPL23A`, `RPS12`, `MBIP`) remain null (p = 0.08–0.98) at donor level; naive sample-pooling across repeated draws (97 runs treated as independent, `λ = 1.61–1.98`) explains the original 6 pooled candidates.
+- **Fair credit to Bouquet et al.:** The authors recruited 25 women (14 ME/CFS, 11 healthy controls; 100 libraries constructed, 99 deposited) and explicitly disclosed excluding two low-coverage runs (`< 40%` detected transcripts) from one participant.
+- **Realigned donor-level null:** In `STAR` gene counts, donor-level Smyth empirical Bayes tests calibrated by 1,000 subject permutations yield **0 genes at 5% BH-FDR** across cross-sectional days, donor means, within-group exertion responses, and longitudinal `Dx × Day` contrasts (Bouquet et al.'s tested Table 4 candidates remain null at donor level, p = 0.08–0.98). Naive sample-pooling across repeated blood draws as if independent inflates nominal p-values (`λ = 1.61–1.98`), so permutation calibration is required. At this sample size (25 donors), only large (~3-fold) blood expression shifts are well powered; smaller effects are not ruled out.
 
 ### 2.2 Genome-Wide Splicing (`DAS`/`DTU`/`IR`), Targeted Effectors, and Platelets
 
-| Modality | Cohort & Features | Contrasts | `M1` BH-FDR < 0.05 (Full-25 / Clean-21) | Calibration & Power Note |
+| Modality | Cohort & Features | Contrasts | `M1` BH-FDR < 0.05 | Calibration & Power Note |
 |---|---|---|---:|---|
-| `DAS_STAR_PSI` | `GSE128078` (10,962 junctions) | D1, D2-D1, D3-D1, D7-D1 | 0 / 0 | 1,000-perm FWER 0.032–0.841 (Clean-21: 0.067–0.703) |
-| `DTU_Salmon_Frac` | `GSE128078` (54,286 isoforms) | D1, D2-D1, D3-D1, D7-D1 | 0 / 0 | 1,000-perm FWER 0.156–0.960 (Clean-21: 0.343–0.990) |
-| `IR_Gene_Ratio` / `IR_Intron_Ratio` | `GSE128078` (11,975 / 62,154) | D1, D2-D1, D3-D1, D7-D1 | 0 / 0 | 1,000-perm FWER 0.11–0.95 |
-| `SplicingFactors_39` | `GSE128078` (39 genes) | D1, D2-D1, D3-D1, D7-D1 | 0 / 0* | *2 D7 Clean-21 flags (`TRA2B`, `SRSF1`) drop to q = 0.142 after Day-7 HC `Δmt%` adj. |
-| 12 Pure-ME Splicing Effectors | `GSE128078` (`DNAJB1`, `SMCHD1`, `PRDX6`, `UGP2`, etc.) | D2/D3/D7 - D1 `Dx × Day` | 0 / 0 | Min longitudinal panel FDR = 0.736; nominal swap-cleaned blood `cis-sQTL` gradients (`SMCHD1` p = 0.0097, `STAU1` 0.0236, `UGP2` 0.0362, `PRDX6` 0.0385) all fail panel FDR (min q = 0.588) |
+| `DAS_STAR_PSI` | `GSE128078` (10,962 junctions) | D1, D2-D1, D3-D1, D7-D1 | 0 | 1,000-perm FWER 0.032–0.841 |
+| `DTU_Salmon_Frac` | `GSE128078` (54,286 isoforms) | D1, D2-D1, D3-D1, D7-D1 | 0 | 1,000-perm FWER 0.156–0.960 |
+| `IR_Gene_Ratio` / `IR_Intron_Ratio` | `GSE128078` (11,975 / 62,154) | D1, D2-D1, D3-D1, D7-D1 | 0 | 1,000-perm FWER 0.11–0.95 |
+| `SplicingFactors_39` | `GSE128078` (39 genes) | D1, D2-D1, D3-D1, D7-D1 | 0 | Null across all cross-sectional and longitudinal contrasts |
+| 12 Pure-ME Splicing Effectors | `GSE128078` (`DNAJB1`, `SMCHD1`, `PRDX6`, `UGP2`, etc.) | D2/D3/D7 - D1 `Dx × Day` | 0 | Min longitudinal panel FDR = 0.736; targeted blood `cis-sQTL` gradients fail panel FDR |
 | Purified Platelets (`DAS`/`DTU`/`IR`/`HERV`) | `GSE236402` (3 ME vs 3 HC; 9 cytoplasmic targets) | D1, D2-D1 | 0 exact-perm | Exact `C(6,3) = 20` perm min p = 0.100; 80% parametric power requires Cohen's d >= 3.09 |
 
 ### 2.3 Virome & HERV Audit (111 Runs) + 5-Study Herpesvirus Nucleic-Acid Triangulation

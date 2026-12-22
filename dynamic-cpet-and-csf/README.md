@@ -8,11 +8,11 @@
 
 ## Summary
 
-This module checks what shifts in muscle, blood, immune cells, and spinal fluid during post-exertional malaise (PEM) and at rest across ME/CFS and Long COVID. Across 111 raw two-day exercise RNA-sequencing runs, we find no splicing program, no retrovirus activation, and zero reads for Epstein–Barr virus, HHV-6A, enteroviruses, or SARS-CoV-2, plus two swaps in `GSE128078` whose correction leaves the original null intact. In one Long COVID exercise cohort, muscle succinate dehydrogenase (`SDH`) staining drops more after exertion (the authors' finding) and one-week plasma `FAICAR` rises, whereas resting spinal fluid shows no average endogenous shift while linking lower noradrenergic tone to higher methionine sulfoxide within patients.
+This module checks what shifts in muscle, blood, immune cells, and spinal fluid during post-exertional malaise (PEM) and at rest across ME/CFS and Long COVID. Across 111 raw two-day exercise RNA-sequencing runs, we find no splicing program, no retrovirus activation, and zero reads for Epstein–Barr virus, HHV-6A, enteroviruses, or SARS-CoV-2. In one Long COVID exercise cohort, muscle succinate dehydrogenase (`SDH`) staining drops more after exertion (the authors' finding) and one-week plasma `FAICAR` rises, whereas resting spinal fluid shows no average endogenous shift while linking lower noradrenergic tone to higher methionine sulfoxide within patients.
 
 ## Main findings
 
-Across 111 two-day exercise RNA-seq runs (2.00 billion read pairs; LoD 0.097 RPM blood, 0.050 platelets; `PhiX174`/`TTV` controls recovered), zero splicing, `HERV`, or `EBV`/`HHV-6A`/enterovirus/respiratory hits emerge; across five late-2026 studies (`Maguire`, `Choudhury`, `Laxton`, `Ma`, and this atlas), direct nucleic-acid evidence for systemic `EBV`/`HHV-6` reactivation is null. In `GSE128078` (Bouquet 2019, UBC/BCCDC/Workwell/UCSF), 646 SNPs found two reciprocal cross-diagnosis swaps (4 of 25 donors); restoring them raises Day-2 vs Day-1 correlation (0.925 to 0.963) and cuts noise 27.4% while keeping the published null (0 FDR genes) unchanged across all five regimes.
+Across 111 two-day exercise RNA-seq runs (2.00 billion read pairs; LoD 0.097 RPM blood, 0.050 platelets; `PhiX174`/`TTV` controls recovered), zero splicing, `HERV`, or `EBV`/`HHV-6A`/enterovirus/respiratory hits emerge; across five late-2026 studies (`Maguire`, `Choudhury`, `Laxton`, `Ma`, and this atlas), direct nucleic-acid evidence for systemic `EBV`/`HHV-6` reactivation is null. In realigned gene counts from `GSE128078` (Bouquet 2019, 25 women across Days 1, 2, 3, and 7), no donor-level gene passes 5% false-discovery control across cross-sectional or longitudinal exercise contrasts, and pooling repeated blood draws as independent inflates nominal p-values (λ = 1.61–1.98).
 
 In Appelman et al.'s Long COVID with PEM cohort (46 participants), muscle `SDH` staining (mitochondrial density, not respirometry—succinate respiration is null, +0.13 SD) falls more after exertion (-0.80 SD [-1.37, -0.23], p = 0.007; q = 0.08/18, 0.40/284), attenuating with Week-1 steps (-0.271 log2 [-0.64, +0.10], p = 0.14, 23 vs 13) or peak power (-0.53 SD [-1.31, +0.25]). Muscle metabolites give 0/116 hits, blood lactate/pyruvate and muscle `FAICAR` 24-hour interactions are null under consistent log transforms (p = 0.78, 0.17), muscle co-variation reflects a 58% panel factor (only `FAD`–`NAD+` stands out, partial r = 0.77; blood xanthine links fall to r ~ -0.2 leave-one-out), and 1-week plasma `FAICAR` rises (q = 0.004/284).
 
@@ -20,7 +20,7 @@ Bulk T-cell exhaustion fails externally, whereas tetramer scRNA-seq (`GSE348931`
 
 | Domain | Source | Headline Result | Key Limit |
 |---|---|---|---|
-| CPET RNA-seq | `GSE128078`+`GSE236402` (111) | 0/139,416 splicing, 0 `HERV`, 0 `EBV`/`HHV-6A`; 2 swaps | ~3-fold blood / d >= 3.09 plt |
+| CPET RNA-seq | `GSE128078`+`GSE236402` (111) | 0/139,416 splicing, 0 `HERV`, 0 `EBV`/`HHV-6A` | ~3-fold blood / d >= 3.09 plt |
 | Long COVID PEM | Appelman 2024 (46) | `SDH` stain -0.80 SD; 1-wk plasma `FAICAR` q = 0.004 | Long COVID; 0/116 metab; step p = 0.14 |
 | Immune re-tests | `Vu`/`NIH`/`Nova`/`GSE348931` | Naive-B nominal (q = 0.098); bulk T null vs 2.9x `PDCD1` | Memory-B untested; keys missing |
 | CSF & astrocytes | `ST003178` (38), `ST004667` (42) | 0 endog. CSF FDR; `DHPG`–`MetSO` q = 0.049; 0/142 `COVID+` | N = 38 cross-sec; 24h in vitro |
@@ -28,13 +28,13 @@ Bulk T-cell exhaustion fails externally, whereas tetramer scRNA-seq (`GSE348931`
 
 ## What holds up and limits
 
-Credit Bouquet (blood null, 2 degraded runs), Vu (single-gene null + platelet gene sets), Walitt (B-cell shift, null blood `PD-1+`/NK), and Appelman (`SDH` drop, 1-wk glycolytic shifts). Blood RNA cohorts (25 blood, 58 scRNA) detect only ~3-fold or 1.2–1.6 SD shifts, and these data do not localize PEM to tissue metabolism. QC: in `GSE251872`, recorded and expression-based sex disagree for one of 27 samples (reported both ways; inform depositors first); in `GSE227375`, 35/35 male ME/CFS runs (13 men) used `GPL18573` vs 27 `GPL21290` + 11 `GPL18573` runs from 14 control men (platform, center, and donor inseparable; credit Gamer's longitudinal design and NanoString validation). Only Appelman 24h checks run via `--public-only`; full tables live in [DETAILS.md](DETAILS.md).
+Credit Bouquet (blood null, 2 degraded runs), Vu (single-gene null + platelet gene sets), Walitt (B-cell shift, null blood `PD-1+`/NK), and Appelman (`SDH` drop, 1-wk glycolytic shifts). Blood RNA cohorts (25 blood, 58 scRNA) detect only ~3-fold or 1.2–1.6 SD shifts, and these data do not localize PEM to tissue metabolism. QC: in `GSE251872`, recorded and expression-based sex disagree for one of 27 samples (reported both ways; inform depositors first); in `GSE227375`, 35/35 male ME/CFS runs (13 men) used `GPL18573` vs 27 `GPL21290` + 11 `GPL18573` runs from 14 control men (platform, center, and donor inseparable; credit Gamer's longitudinal design and NanoString validation). Independent review re-derived the Appelman workbook and checked the public whole-blood CPET series; the raw-FASTQ splicing/virome/five-study herpesvirus audit, immune scRNA-seq, CSF/astrocyte, and controlled-access sections were not externally re-run. Only Appelman 24h checks run via `--public-only`; full tables live in [DETAILS.md](DETAILS.md).
 
 ## Open questions / next checks
 
-1. Can `GSE128078` depositors check manifests for the two swaps and update GEO/SRA metadata?
-2. Once `GSE348931` releases its barcode keys, does `CD8+` checkpoint elevation separate Long COVID from controls?
-3. Does overnight `ΔXanthine` predict Day-2 aerobic drop alongside individual work and diaries?
+1. Once `GSE348931` releases its barcode keys, does `CD8+` checkpoint elevation separate Long COVID from controls?
+2. Does overnight `ΔXanthine` predict Day-2 aerobic drop alongside individual work and diaries?
+3. Do independent exercise cohorts replicate the 1-week plasma `FAICAR` rise and the CSF `DHPG`–methionine sulfoxide link?
 
 ## Reproduce
 

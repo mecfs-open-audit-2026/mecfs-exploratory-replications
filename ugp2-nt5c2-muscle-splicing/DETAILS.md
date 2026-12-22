@@ -66,8 +66,8 @@ No similar fall in `UGP2` 508-aa share is detected across **14 non-ME/CFS in viv
   - `20q13.13 CSE1L` promoter `rs2252259 T>G` (TSS+40 bp, `r² = 0.787–0.949`): Borzoi predicts `logSED_Brain = -0.260`, `Muscle = -0.079` (`30×` stronger than `ARFGEF2` `-0.0088`).
   - `Pangolin`/`SpliceAI-10k` (`±5 kb`): confirms `Hap B rs11677338` is a direct-splicing null (`max UGP2 SAI = 0.0075`), nominating deep-intronic `rs13028805` (`SAI = 0.105`) for `GTEx Muscle CS2`.
 - **`Boltz-2` `UGP2` (`PDB 4R7P`) structural null (computational, 3 seeds):** Reproduces crystal `4R7P` (`Cα RMSD = 0.89–1.34 Å`), places N-term `aa 1–11` `25.5 Å` from the active site (`508-aa` vs `497-aa` predicted catalytically equivalent: `UDP-Glucose P(bind) = 0.789 vs 0.784`, `UTP 0.716 vs 0.718`), and places **10 of 10 physiological metabolites** (`UDP-glucose`, `UTP`, `G1P`, `G6P`, `F1,6BP`, `PPi`, `ATP`, `AMP`, `NADH`, `citrate`) strictly inside the active cleft (`1.22–5.49 Å` from crystal `UDP-glucose`; **0 of 10** bridge the homodimer interface). *(For the companion 46-ligand `Boltz-2` `FKTN` screen — `citicoline` orthosteric warning, `FAD`/`FMN` 3-seed C-loop rescue, distal `uridine`, `dipyridamole` WT caveat, `D-ribitol` substrate-pool only — see [`../striatal-eccentric-msn-genetics/DETAILS.md`](../striatal-eccentric-msn-genetics/DETAILS.md).)*
-- **Living human astrocyte `ATRA` (`GSE252527`), cortisol (`GSE178071`), and 25-arm hormone-receptor perturbation audit:**
-  - *GEO metadata swap caught in `GSE252527`:* In human `IDH-WT` and `IDH-MUT` astrocytes (1 µM `ATRA` vs `DMSO`, 48h), 5/5 canonical RAR targets (`CYP26A1 +5.49`, `RARB +6.07`, `DHRS3 +5.64`, `TGM2 +8.07`, `STRA6 +5.41`, all `p <= 3.1e-4`) showed the GEO metadata triads were inverted. Restoring true polarity shows `ATRA` upregulates `UGP2` in both `IDH-WT` (`+0.454 [+0.110, +0.798], p = 0.023`) and `IDH-MUT` (`+0.431 [+0.374, +0.489], p = 0.0019`; pooled **`+0.443, p = 0.0076`**) alongside glycogen anabolism (`PPP1R3C +1.015, p = 0.0099`; `PGM1 +0.136, p = 0.045`; `AGL +0.547, p = 0.0024`), lowers glycogen phosphorylase `PYGB` (`-0.472, p = 0.031`), and leaves `SLC2A1` intact (`+0.039, p = 0.85`), though `ATRA` also raises `DDIT4` (`+0.869, p = 0.024`) and lowers `UGP2` in GBM cells (`GSE61002`).
+- **Living human astrocyte `ATRA` (`GSE252527`), cortisol (`GSE178071`), and 25-arm hormone-receptor screen (superseded on generality by Section 6 below):**
+  - *GEO metadata swap caught in `GSE252527`:* In human `IDH-WT` and `IDH-MUT` astrocytes (1 µM `ATRA` vs `DMSO`, 48h), 5/5 canonical RAR targets (`CYP26A1 +5.49`, `RARB +6.07`, `DHRS3 +5.64`, `TGM2 +8.07`, `STRA6 +5.41`, all `p <= 3.1e-4`) showed the GEO metadata triads were inverted. Restoring true polarity shows `ATRA` upregulates `UGP2` in both `IDH-WT` (`+0.454 [+0.110, +0.798], p = 0.023`) and `IDH-MUT` (`+0.431 [+0.374, +0.489], p = 0.0019`; pooled **`+0.443, p = 0.0076`**) alongside glycogen anabolism (`PPP1R3C +1.015, p = 0.0099`; `PGM1 +0.136, p = 0.045`; `AGL +0.547, p = 0.0024`), lowers glycogen phosphorylase `PYGB` (`-0.472, p = 0.031`), and leaves `SLC2A1` intact (`+0.039, p = 0.85`), though `ATRA` also raises `DDIT4` (`+0.869, p = 0.024`) and lowers `UGP2` in GBM cells (`GSE61002`). **Crucially, independent 9-cohort replication (Section 6.1) shows this effect is lineage-restricted and reverses downward in human striated cardiomyocytes via `RARA`.**
   - *Other hormone-receptor arms:* `PPARA` in primary human hepatocytes (`GSE17251` `WY-14643` 6h/24h `+0.362/+0.432, p = 0.014/0.0048`; all 6 engaged arms positive) raises `UGP2` but suppresses `PPP1R3C` (`-0.47 to -0.96`) and `GYS1` (`-0.39`) (fasting pattern). `RXR` (`bexarotene` GBM `-0.445`, `9-cis-RA` stellate `-0.565`, monocyte null), `LXR` (`GW3965` liver null, macrophages `-0.305`), `PPARD`/`PPARG` (null; `GSE8157` pioglitazone `-0.026, q = 0.83`), `NCOR1` siRNA (null), mouse `Nr2f1` cKO (null), and `NR2F2` shRNA (`-0.493`, opposite to derepression) fail to induce `UGP2`.
   - *Cortisol (`GSE178071`) & 50-arm screen:* Cortisol raises astrocytic `UGP2` (`+0.384 to +0.423, q <= 5.1e-5`) but suppresses `SLC2A1/GLUT1` (`-0.88 to -0.44`) and surges `DDIT4` (`q <= 4e-13`). Across 50 prior astrocyte/muscle arms, 0/50 non-glucocorticoids safely raised `UGP2` (`q < 0.05`) without `GLUT1` drop or `DDIT4` surge. Standalone galactose salvage via `GALT/GALE` yields 0 net de novo UDP-glucose without `UGP2`.
   - *Preclinical `18-nt` ASO candidate windows (in-silico only):* Downstream intronic (`+7..+24`) `HNRNPH1/F` window `5'-CCCAACAGTCCCGGCAAA-3'` (`ΔSAI_don = +0.126, ΔPG_Brain = +0.101`, `0` 18-mer / `1` 16-mer hg38 off-targets) and exonic `5'-CTCAGTCCTCCCGCTTCC-3'`.
@@ -84,7 +84,113 @@ No similar fall in `UGP2` 508-aa share is detected across **14 non-ME/CFS in viv
 
 ---
 
-## 6. Directory Layout, Optional Raw `.sra` Scanner, and Public Sources
+## 6. Calibrated Multi-Cohort Perturbation Crucible: Retinoids, ChIP-seq, `UGP2` KO, `CSE1L` KD, and FDA `NRF2` Activators
+
+*(Independent perturbation follow-up testing generality, physical DNA binding, causal direction, and empirical negative-control calibration across public GEO, ChIP-Atlas, ENCODE, and Replogle Perturb-seq datasets. Not yet externally re-run.)*
+
+### 6.1 `ATRA` and Selective RAR-Agonist Replication Across 9 Engaged Human Cohorts
+
+No public human primary skeletal myoblast/myotube RNA-seq dataset (`n >= 3` per arm) treated with `ATRA` or selective RAR agonists exists in GEO as of December 2026; human striated iPSC-cardiomyocytes (`GSE176303`, `AM80` + `siRARA`/`siRARB`), four neural systems, an epithelial timecourse with `RARG` KO (`GSE295225`), and `SGBS`/`HepG2` (`GSE179347`) were tested alongside `DEAB` RA-inhibited organoids (`GSE232669`). One engineered heart-tissue study (`GSE245954`) was excluded after forensic QC revealed a 5–10× sequencing-depth drop, 4× lower `TNNT2` purity, 40× lower `COL3A1`, and 5× higher baseline `CYP26A1` in one treatment block. All 9 included cohorts confirmed RAR pathway engagement (`DHRS3` up 9/9, RE = +3.46, p = 7.8e-5; `RARB` 6/6, +3.88, p = 1.4e-15; `CYP26A1` +5.11, p = 1.3e-7).
+
+| Study & Arm (`n` treat / ctrl) | Cell System & Agent | Top RAR Positive Control (`log2FC`, p) | `UGP2` `log2FC` (95% CI) | `UGP2` p | `PPP1R3C` | `GYS1` | `PYGB` | `DDIT4` |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| `GSE252527` (`3/3`, ref) | Human astrocytes WT (`ATRA` 1 µM, 48 h) | `CYP26A1` +5.49 (9.9e-5) | **+0.454** [+0.110, +0.798] | 0.023 | +1.015 | +0.006 | -0.472 | +0.869 |
+| `GSE301755` (`3/3`) | Human H9 NSC (`TTNPB` pan-RAR vs NSC) | `RARB` +4.04 (5.9e-9) | **+0.410** [+0.316, +0.503] | 6.5e-5 | -0.339 | -0.471 | -0.182 | +0.313 |
+| `GSE352749` (`3/3`) | Human iPSC-NSC (`ATRA` 50 nM) | `DHRS3` +5.32 (8.7e-8) | -0.069 [-0.211, +0.073] | 0.27 | +0.167 | -0.020 | -0.423 | +0.545 |
+| `GSE304368` (`3/3` WT; `9/9` paired) | Human `SH-SY5Y` neuronal (`ATRA` 10 µM, 7 d) | `CYP26A1` +7.68 (3.8e-5) | +0.256 [-0.537, +1.050] (`9/9`: +0.197) | 0.45 (0.15) | -1.649 | -1.256 | -0.133 | -0.719 |
+| `GSE263569` (`3/3`) | Human iPSC neural diff (`ATRA` 500 nM) | `STRA6` +1.82 (5.5e-7) | **-1.766** [-2.141, -1.392] | 8.3e-6 | NA | -0.012 | NA | -0.892 |
+| `GSE176303` (`3/3` paired) | Human iPSC cardiomyocyte (`AM80` RARA/B) | `CYP26A1` +13.43 (3.7e-5) | **-0.965** [-1.731, -0.199] | 0.027 | -1.565 | -0.381 | -0.956 | +0.668 |
+| `GSE176303` `siNC` → `siRARA` (`3/3`) | Striated cardiomyocyte genetic necessity | `CYP26A1` +9.51 → +4.90 | **-0.470** (0.048) → **-0.074** (0.65) | — | -0.491 → -0.142 | -0.188 → -0.151 | -0.712 → -0.345 | -0.137 → -0.205 |
+| `GSE295225` WT `6 h` vs `48 h` (`3/3`) | Human `SCC-25` (`ATRA` 1 µM) | `CYP26A1` +7.48 (`6 h`), +6.07 (`48 h`) | **-0.042** (`6 h`, 0.44) → **+0.314** (`48 h`, 0.0025) | — | -0.864 → -0.930 | -0.142 → -0.637 | -0.064 → -0.820 | +0.062 → -0.698 |
+| `GSE295225` `RARG KO` `48 h` (`3/3`) | Human `SCC-25` `RARG KO` (`ATRA` / `CD1530`) | `CYP26A1` +3.67 / `RARB` +0.67 | **+0.348** (0.0018) / **+0.471** (1.1e-4) | — | -0.207 / +0.275 | -0.550 / -0.619 | -0.746 / -0.637 | -0.104 / -0.062 |
+| `GSE179347` (`3/6`) | Human `SGBS` adipocyte (`ATRA` 1 µM) | `CYP26A1` +2.37 (3.3e-7) | -0.150 [-0.453, +0.153] | 0.29 | -0.504 | -0.403 | -0.320 | +1.799 |
+| `GSE179347` (`3/6`) | Human `HepG2` hepatocyte (`ATRA` 1 µM) | `CYP26A1` +5.58 (1.2e-11) | -0.084 [-0.252, +0.085] | 0.29 | -0.197 | +0.284 | -0.022 | +0.086 |
+| `GSE232669` (`3/3`, orthogonal) | Day-60 cerebral organoid (`DEAB` RA inhib) | `CYP26A1` +0.29 (0.14, weak) | +0.065 [-0.198, +0.327] | 0.57 | -0.713 | +0.026 | -0.003 | -0.573 |
+
+- **Random-effects pooling:** All 9 engaged cohorts yield **`UGP2` = -0.158 [-0.463, +0.147], p = 0.31, `I² = 96.9%`** (4 independent neural cohorts excl. `GSE252527`: `-0.299 [-0.941, +0.342], p = 0.36, I² = 98.5%`). Across cohorts, glycogen breakdown (`PYGB` 8/8 down, `-0.424, p = 1.0e-4`), `PPP1R3C` (`-0.417, p = 0.035`, down 7/8 outside `GSE252527`), and `GYS1` (`-0.290, p = 0.0039`) decline overall. In striated cardiomyocytes (`GSE176303`), `AM80` suppresses the entire glycogen cassette (`UGP2` -0.965, `PPP1R3C` -1.565, `AGL` -1.088, `PYGB` -0.956, `PYGM` -0.702, `GYS1` -0.381, all p <= 0.027), fully rescued by `siRARA` (`-0.074, p = 0.65`) and only partially attenuated by `siRARB` (`-0.286, p = 0.030`).
+
+### 6.2 Physical Nuclear-Receptor ChIP-seq (275 Datasets) and Chromatin Tracks at `2p15 UGP2`
+
+Exact GRCh38 coordinates verified via Ensembl and UCSC `encodeCcreCombined`: `rs6742187` maps to `chr2:63,764,825` inside distal enhancer `EH38E2003247` (`63,764,659–63,765,007`); `rs11677338` maps to `63,721,535` inside `EH38E2003213`; `UGP2` spans `63,840,945–63,951,431` with promoter variants `rs6710763` (`63,841,654`) and `rs6546029` (`63,842,598`). Across **248 ChIP-Atlas hg38 (`q < 1e-5`) + 27 ENCODE IDR TF ChIP-seq experiments** (645 locus peaks) and **16 ENCODE neural/muscle chromatin tracks**:
+
+| Factor | ChIP-Atlas Exps (Neural / Muscle / Liver) | Overlap `EH38E2003247` (`rs6742187`) | Within ±1 kb of `rs6742187` | Within ±2 kb of `rs11677338` | `UGP2` Promoter (`63.8405–63.8465 Mb`) | `UGP2` Introns (`63.8465–63.9514 Mb`) | Key Peak Locations |
+|---|---:|---:|---:|---:|---:|---:|---|
+| `RARA` | 89 (25 / 0 / 2) | **0** | 0 | 5 | **20** | **11** | Neural `RARA` at promoter `rs6546029`, strong intron-1 hotspot (`63.8464–63.8470 Mb`), 47 bp from `rs11677338`, 3.6 kb downstream of `rs6742187` |
+| `RXRA` | 61 (1 / 0 / 7) | **0** | 0 | 3 | **27** | **27** | Neural `SK-N-SH` ENCODE peak overlaps `rs6710763`; liver/`HepG2` at `rs6546029` |
+| `PPARA` | 11 (2 / 0 / 7) | **0** | 0 | 15 | **12** | **105** | Dense `HepG2` promoter & intronic occupancy |
+| `NR2F1` | 11 (0 / 0 / 4) | **0** | **2** | 1 | **7** | **8** | hESC neural crest 332 bp & 818 bp upstream of `rs6742187`; promoter `rs6710763` |
+| `NR2F2` | 27 (0 / 0 / 5) | **0** | **1** | 5 | **11** | **9** | Endometrial stromal 851 bp from `rs6742187`; liver/breast at promoter (`rs6546029`) |
+| `RXRB` | 2 (0 / 0 / 2) | **0** | 0 | 1 | **9** | **7** | `HepG2` promoter (`rs6546029`) & introns |
+| `NCOR1` / `NCOR2` | 25 / 14 (0 / 0 / 2) | **0 / 0** | 0 / 0 | 0 / 0 | **11 / 1** | **2 / 0** | `NCOR1` at promoter (`rs6546029`) & 3.1 kb downstream of `rs6742187` |
+| `RARB` / `RARG` / `RXRG` | 6 / 2 / 0 (2 / 0 / 2) | **0 / 0 / 0** | 0 / 0 / 0 | 0 / 0 / 0 | **0 / 0 / 0** | **0 / 0 / 0** | Sparse or zero (`RXRG` = 0) public ChIP-seq coverage |
+
+- **Chromatin state & coverage limit:** Both `EH38E2003247` and `EH38E2003213` are closed in 16/16 baseline ENCODE tracks (3 primary astrocyte, 4 motor neuron, 4 gastrocnemius muscle, 1 myoblast, 4 heart LV), whereas the `UGP2` promoter is open/active in 16/16. Zero public human skeletal-muscle or primary-astrocyte nuclear-receptor ChIP-seq datasets (and zero human `RXRG` ChIP-seq) exist, so inducible or cell-restricted binding at `EH38E2003247` stays unmeasured.
+
+### 6.3 Direct `UGP2` Loss-of-Function Transcriptomes (`GSE137129` & Replogle `K562`)
+
+Perenthaler et al. (*Acta Neuropathol* 2020, `GSE137129`, `n = 2/arm`, `H9` ESC & differentiated NSC `KO` and patient-mimicking `Met12Val` short-isoform `KI`) paired with Replogle 2022 `K562` `UGP2` CRISPRi (`n = 200` cells, 94.1% KD, calibrated vs 9,730 perturbations):
+
+| Cohort & Genotype (`n`) | `UGP2` Effect | Glycogen Excl. `UGP2` (p) | ER/UPR 8-Gene Panel (p) | UDP-Sugar / N-Glyco 11-Gene (p) | `NRF2_10` Panel (p) | `CSE1L` `log2FC` / Z | NIH ME/CFS Muscle `rho` |
+|---|---|---|---|---|---|---|---|
+| `GSE137129` `H9 ESC` `KO` (`2/2`) | -2.10 (0.0022) | -0.031 (0.52) | +0.137 (0.067) | -0.066 (0.13) | +0.068 (0.11) | -0.064 (0.58) | +0.022 (null) |
+| `GSE137129` `H9 ESC` `KI` (`2/2`) | -0.76 (3.5e-4) | -0.016 (0.91) | -0.185 (0.080) | +0.014 (0.78) | -0.057 (0.44) | -0.017 (0.85) | -0.004 (null) |
+| `Replogle K562` CRISPRi (`200` cells) | Z = -0.84 (94.1% KD) | -0.439 incl. `UGP2` (`AGL` -0.04) | +0.035 (emp p = 0.47) | Flat (all `\|Z\| <= 0.15`) | -0.017 (emp p = 0.68) | Z = +0.085 | -0.043 (emp p = 0.18) |
+| **`GSE137129` `NSC` `KO` (`2/2`)** | **-1.41** (auth FDR 0.0028) | **-0.757 (0.021)** | **+1.144 (0.0016)** | -0.187 (0.40; `GALE` -0.80) | +0.381 (0.11) | **+0.435** (auth +0.449, FDR 0.037) | +0.064 (null) |
+| **`GSE137129` `NSC` `KI` (`2/2`)** | **-0.58** (0.010) | +0.215 (0.37; `GYS1` -0.56) | **-0.719 (4.0e-4)** | -0.162 (0.065) | **-0.603 (0.0012)** | -0.279 (0.26) | -0.049 (null) |
+
+- In `NSC KO`, remaining glycogen enzymes drop (`GBE1` -1.44, `PGM1` -0.98, `AGL` -0.69, `PYGB` -0.36, `GYS1` -0.25), UPR markers surge (`DDIT3` +1.96, `HSPA5` +1.60, `HSP90B1` +1.54, `XBP1` +1.09, `HERPUD1` +1.09, `ATF4` +0.67), and `CSE1L` (+0.45, auth FDR = 0.037) plus `SLC7A11`/`FTH1`/`NQO1` rise. In `NSC KI` (which also shows 3.4× higher `PAX6`, indicating maturation-timing differences), `UPR` is not induced while `GYS1` (-0.563, p = 0.015) and `NRF2_10` (-0.603, p = 0.0012; `SLC7A11` -2.21, `PRDX1` -0.84, `TXNRD1` -0.61) fall.
+
+### 6.4 6-Cohort `CSE1L` Knockdown Crucible & Bidirectional `CSE1L <-> NRF2` Loop
+
+Tested across 6 independent human `CSE1L` KD/KO cohorts (`Replogle RPE1` vs 2,016 perts, `Replogle K562` vs 9,730 perts, `ENCODE ENCSR877CJJ` K562 CRISPR, `GSE290584` myeloid `TEX` shRNA early acute + Day-7 rebound, `GSE96852` `HEK293` siRNA, and `GSE24429` ovarian paired siRNA) alongside matched `KPNB1`, `XPO1`, `KEAP1`, and `NFE2L2` controls. Unweighted 10-gene `NRF2` averages look flat or elevated because heme/iron-stress genes (`Iron3`: `HMOX1`, `FTH1`, `FTL`) spike while core ARE redox enzymes (`Core4`: `NQO1`, `TXNRD1`, `SLC7A11`, `PRDX1`; `Core7`: +`SRXN1`, `GCLM`, `GCLC`) drop in 6 of 6 cohorts:
+
+| Cohort & Perturbation | `CSE1L` KD | `Core4` ARE Redox (`n` down) | `Core7` Non-Iron `NRF2` (`n` down) | `Iron3` Heme/Ferritin (`n` up) | `KPNA4` | `KPNA3` | `NFE2L2` | `XPO1` | `KEAP1` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `Replogle RPE1` `CSE1L` (`n = 276`, Z) | -4.21 | **-1.894** (`4/4`) | **-1.301** (`7/7`) | **+17.13** (`3/3`) | +4.01 | +4.42 | +4.10 | -2.97 | -0.02 |
+| `Replogle RPE1` `KPNB1` ctrl (`n = 210`, Z) | -1.97 (`KPNB1` -5.13) | **-2.094** (`4/4`) | **-1.360** (`7/7`) | **+5.55** (`3/3`) | +3.58 | +2.03 | +2.27 | -2.63 | -0.18 |
+| `Replogle K562` `CSE1L` (`n = 139`, Z) | -0.95 (82.6%) | **-0.436** (`4/4`) | **-0.285** (`4/6`) | **+1.17** (`2/2`) | +0.88 | +0.49 | +0.47 | -0.41 | +0.03 |
+| `ENCODE K562` `CSE1L` CRISPR (`log2FC`) | -1.07 | **-0.197** (`4/4`) | **-0.070** (`5/7`) | +0.10 (`2/2`) | +0.38 | +0.51 | +0.22 | -0.10 | -0.12 |
+| `GSE290584 TEX` `shCSE1L` Early (`log2FC`) | -2.49 | **-0.651** (`4/4`) | **-0.378** (`5/7`) | -0.09 (`1/2`) | +0.66 | +0.09 | +0.36 | -0.21 | -0.15 |
+| `GSE96852 HEK293` `siCSE1L` (`log2FC`) | -1.67 | **-0.245** (`3/4`) | **-0.121** (`4/6`) | **+1.46** (`3/3`) | +1.41 | +0.92 | +0.09 | -0.37 | -0.39 |
+| `GSE96852 HEK293` `siKPNB1` ctrl (`log2FC`) | -0.36 (`KPNB1` -0.72) | **-0.426** (`3/4`) | **-0.290** (`5/6`) | **+0.87** (`3/3`) | +1.00 | +0.70 | -0.05 | -0.37 | +0.10 |
+| `GSE24429 Ovarian` `siCSE1L` (`log2FC`) | -2.87 | **-0.144** (`2/4`) | **-0.072** (`3/7`) | **+0.78** (`2/2`) | +0.98 | +0.12 | +0.43 | -0.22 | -0.30 |
+| `GSE290584 TEX` `shCSE1L` Day-7 Rebound | -0.62 | +0.228 (`1/4`) | +0.346 (`1/7`) | +0.35 (`2/2`) | +0.87 | +0.63 | +0.35 | +0.26 | +0.06 |
+
+- **4-cohort bulk meta & calibration:** `KPNA4` +0.845 [+0.475, +1.215] (p = 7.5e-6), `KPNA3` +0.406 (p = 0.030), `NFE2L2` +0.279 [+0.138, +0.420] (p = 1.1e-4), `XPO1` -0.196 (p = 1.6e-5, I² = 0%), `KEAP1` -0.228 (p = 6.0e-4), `SLC7A11` **-0.484 [-0.619, -0.348] (p = 2.4e-12, I² = 0%, 6/6 down)**, `TXNRD1` -0.320 (p = 0.030, 6/6 down), `PRDX6` -0.153 (p = 0.037), `NQO1` down 5/6 (-0.403 bulk, p = 0.19; `GSE24429` +0.31). Against 2,016 `RPE1` perturbations: `Core7` emp p = 0.027 (`L2`-matched p = 0.109), `Core4` emp p = 0.035 (`L2`-matched p = 0.139), `Iron3` emp p = 0.035 (`L2`-matched p = 0.050); `KPNB1` KD remains `Core7` `L2`-matched p = 0.035. `CSE1L` KD does **not** raise `KEAP1` (-0.228) or `CHAC1` (-0.310, p = 0.10), does not alter `UGP2` (-0.021, p = 0.59), and is null on the global NIH ME/CFS muscle core (`RPE1 rho = -0.030`, emp p = 0.78; `K562 rho = -0.040`, emp p = 0.22).
+- **Reverse direction (`GSE262158` `siNFE2L2` in human vascular cells):** Direct `NFE2L2` knockdown lowers `NQO1` (-1.72 / -3.73), raises `CHAC1` (+0.294, p = 0.016 / +0.627, p = 0.0092), and **raises `CSE1L` (+0.375, p = 0.0036 in vascular smooth muscle; +0.276, p = 0.063 in endothelium)**, whereas strong `NRF2` activation (`NRF2-OE`, `DMF`, high-dose `SFN`) suppresses `CSE1L` (-0.81 to -1.03), documenting a bidirectional `CSE1L <-> NRF2` feedback loop.
+
+### 6.5 FDA `NRF2` Activators (11 Cohorts + 15 Matched Negative-Control Drugs): `CHAC1` Dose Inversion & 0/8 Muscle-Core Null
+
+Across 11 independent human cohorts covering `omaveloxolone` (`RTA-408`, incl. `GSE306153` with 1 failed `< 100k`-read replicate removed by automated QC), fumarates (`DMF`/`MMF`/`DRF`), `sulforaphane`, and `bardoxolone methyl` (`CDDO-Me`) plus genetic `KEAP1` KD (`RPE1`/`K562`) and `NRF2-OE` (`HUVEC`):
+
+| Gene / Module (`k = 11` Primary Independent Arms) | Arms Up/Down | Random-Effects `log2FC` (95% CI) | Meta p | `I²` (%) | Interpretation |
+|---|---:|---:|---:|---:|---|
+| `HMOX1` / `NQO1` | `11/11 +` / `10/11 +` | **+3.534** / **+1.566** [+0.777, +2.354] | 5.8e-7 / 9.9e-5 | 99.8 / 99.6 | Strong canonical target engagement |
+| `GCLM` / `TXNRD1` / `SRXN1` / `GCLC` | `9–11/11 +` | +1.418 / +1.187 / +0.944 / +0.409 | 1.4e-26 to 1.3e-4 | 69–99 | Broad redox-enzyme induction |
+| `NFE2L2` / `SLC2A1` (`GLUT1`) | `9/11 +` / `7/11 +` | +0.270 / +0.260 | 0.0021 / 0.0072 | 91 / 89 | Mild autoregulation & `GLUT1` rise |
+| **`KEAP1`** | `9/11 +` | **+0.216** [+0.078, +0.354] | **0.0021** | 89.7 | **Moves same (adverse) sign as ME/CFS muscle** |
+| **`CHAC1`** | `6/11 +` | +0.649 [-0.391, +1.688] | 0.22 | 99.6 | **Sharp dose inversion:** down at low doses, spiked at high doses |
+| **`UGP2`** / **`CSE1L`** / **`FKTN`** / **`PRDX6`** | `9/11 -` / `7/11 -` / `6/11 -` / `6/11 +` | -0.111 / -0.080 / -0.035 / +0.104 | 0.080 / 0.67 / 0.72 / 0.24 | 84–98 | **Not rescued overall** (`FKTN` rises only in `Oma` neurons +0.19 to +0.75) |
+| `GYS1` / `PPP1R3C` / `PGM1` / `PYGB` | `GYS1` `8/11 -` | **-0.126** (0.033) / +0.140 / -0.051 / +0.055 | 0.033 to 0.77 | 81–98 | Glycogen synthesis slightly down or unchanged |
+| `KDR` / `DLL4` / `PECAM1` / `CDH5` / `NOS3` | Mixed | +0.071 / -0.017 / -0.118 / +0.002 / -0.373 | 0.093 to 0.98 | 78–98 | Capillary endothelial markers not rescued |
+
+- **Electrophile `CHAC1` dose inversion:** Sub-toxic doses lower `CHAC1` (`omaveloxolone` 120–125 nM in control neurons `-0.339, p = 0.016` and fibroblasts `-1.057, p = 0.030`; `sulforaphane` in `HUVEC` `-0.198/-0.235` and `MCF7` `-0.816/-1.196`; `MMF`/`DRF` 2.5 µM in astrocytes `-0.227/-0.188`; `GSE295444` `bardoxolone` in astrocytes `-0.407` and endothelium `-0.371`). Higher electrophilic doses spike `CHAC1` sharply (`omaveloxolone` 250–500 nM neurons `+0.448 to +1.343`, 370–1,110 nM fibroblasts `+2.389` and **`+4.547`** with `NQO1` collapse at 1,110 nM; `DMF` in `HRECs` `+2.660/+2.768`; 1 µM `bardoxolone` `GSE274283` astrocytes `+3.813` and neurons `+1.907`; `GSE295444` smooth muscle `+1.265`).
+- **Empirical negative-control calibration (0 of 8 beat matched unrelated drugs on living NIH ME/CFS non-disuse muscle `rho`, expected < 0):**
+
+| Matched Panel (`n` neg controls) | `NRF2` Arm | `NRF2_10` Rank | ME/CFS Muscle Core `rho` | Rank on Muscle `rho` | Empirical p | Unrelated Drug Beating `NRF2` |
+|---|---|---:|---:|---:|---:|---|
+| `GSE295444` iPSC Astrocytes (`11` drugs) | `Bardoxolone` | **1 / 12** (+1.42) | +0.0805 (wrong sign) | 9 / 12 | **0.75** | `Vorinostat` (-0.074), `Taxol` (-0.071) |
+| `GSE295444` iPSC Cardiomyocytes (`11` drugs) | `Bardoxolone` | **1 / 12** (+1.43) | +0.0322 (wrong sign) | 8 / 12 | **0.67** | `Vorinostat` (-0.127), `Taxol` (-0.092) |
+| `GSE295444` iPSC Smooth Muscle (`4` drugs) | `Bardoxolone` | **1 / 5** (+2.09) | -0.0422 | 4 / 5 | **0.80** | `Rapamycin` (-0.079), `Vorinostat` (-0.076) |
+| `GSE295444` iPSC Endothelial (`4` drugs) | `Bardoxolone` | **1 / 5** (+1.38) | +0.0117 (wrong sign) | 3 / 5 | **0.60** | `Rapamycin` (-0.070) |
+| `GSE241672` `A549` (`4` chemicals) | `Sulforaphane` 10 µM | **1 / 5** (+0.12) | -0.0762 | 3 / 5 | **0.60** | `DNCB` (-0.178), `Diazinon` (-0.158) |
+| `GSE241672` `MCF7` (`4` chemicals) | `Sulforaphane` 10 µM | **1 / 5** (+2.02) | -0.0017 | 3 / 5 | **0.60** | `Prochloraz` (-0.117), `DNCB` (-0.073) |
+| `Replogle RPE1` (`2,016` perts) | `KEAP1` CRISPRi | **99.5th pct** | -0.0402 | 29.4th pct | **0.59** (`L2m` 0.62) | Generic background perturbations |
+| `Replogle K562` (`9,730` perts) | `KEAP1` CRISPRi | **100.0th pct** | -0.0090 | 43.2nd pct | **0.86** (`L2m` 0.92) | Generic background perturbations |
+
+---
+
+## 7. Directory Layout, Optional Raw `.sra` Scanner, and Public Sources
 
 Note: The tables in `data/` are derived summaries computed strictly from open-access NCBI SRA RNA-seq runs (not controlled-access data).
 
@@ -104,4 +210,4 @@ g++ -O3 -std=c++17 src/sra_junction_scan_v2.cpp -o src/sra_junction_scan_v2 -l:l
 python reproduce.py --scan-sra /path/to/local_file.sra
 ```
 
-- **Public sources:** `GSE245661` / `PRJNA954397` (Walitt et al., *Nat Commun* 2024); external muscle/cell GEO cohorts `GSE186045`, `GSE252357`, `GSE302582`, `GSE144304`, `GSE262824`, `GSE231509`, `GSE120642`, `GSE129811`, `GSE107934`, `GSE224900`, `GSE282850`, `GSE160987`, `GSE133261`, `GSE253253`, `GSE260786`, `GSE102138`, `GSE157712`, `GSE220158`, `GSE273041`, `GSE112101`, `GSE243339`; astrocyte & NR perturbation cohorts `GSE252527`, `GSE178071`, `GSE17251`, `GSE53399`, `GSE224279`, `GSE124053`, `GSE121023`, `GSE61002`, `GSE292959`, `GSE66988`, `GSE158022`, `GSE40789`, `GSE295444`, `GSE8157`, `GSE308413`, `GSE233131`, `GSE237653`; cfRNA `GSE293840`; blood/PBMC `GSE251872`, `GSE227375`, `GSE214283`, `GSE128078`; proteomics `PXD083307`; Huang (`zenodo.24772218`); DecodeME; US MVP; FinnGen R12/R13; GTEx v10/v11; eQTL Catalogue; SingleBrain (`zenodo.14908182`).
+- **Public sources:** `GSE245661` / `PRJNA954397` (Walitt et al., *Nat Commun* 2024); external muscle/cell GEO cohorts `GSE186045`, `GSE252357`, `GSE302582`, `GSE144304`, `GSE262824`, `GSE231509`, `GSE120642`, `GSE129811`, `GSE107934`, `GSE224900`, `GSE282850`, `GSE160987`, `GSE133261`, `GSE253253`, `GSE260786`, `GSE102138`, `GSE157712`, `GSE220158`, `GSE273041`, `GSE112101`, `GSE243339`; astrocyte, RAR, `UGP2` KO, `CSE1L` KD, and `NRF2`-activator cohorts `GSE252527`, `GSE301755`, `GSE352749`, `GSE304368`, `GSE263569`, `GSE176303`, `GSE295225`, `GSE179347`, `GSE232669`, `GSE137129` (Perenthaler 2020), `GSE290584`, `GSE96852`, `GSE24429`, `GSE262158`, `GSE306153`, `GSE313552`, `GSE274283`, `GSE241672`, `GSE295444`, `GSE295447`, `ENCSR877CJJ`, `GSE178071`, `GSE17251`, `GSE53399`, `GSE224279`, `GSE124053`, `GSE121023`, `GSE61002`, `GSE292959`, `GSE66988`, `GSE158022`, `GSE40789`, `GSE8157`, `GSE308413`, `GSE233131`, `GSE237653`; Replogle 2022 (`RPE1`/`K562` Perturb-seq); ChIP-Atlas hg38 & ENCODE GRCh38; cfRNA `GSE293840`; blood/PBMC `GSE251872`, `GSE227375`, `GSE214283`, `GSE128078`; proteomics `PXD083307`; Huang (`zenodo.24772218`); DecodeME; US MVP; FinnGen R12/R13; GTEx v10/v11; eQTL Catalogue; SingleBrain (`zenodo.14908182`).

@@ -28,7 +28,7 @@ After linear removal of FM, depression, and education, raw genetic correlations 
 
 ## What holds up and limits
 
-Credit belongs to DecodeME (2025) and Maccallini (15 May 2026, doi:10.21203/rs.3.rs-9702020/v1). UKB education (`GCST90029013`) shares DecodeME controls, and MVP covariance depends on LD weights (z = 3.2 vs. 1.7–1.8). Bulk NK RNA does not test `TRPM3` patch-clamp, and additive-inferred `IDO2` recessive bounds (OR > 1.055–1.069 excluded) do not test metabolic models.
+Credit belongs to DecodeME (2025) and Maccallini (15 May 2026, doi:10.21203/rs.3.rs-9702020/v1). UKB education (`GCST90029013`) shares DecodeME controls, and MVP covariance depends on LD weights (z = 3.2 vs. 1.7–1.8). Bulk NK RNA does not test `TRPM3` patch-clamp, and additive-inferred `IDO2` recessive bounds (OR > 1.055–1.069 excluded) do not test metabolic models. Independent review re-derived the multi-trait LDSC heritability partition across three LD references and comparator sets; secondary comorbidity and exercise-MR bounds were not separately re-run here.
 
 ## Open questions and next checks
 

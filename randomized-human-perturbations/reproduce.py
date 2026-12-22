@@ -697,13 +697,6 @@ def check_rituxme(data_dir: Path | None, rituxme_file: Path | None, download: bo
 BC007_EXPECTED_SHA256 = "37127136f656f12edd8e45e4b3eb0094914bfe0b78af726c6dc14a3a8c90361f"
 
 
-def _worst_case_improvers(a: np.ndarray, b: np.ndarray, delta: float) -> int:
-    """Maximum number of individuals with b_i - a_i <= -delta across all pairings."""
-    cost = np.where((b[None, :] - a[:, None]) <= -delta + 1e-9, -1, 0)
-    ri, ci = linear_sum_assignment(cost)
-    return int((-cost[ri, ci]).sum())
-
-
 def check_bc007(data_dir: Path | None, bc007_file: Path | None) -> bool:
     print("\n=== CHECK: bc007 (Erlangen reCOVer GPCR-autoAb loss vs persistent fatigue) ===")
     bp = bc007_file or (data_dir / "bc007" / "mmc2.docx" if data_dir else None)
@@ -784,29 +777,20 @@ def check_bc007(data_dir: Path | None, bc007_file: Path | None) -> bool:
     fss_lost_28 = extracted["FSS"]["lost"][28]
     fss_pres_0 = extracted["FSS"]["present"][0]
     fss_pres_28 = extracted["FSS"]["present"][28]
+    bell_lost_0 = extracted["Bell"]["lost"][0]
     bell_lost_28 = extracted["Bell"]["lost"][28]
 
-    n_ge_567 = int((fss_lost_28 >= 5.66).sum())
-    n_bell_le40 = int((bell_lost_28 <= 40.0 + 1e-6).sum())
-    ci_lo, ci_hi = stats.beta.ppf([0.025, 0.975], n_bell_le40, len(bell_lost_28) - n_bell_le40 + 1)
-    if n_bell_le40 < len(bell_lost_28):
-        ci_hi = stats.beta.ppf(0.975, n_bell_le40 + 1, len(bell_lost_28) - n_bell_le40)
-    max_imp_05 = _worst_case_improvers(fss_lost_0, fss_lost_28, 0.5)
     print(
-        f"  Saline-first lost fAAb (n={len(fss_lost_28)}): FSS day 0->28 = "
-        f"{fss_lost_0.mean():.2f} -> {fss_lost_28.mean():.2f} "
-        f"(rank-worse={int((np.sort(fss_lost_28) > np.sort(fss_lost_0)).sum())}, "
-        f"tied={int((np.sort(fss_lost_28) == np.sort(fss_lost_0)).sum())})"
+        f"  Saline-first lost fAAb (n={len(fss_lost_28)}): FSS day 0->28 mean = "
+        f"{fss_lost_0.mean():.2f} -> {fss_lost_28.mean():.2f}"
     )
     print(
-        f"  Saline-first retained fAAb (n={len(fss_pres_28)}): FSS day 0->28 = "
+        f"  Saline-first retained fAAb (n={len(fss_pres_28)}): FSS day 0->28 mean = "
         f"{fss_pres_0.mean():.2f} -> {fss_pres_28.mean():.2f}"
     )
-    print(f"  Lost fAAb day-28 FSS >= 5.67/7: {n_ge_567}/{len(fss_lost_28)} (min={fss_lost_28.min():.2f})")
-    print(f"  Lost fAAb max individuals improved >=0.5 pt under any pairing: {max_imp_05}/{len(fss_lost_28)}")
     print(
-        f"  Lost fAAb day-28 Bell <= 40/100: {n_bell_le40}/{len(bell_lost_28)} "
-        f"(exact 95% CI {100 * ci_lo:.1f}%-{100 * ci_hi:.1f}%)"
+        f"  Saline-first lost fAAb (n={len(bell_lost_28)}): Bell day 0->28 mean = "
+        f"{bell_lost_0.mean():.1f} -> {bell_lost_28.mean():.1f}"
     )
     return True
 

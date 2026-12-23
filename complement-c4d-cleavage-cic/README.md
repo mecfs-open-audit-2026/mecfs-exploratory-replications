@@ -2,7 +2,8 @@
 
 > **Research use only — not clinical advice:** Exploratory proteomic re-analyses only; not clinical or medical advice.
 
-**Verdict / Evidence Strength:** *Single-cohort exploratory observation — altered `C4` domain ratio (cause unknown) in Protein G-captured IgG eluates (`PXD065439`) and `ALEILQ` shift in `PXD036969`; post-COVID ME/CFS in `PXD065439` cannot be separated from run order, four post-COVID neat-plasma cohorts (383 participants) are null, and Oslo ME/CFS vesicles (99 participants) neither confirm nor exclude it.*  
+**Status:** **Null check** | **Kind of evidence:** Public mass-spectrometry proteomics re-analyses of IgG pull-downs, neat plasma, and extracellular vesicles | **Sample sizes on this page:** 106 IgG pull-down runs (PXD065439), four neat post-COVID plasma cohorts (383 participants), and external EV/proteomics deposits | **Seen in a second dataset in this repository:** No (the PXD065439 domain shift does not replicate across four neat post-COVID plasma cohorts or external EV deposits)  
+**Verdict summary (Null check):** *Single-cohort exploratory observation — altered `C4` domain ratio (cause unknown) in Protein G-captured IgG eluates (`PXD065439`) and `ALEILQ` shift in `PXD036969`; post-COVID ME/CFS in `PXD065439` cannot be separated from run order, four post-COVID neat-plasma cohorts (383 participants) are null, and Oslo ME/CFS vesicles (99 participants) neither confirm nor exclude it.*
 **Access:** 100% Public (EBI PRIDE, iProX, UniProt)  
 **Primary sources:** [Liu 2026](https://doi.org/10.1016/j.bbih.2026.101187) (`PXD065439`), `PXD036969`, `PXD050202`, `PXD067474`, `PXD072203` (`PMC13312568`), `PXD066724`, `PXD061113`, `PXD051939`, `PXD076216`, UniProt (`P0C0L4`, `P0C0L5`, `P01024`).
 
@@ -28,7 +29,7 @@ Externally, `PXD036969` anchors lower `ALEILQ` (q = 0.0078) and `C3a`-to-beta (-
 
 ## What holds up and limits
 
-Strict `MC == 0` filtering eliminates acute-phase trypsin artifacts (`PXD051939`), and re-analysis rules out six artifacts or nulls (biobank Met-oxidation in `PXD050202`, histone sequestration and `iC3b des-Arg1303` in `PXD065439`, a batch `1481` chymotryptic shift, and `Q_Alb`-confounded CSF deamidation in `PXD076216`). Limits: both `PXD065439` periods share one lab (batch `1481` gives 25% p < 0.05 on 44 control ratios), `PXD072203`'s CI (-0.67 to +0.20) neither confirms nor excludes the eluate estimate, all four neat plasmas are post-COVID studies, and 52 complement MR tests find no genetic support. Independent review re-derived the `PXD065439` and `PXD072203` peptide ratios from public tables; raw `.raw` XIC scans, `PXD036969`/`PXD050202`/`PXD067474`, and complement MR were not externally re-run.
+Strict `MC == 0` filtering eliminates acute-phase trypsin artifacts (`PXD051939`), and re-analysis rules out six artifacts or nulls (biobank Met-oxidation in `PXD050202`, histone sequestration and `iC3b des-Arg1303` in `PXD065439`, a batch `1481` chymotryptic shift, and `Q_Alb`-confounded CSF deamidation in `PXD076216`). Limits: both `PXD065439` periods share one lab (batch `1481` gives 25% p < 0.05 on 44 control ratios), `PXD072203`'s CI (-0.67 to +0.20) neither confirms nor excludes the eluate estimate, all four neat plasmas are post-COVID studies, and 52 complement MR tests find no genetic support. A second internal statistical check re-derived the `PXD065439` and `PXD072203` peptide ratios from public tables; raw `.raw` XIC scans, `PXD036969`/`PXD050202`/`PXD067474`, and complement MR were not externally re-run.
 
 ## Open questions / next checks
 

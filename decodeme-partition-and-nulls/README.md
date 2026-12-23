@@ -2,7 +2,8 @@
 
 > **Research use only — not clinical advice:** Exploratory analyses of public summary statistics; hypothesis-generating, not clinical or diagnostic guidance.
 
-**Verdict / Evidence strength:** **Germline candidate nulls (`TRPM3`, `IDO2`, `MTHFR`) hold; conditional heritability subtraction (~1/3 remaining) is exploratory and should not be read as "pure ME".**  
+**Status:** **Null check** | **Kind of evidence:** Public GWAS summary-statistics heritability partitioning and candidate-variant lookups | **Sample sizes on this page:** DecodeME, MVP, fibromyalgia, FinnGen R13 depression, and UK Biobank education (461,457 participants) | **Seen in a second dataset in this repository:** Yes (across DecodeME and MVP for conditional heritability and candidate-gene nulls)  
+**Verdict summary (Null check):** **Germline candidate nulls (`TRPM3`, `IDO2`, `MTHFR`) hold; conditional heritability subtraction (~1/3 remaining) is exploratory and should not be read as "pure ME".**
 **Access:** Public summary statistics and expression atlases only (zero controlled-access data).  
 **Sources:** [DecodeME](https://osf.io/rgqs3/files/osfstorage), Kerrebijn (2026 FM), FinnGen R13 Depression, [Loh 2018 UKB Education](https://www.ebi.ac.uk/gwas/studies/GCST90029013) (`GCST90029013`), HPA Monaco / Siletti ([`DETAILS.md`](DETAILS.md)).
 
@@ -28,7 +29,7 @@ After linear removal of FM, depression, and education, raw genetic correlations 
 
 ## What holds up and limits
 
-Credit belongs to DecodeME (2025) and Maccallini (15 May 2026, doi:10.21203/rs.3.rs-9702020/v1). UKB education (`GCST90029013`) shares DecodeME controls, and MVP covariance depends on LD weights (z = 3.2 vs. 1.7–1.8). Bulk NK RNA does not test `TRPM3` patch-clamp, and additive-inferred `IDO2` recessive bounds (OR > 1.055–1.069 excluded) do not test metabolic models. Independent review re-derived the multi-trait LDSC heritability partition across three LD references and comparator sets; secondary comorbidity and exercise-MR bounds were not separately re-run here.
+Credit belongs to DecodeME (2025) and Maccallini (15 May 2026, doi:10.21203/rs.3.rs-9702020/v1). UKB education (`GCST90029013`) shares DecodeME controls, and MVP covariance depends on LD weights (z = 3.2 vs. 1.7–1.8). Bulk NK RNA does not test `TRPM3` patch-clamp, and additive-inferred `IDO2` recessive bounds (OR > 1.055–1.069 excluded) do not test metabolic models. A second internal statistical check re-derived the multi-trait LDSC heritability partition across three LD references and comparator sets; secondary comorbidity and exercise-MR bounds were not separately re-run here.
 
 ## Open questions and next checks
 

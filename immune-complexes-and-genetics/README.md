@@ -2,7 +2,8 @@
 
 > **Research use only — not clinical advice:** Exploratory re-analyses on public datasets; none establishes a biomarker, diagnosis, or treatment.
 
-**Verdict / Evidence strength:** **`AFG3L2` exome non-replication and null `HLA-DRB1*15:01` / `KMO` single-variant lookups hold; `FCN3` proteomics and sleep slopes are exploratory.**  
+**Status:** **Null check** | **Kind of evidence:** Public IgG pull-down proteomics, All of Us HLA, rare-variant exome, sleep-genetics, and kynurenine-pathway summary lookups | **Sample sizes on this page:** PXD065439 IgG pull-downs, Beimers proteomics, All of Us, FinnGen, Genebass, and DecodeME summary statistics | **Seen in a second dataset in this repository:** Yes (for HLA, AFG3L2 rare-exome, and KMO genetic nulls across biobanks; no for exploratory FCN3)  
+**Verdict summary (Null check):** **`AFG3L2` exome non-replication and null `HLA-DRB1*15:01` / `KMO` single-variant lookups hold; `FCN3` proteomics and sleep slopes are exploratory.**
 **Access:** Public repositories and summary statistics only (zero controlled-access data).  
 **Sources:** Liu (2026, `PXD065439`, doi:10.1016/j.bbih.2026.101187), Beimers (2026, `MSV000098368`), AoU, FinnGen, Genebass, Jones (2019), Wang (2024), Reus (2025), CLSA, DecodeME ([`DETAILS.md`](DETAILS.md)).
 
@@ -28,7 +29,7 @@ UKB `AFG3L2` fails outside UKB (US veterans + FinnGen R13, [`../neuronal-heritab
 
 ## What holds up and limits
 
-Credit belongs to Liu (2026), Beimers (2026), Wang (2024), DecodeME (2025), and Maccallini (15 May 2026, doi:10.21203/rs.3.rs-9702020/v1). Batch 1480, `use_t=True`, and run order attenuate `PXD065439`; `MSV000098368` shares 44 controls; FinnGen `G6_POSTVIRFAT` has 314 cases; sleep slopes use summary stats; `KMO` checks two SNPs, not MR. Independent review re-derived `PXD065439` (`FCN3`/`IGLV2-11`), HLA, `AFG3L2`, sleep-SD slopes, and `KMO` lookups from public tables; `MSV000098368` DIA and chromosome 6 colocalizations were not externally re-run.
+Credit belongs to Liu (2026), Beimers (2026), Wang (2024), DecodeME (2025), and Maccallini (15 May 2026, doi:10.21203/rs.3.rs-9702020/v1). Batch 1480, `use_t=True`, and run order attenuate `PXD065439`; `MSV000098368` shares 44 controls; FinnGen `G6_POSTVIRFAT` has 314 cases; sleep slopes use summary stats; `KMO` checks two SNPs, not MR. A second internal statistical check re-derived `PXD065439` (`FCN3`/`IGLV2-11`), HLA, `AFG3L2`, sleep-SD slopes, and `KMO` lookups from public tables; `MSV000098368` DIA and chromosome 6 colocalizations were not externally re-run.
 
 ## Open questions and next checks
 

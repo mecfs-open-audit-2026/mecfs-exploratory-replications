@@ -2,9 +2,11 @@
 
 > **Research use only — not clinical advice.** Everything here is exploratory research for hypothesis testing and future study design, not medical or diagnostic guidance.
 
-This repository holds 13 standalone Python modules testing which biological ideas in ME/CFS repeat across independent cohorts and which weaken or disappear under basic controls. Audits of specific published papers live separately in [`mecfs-cross-cohort-audit-2026`](https://github.com/mecfs-open-audit-2026/mecfs-cross-cohort-audit-2026).
+This repository holds 13 standalone Python modules testing which biological ideas in ME/CFS repeat across cohorts and which weaken or disappear under basic controls. Audits of specific published papers live separately in [`mecfs-cross-cohort-audit-2026`](https://github.com/mecfs-open-audit-2026/mecfs-cross-cohort-audit-2026).
 
-*Transparency and data access:* These analyses began as an AI-assisted review. Nine modules run directly on public data; four marked *(mapMECFS)* require your own authorized copy of controlled-access cohorts (no private files, per-participant rows, or participant IDs are shared here). Earlier modules have been independently reviewed while some newer follow-up checks have not yet been reviewed outside our team — each folder clearly marks what has been checked and gives exact confidence intervals and statistical power.
+*About this repository (updated 2026-12-23):* Analyses and text were drafted with AI-assisted workflows and checked with runnable scripts; earlier sections underwent a second internal statistical check, while newer follow-up notes (labeled on each page, some without tables or scripts in this repository yet) have not been re-checked internally. **No external human domain expert has formally reviewed or signed off on this repository.** Nine modules run on public data; four marked *(mapMECFS)* require your own authorized copy of controlled-access cohorts (zero private files, per-participant rows, or participant IDs are shared here). To report an error, request a correction, or share data or code, open a GitHub Issue on this repository.
+
+*Status labels (matched at the top of every module):* **Exploratory** means a candidate hypothesis without settled external replication; **Mixed** means some shifts repeat while controls or confounds leave the mechanism open or negative; **Consistent pattern** means an observational shift seen across more than one cohort without establishing causation; **Null check** means tested candidates show no clear signal within available statistical power; **Benchmark** and **Methods tool** cover trial-design and measurement checks only (not medical guidance).
 
 ## Bottom line
 

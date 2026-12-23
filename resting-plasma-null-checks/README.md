@@ -2,7 +2,8 @@
 
 > **Research use only — not clinical advice:** Observational, hypothesis-generating blood biomarker audits for research, not medical advice or diagnostic guidance.
 
-**Verdict / Evidence Strength:** *Mixed resting baseline — uncorrected ±0.25 SD equivalence holds for cortisol, `DHEA-S`, pregnenolone sulfate, tryptase, and 29 of 69 clotting proteins; most markers remain undecided, `PRCP` and `IL13` are nominally higher, and `methionine sulfoxide` and lower PUFA-acylcarnitines replicate across four US cohorts.*
+**Status:** **Null check** | **Kind of evidence:** Observational resting blood proteomics, metabolomics, serotonin, endocrine, clotting, and mold-panel checks | **Sample sizes on this page:** Four ME/CFS plasma/serum cohorts (Utah, Cornell, Germain 2020/2018, Bergen) and public post-COVID cohorts | **Seen in a second dataset in this repository:** Yes (across four discovery cohorts for serotonin, endocrine, and clotting equivalence checks)  
+**Verdict summary (Null check):** *Mixed resting baseline — uncorrected ±0.25 SD equivalence holds for cortisol, `DHEA-S`, pregnenolone sulfate, tryptase, and 29 of 69 clotting proteins; most markers remain undecided, `PRCP` and `IL13` are nominally higher, and `methionine sulfoxide` and lower PUFA-acylcarnitines replicate across four US cohorts.*
 
 Access: Controlled-access + Public (`mapMECFS`, `BioMapAI`, `ST002000–ST002003`, `ST004940`/`ST004941`, `Hoel 2021/2026`, `Zenodo 14772494`, `MSV000098368`; [DETAILS.md](DETAILS.md)).
 
@@ -27,7 +28,7 @@ Serotonin shows no average gap across four cohorts with or without assay-detecte
 
 ## What holds up and limits
 
-Resting proteomics fails continental transfer (`Bergen ↔ Cornell` AUC 0.48–0.55) and 0 of 13 Utah outcomes beat baselines; drug-free metabolomics transfers modestly (`Utah → Cornell` AUC = 0.734, p = 0.0001). US amino-acid checks (`6-AA` +0.054, TOST p = 0.018) use fasting/mixed plasma, not Fluge & Mella's (2016) non-fasting serum. At ±0.20 SD, `DHEA-S` and pregnenolone sulfate pass; cortisol and `TPSAB1` fail. For Japanese serum (`ST004940`, 28 vs 10), storage time differs by three years (2020 vs 2023), separate analytical runs are not stated, and medication covariates are absent; ask depositors before publishing (`ST004941` feces, 15 vs 15: 0/28 FDR). Independent review re-derived group-level equivalence, serotonin, cortisol, and clotting panels; `MSV000098368` lipids, oxylipins, and Japanese serum/feces cohorts were not externally re-run.
+Resting proteomics fails continental transfer (`Bergen ↔ Cornell` AUC 0.48–0.55) and 0 of 13 Utah outcomes beat baselines; drug-free metabolomics transfers modestly (`Utah → Cornell` AUC = 0.734, p = 0.0001). US amino-acid checks (`6-AA` +0.054, TOST p = 0.018) use fasting/mixed plasma, not Fluge & Mella's (2016) non-fasting serum. At ±0.20 SD, `DHEA-S` and pregnenolone sulfate pass; cortisol and `TPSAB1` fail. For Japanese serum (`ST004940`, 28 vs 10), storage time differs by three years (2020 vs 2023), separate analytical runs are not stated, and medication covariates are absent; ask depositors before publishing (`ST004941` feces, 15 vs 15: 0/28 FDR). A second internal statistical check re-derived group-level equivalence, serotonin, cortisol, and clotting panels; `MSV000098368` lipids, oxylipins, and Japanese serum/feces cohorts were not externally re-run.
 
 ## Open questions and next checks
 

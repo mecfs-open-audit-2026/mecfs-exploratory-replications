@@ -2,7 +2,8 @@
 
 > **Research use only — not clinical advice:** Exploratory trial re-analyses and perturbation checks only; not medical advice.
 
-**Verdict / Evidence Strength:** *Mechanistic benchmarks — six public intervention checks constrain sleep-loss, IL-6, hidden-responder, autoantibody, acute-COVID, and renal-iron hypotheses; of 29 listed blinded Long COVID trials (no ME/CFS trial is in this table; not a complete census), 27 found no significant benefit on their main outcome (`PreVitaCOV` transient, < MCID).*  
+**Status:** **Benchmark** | **Kind of evidence:** Re-analyses of published human randomized intervention, sleep-loss, and clinical-trial benchmark summaries | **Sample sizes on this page:** 53 sleep-loss participants (Stockholm) plus published trial summaries across six intervention benchmarks | **Seen in a second dataset in this repository:** Not examined (benchmark comparisons across separate published studies; not clinical guidance)  
+**Verdict summary (Benchmark):** *Mechanistic benchmarks — six public intervention checks constrain sleep-loss, IL-6, hidden-responder, autoantibody, acute-COVID, and renal-iron hypotheses; of 29 listed blinded Long COVID trials (no ME/CFS trial is in this table; not a complete census), 27 found no significant benefit on their main outcome (`PreVitaCOV` transient, < MCID).*
 **Access:** 100% Public (OSF, Zenodo, ClinicalTrials.gov, GEO)  
 **Sources:** [Wen 2026](https://www.nature.com/articles/s41467-026-75661-x), [Pierson](https://pmc.ncbi.nlm.nih.gov/articles/PMC9700691/) (`Zenodo 7010937`), [RituxME](https://doi.org/10.1371/journal.pone.0307484.s004), [reCOVer](https://doi.org/10.1016/j.eclinm.2025.103358), [CounterCOVID](https://doi.org/10.1038/s41467-024-44986-w), [EFFECT-KTx](https://pubmed.ncbi.nlm.nih.gov/42733564/), `GSE252527`, `NCT05638633`.
 
@@ -28,7 +29,7 @@ In the 30-person post-COVID `reCOVer` trial (`bc007`/rovunaptabin), active drug 
 
 ## What holds up and limits
 
-Credit Stockholm (null in 53 participants), `reCOVer` (visit-level autoantibody plots), and `PreVitaCOV` (intact blinding, Day-60/180 convergence). None of the six checks tests chronic ME/CFS therapy; controlled-access CycloME scaling and the 1,188-assay CounterCOVID projection are omitted. Independent review re-derived the six core public trial/perturbation checks (`thalamus`, `siltuximab`, `rituxme`, `bc007`, `imatinib`, `iron`) and re-derived `GSE252527` from the count table (confirming the label-expression discrepancy and ordinary `UGP2` shift); the other 8 RAR cohorts and 29-trial ledger were not externally re-run.
+Credit Stockholm (null in 53 participants), `reCOVer` (visit-level autoantibody plots), and `PreVitaCOV` (intact blinding, Day-60/180 convergence). None of the six checks tests chronic ME/CFS therapy; controlled-access CycloME scaling and the 1,188-assay CounterCOVID projection are omitted. A second internal statistical check re-derived the six core public trial/perturbation checks (`thalamus`, `siltuximab`, `rituxme`, `bc007`, `imatinib`, `iron`) and re-derived `GSE252527` from the count table (confirming the label-expression discrepancy and ordinary `UGP2` shift); the other 8 RAR cohorts and 29-trial ledger were not externally re-run.
 
 ## Open questions / next checks
 

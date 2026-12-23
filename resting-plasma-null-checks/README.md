@@ -3,7 +3,7 @@
 > **Research use only — not clinical advice:** Observational, hypothesis-generating blood biomarker audits for research, not medical advice or diagnostic guidance.
 
 **Status:** **Null check** | **Kind of evidence:** Observational resting blood proteomics, metabolomics, serotonin, endocrine, clotting, and mold-panel checks | **Sample sizes on this page:** Four ME/CFS plasma/serum cohorts (Utah, Cornell, Germain 2020/2018, Bergen) and public post-COVID cohorts | **Seen in a second dataset in this repository:** Yes (across four discovery cohorts for serotonin, endocrine, and clotting equivalence checks)  
-**Verdict summary (Null check):** *Mixed resting baseline — uncorrected ±0.25 SD equivalence holds for cortisol, `DHEA-S`, pregnenolone sulfate, tryptase, and 29 of 69 clotting proteins; most markers remain undecided, `PRCP` and `IL13` are nominally higher, and `methionine sulfoxide` and lower PUFA-acylcarnitines replicate across four US cohorts.*
+**Verdict summary (Null check):** Mixed resting baseline — uncorrected ±0.25 SD equivalence holds for cortisol, `DHEA-S`, pregnenolone sulfate, tryptase, and 29 of 69 clotting proteins; most markers remain undecided, `PRCP` and `IL13` are nominally higher, and `methionine sulfoxide` and lower PUFA-acylcarnitines replicate across four US cohorts.
 
 Access: Controlled-access + Public (`mapMECFS`, `BioMapAI`, `ST002000–ST002003`, `ST004940`/`ST004941`, `Hoel 2021/2026`, `Zenodo 14772494`, `MSV000098368`; [DETAILS.md](DETAILS.md)).
 

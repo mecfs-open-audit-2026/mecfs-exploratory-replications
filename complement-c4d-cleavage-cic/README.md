@@ -3,7 +3,7 @@
 > **Research use only — not clinical advice:** Exploratory proteomic re-analyses only; not clinical or medical advice.
 
 **Status:** **Null check** | **Kind of evidence:** Public mass-spectrometry proteomics re-analyses of IgG pull-downs, neat plasma, and extracellular vesicles | **Sample sizes on this page:** 106 IgG pull-down runs (PXD065439), four neat post-COVID plasma cohorts (383 participants), and external EV/proteomics deposits | **Seen in a second dataset in this repository:** No (the PXD065439 domain shift does not replicate across four neat post-COVID plasma cohorts or external EV deposits)  
-**Verdict summary (Null check):** *Single-cohort exploratory observation — altered `C4` domain ratio (cause unknown) in Protein G-captured IgG eluates (`PXD065439`) and `ALEILQ` shift in `PXD036969`; post-COVID ME/CFS in `PXD065439` cannot be separated from run order, four post-COVID neat-plasma cohorts (383 participants) are null, and Oslo ME/CFS vesicles (99 participants) neither confirm nor exclude it.*
+**Verdict summary (Null check):** Single-cohort exploratory observation — altered `C4` domain ratio (cause unknown) in Protein G-captured IgG eluates (`PXD065439`) and `ALEILQ` shift in `PXD036969`; post-COVID ME/CFS in `PXD065439` cannot be separated from run order, four post-COVID neat-plasma cohorts (383 participants) are null, and Oslo ME/CFS vesicles (99 participants) neither confirm nor exclude it.
 **Access:** 100% Public (EBI PRIDE, iProX, UniProt)  
 **Primary sources:** [Liu 2026](https://doi.org/10.1016/j.bbih.2026.101187) (`PXD065439`), `PXD036969`, `PXD050202`, `PXD067474`, `PXD072203` (`PMC13312568`), `PXD066724`, `PXD061113`, `PXD051939`, `PXD076216`, UniProt (`P0C0L4`, `P0C0L5`, `P01024`).
 

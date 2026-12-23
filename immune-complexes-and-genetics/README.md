@@ -3,7 +3,7 @@
 > **Research use only — not clinical advice:** Exploratory re-analyses on public datasets; none establishes a biomarker, diagnosis, or treatment.
 
 **Status:** **Null check** | **Kind of evidence:** Public IgG pull-down proteomics, All of Us HLA, rare-variant exome, sleep-genetics, and kynurenine-pathway summary lookups | **Sample sizes on this page:** PXD065439 IgG pull-downs, Beimers proteomics, All of Us, FinnGen, Genebass, and DecodeME summary statistics | **Seen in a second dataset in this repository:** Yes (for HLA, AFG3L2 rare-exome, and KMO genetic nulls across biobanks; no for exploratory FCN3)  
-**Verdict summary (Null check):** **`AFG3L2` exome non-replication and null `HLA-DRB1*15:01` / `KMO` single-variant lookups hold; `FCN3` proteomics and sleep slopes are exploratory.**
+**Verdict summary (Null check):** `AFG3L2` exome non-replication and null `HLA-DRB1*15:01` / `KMO` single-variant lookups hold; `FCN3` proteomics and sleep slopes are exploratory.
 **Access:** Public repositories and summary statistics only (zero controlled-access data).  
 **Sources:** Liu (2026, `PXD065439`, doi:10.1016/j.bbih.2026.101187), Beimers (2026, `MSV000098368`), AoU, FinnGen, Genebass, Jones (2019), Wang (2024), Reus (2025), CLSA, DecodeME ([`DETAILS.md`](DETAILS.md)).
 

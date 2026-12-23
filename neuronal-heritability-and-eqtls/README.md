@@ -3,7 +3,7 @@
 > **Research use only — not clinical advice:** Exploratory re-analyses of public summary statistics; not medical advice, diagnoses, or treatments.
 
 **Status:** **Null check** | **Kind of evidence:** Public GWAS heritability partitioning across brain, immune, HLA, blood-brain-barrier, and mitochondrial annotations | **Sample sizes on this page:** Public DecodeME, MVP, FinnGen, EstBB, and All of Us summary statistics | **Seen in a second dataset in this repository:** Yes (across multi-biobank genetic summary datasets)  
-**Verdict summary (Null check):** **Unadjusted brain enrichment and autoimmune-scale immune exclusions hold; modest immune effects, residual brain specificity, and rare variants remain open.**
+**Verdict summary (Null check):** Unadjusted brain enrichment and autoimmune-scale immune exclusions hold; modest immune effects, residual brain specificity, and rare variants remain open.
 **Access:** Public summary statistics only (zero controlled-access or participant-level data).  
 **Sources:** [DecodeME](https://osf.io/rgqs3/), MVP (`GCST90479178`), [FinnGen R13](https://www.finngen.fi/en/access_results), CATlas, Calderon (`GSE118189`), [SingleBrain](https://doi.org/10.5281/zenodo.14908182), Western (2024), HEAL2, Lammi (2025) ([`DETAILS.md`](DETAILS.md)).
 

@@ -3,7 +3,7 @@
 > **Research use only — not clinical advice:** Observational, hypothesis-generating microbiome, metabolomics, and genetic analyses for research, not medical advice or treatment guidance.
 
 **Status:** **Consistent pattern** | **Kind of evidence:** Observational stool metagenomics, plasma metabolomics, cross-site classifiers, and genetic summary statistics | **Sample sizes on this page:** Four US plasma cohorts (Utah, Cornell, Germain 2020/2018), Bergen serum, NIH CSF, and public GWAS summary data | **Seen in a second dataset in this repository:** Yes (across US plasma cohorts and Bergen serum for ImL, ILA, stool richness, and R. gnavus; genetic cause not established)  
-**Verdict summary (Consistent pattern):** *Observational replication of undetermined origin — lower `ImL`/`ILA`, lower stool richness, and higher *R. gnavus* reproduce across US cohorts, while causal genetics is largely underpowered/null and medication, gut-symptom, and clinic-overlap confounding remain unresolved.*
+**Verdict summary (Consistent pattern):** Observational replication of undetermined origin — lower `ImL`/`ILA`, lower stool richness, and higher *R. gnavus* reproduce across US cohorts, while causal genetics is largely underpowered/null and medication, gut-symptom, and clinic-overlap confounding remain unresolved.
 
 Access: Controlled-access + Public (`mapMECFS`, `BioMapAI`, `Guo 2023`, `ST002000–ST002003`, `ST004940`/`ST004941`, `Hoel 2021`, `Zenodo 21302834`, plus public GWAS in [DETAILS.md](DETAILS.md)).
 

@@ -3,7 +3,7 @@
 > **Research use only — not clinical advice:** Exploratory analyses of public summary statistics; hypothesis-generating, not clinical or diagnostic guidance.
 
 **Status:** **Null check** | **Kind of evidence:** Public GWAS summary-statistics heritability partitioning and candidate-variant lookups | **Sample sizes on this page:** DecodeME, MVP, fibromyalgia, FinnGen R13 depression, and UK Biobank education (461,457 participants) | **Seen in a second dataset in this repository:** Yes (across DecodeME and MVP for conditional heritability and candidate-gene nulls)  
-**Verdict summary (Null check):** **Germline candidate nulls (`TRPM3`, `IDO2`, `MTHFR`) hold; conditional heritability subtraction (~1/3 remaining) is exploratory and should not be read as "pure ME".**
+**Verdict summary (Null check):** Germline candidate nulls (`TRPM3`, `IDO2`, `MTHFR`) hold; conditional heritability subtraction (~1/3 remaining) is exploratory and should not be read as "pure ME".
 **Access:** Public summary statistics and expression atlases only (zero controlled-access data).  
 **Sources:** [DecodeME](https://osf.io/rgqs3/files/osfstorage), Kerrebijn (2026 FM), FinnGen R13 Depression, [Loh 2018 UKB Education](https://www.ebi.ac.uk/gwas/studies/GCST90029013) (`GCST90029013`), HPA Monaco / Siletti ([`DETAILS.md`](DETAILS.md)).
 

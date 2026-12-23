@@ -3,7 +3,7 @@
 > **Research use only — not clinical advice:** Observational, hypothesis-generating muscle biopsy, metabolomics, transcriptomics, and genetic analyses for research, not medical advice. Biopsy cohorts are small (8–30 per group), and Long COVID is analyzed separately from ME/CFS.
 
 **Status:** **Mixed** | **Kind of evidence:** Observational skeletal-muscle biopsy re-analyses, 60-day bed-rest benchmarks, and summary-level genetics | **Sample sizes on this page:** 23 ME/CFS patients vs matched controls in Charlton & Wüst (2026), Appelman Long COVID muscle cohort, NIH biopsies (25), and six bed-rest studies | **Seen in a second dataset in this repository:** Not examined (for ME/CFS muscle capillary density — one open ME/CFS biopsy cohort; yes for Long COVID and bed-rest comparators)  
-**Verdict summary (Mixed):** *Partial observational finding — capillary-per-fibre reduction reproduces from Charlton & Wüst's (2026) data (one cohort); whether it exceeds long-term inactivity is unresolved, and living-muscle RNA-seq signals are nominal.*
+**Verdict summary (Mixed):** Partial observational finding — capillary-per-fibre reduction reproduces from Charlton & Wüst's (2026) data (one cohort); whether it exceeds long-term inactivity is unresolved, and living-muscle RNA-seq signals are nominal.
 
 Access: 100% Public (`Charlton & Wüst 2026` `PMC13518852`, `Appelman & Wüst 2024`, `Walitt 2024` `GSE245661`, `Aschman 2023`, six GEO bed-rest studies, `GSE351443`, `PXD083307`; links in [DETAILS.md](DETAILS.md)).
 

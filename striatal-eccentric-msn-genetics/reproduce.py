@@ -43,6 +43,11 @@ Recomputes directly from compact anonymized summary TSV/TSV.GZ files in ./data/:
      and low-priority/blocked CALCRL/OPRM1/PDE10A/SLC9A1/GPR22) and cautious
      exploratory downgrade audit of Bekhbat 2025 primate chronic IFN-alpha.
 
+Note on education covariate provenance: the legacy column header `EA4` / `Z_EA4`
+in `./data/` TSVs refers to Loh et al. (2018) UK Biobank educational attainment
+(`GCST90029013`, 461,457 participants — NOT Okbay 2022 EA4), retained as column
+names solely for backward compatibility.
+
 Research use only — not clinical or medical advice.
 
 Usage:
@@ -130,7 +135,7 @@ def check_1_cross_cohort_meta():
     order = ["ME_all", "ME_inf", "ME_noninf", "ME_female", "ME_male", "MVP_CFS", "FG_R13_PVFS", "CFS2_META"]
     emsn["ord"] = emsn["cohort"].map({c: i for i, c in enumerate(order)})
     emsn = emsn.sort_values("ord")
-    print("\n[1A] Striatal Eccentric MSN across all cohorts & strata (MAGMA v1.10: AvgExpr+PanNeuron+FM+MDD+EA4+log10Len):")
+    print("\n[1A] Striatal Eccentric MSN across all cohorts & strata (MAGMA v1.10: AvgExpr+PanNeuron+FM+MDD+UKB_Edu[legacy col EA4]+log10Len):")
     for _, r in emsn.iterrows():
         print(f"  {r['cohort']:12s}: BETA={r['BETA']:+.4f} +/- {r['SE']:.4f} | Z={r['Z']:+.3f} | P={r['P']:.3e} | FDR31={r['FDR31']:.4f} | Rank={int(r['rank_of_31'])}/31")
 
@@ -541,7 +546,8 @@ def check_9_expression_genetics_matrix_and_bekhbat_caveat():
 
 
 def main():
-    print("striatal-eccentric-msn-genetics — Full Reproducible Verification Suite (Flagship v2)")
+    print("striatal-eccentric-msn-genetics — Full Reproducible Verification Suite (v2)")
+    print("  [Note] Legacy column header 'EA4'/'Z_EA4' in data/ TSVs = UK Biobank educational attainment (Loh 2018, GCST90029013), not Okbay EA4.")
     check_1_cross_cohort_meta()
     check_2_eiv_and_polygenic_depth()
     check_3_torture_test_and_pathways()

@@ -8,7 +8,7 @@
 
 ## Summary
 
-Prior DecodeME work showed inherited ME/CFS risk is enriched near brain-expressed genes. Here we test whether inherited risk also concentrates in resting or stimulated immune-cell regulatory DNA, classical HLA immune genes, brainstem or blood–brain barrier cells, brain gene-expression variants, or published candidate genes. Across public biobanks, unadjusted risk leans toward brain cells and falls far below autoimmune diseases in activated immune DNA, while major HLA effects, rare `AFG3L2`, Long COVID `FOXP4`, and brainstem or barrier enrichment are not detected. Modest immune genetic effects, rare variants, and acquired immune changes remain open.
+Prior DecodeME work showed inherited ME/CFS risk is enriched near brain-expressed genes. Here we test whether inherited risk also enriches in resting or stimulated immune-cell regulatory DNA, classical HLA immune genes, brainstem or blood–brain barrier cells, brain gene-expression variants, or published candidate genes. Across public biobanks, unadjusted risk leans toward brain cells and falls far below autoimmune diseases in activated immune DNA, while major HLA effects, rare `AFG3L2`, Long COVID `FOXP4`, and brainstem or barrier enrichment are not detected. Modest immune genetic effects, rare variants, and acquired immune changes remain open.
 
 ## Main findings
 

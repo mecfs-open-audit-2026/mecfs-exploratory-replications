@@ -1024,7 +1024,7 @@ def main() -> int:
     ap.add_argument(
         "--public-only",
         action="store_true",
-        help="Run ONLY the 100% public live-downloading Appelman 2024 post-PEM muscle/blood lockstep verification (zero controlled-access files needed).",
+        help="Run ONLY the 100%% public live-downloading Appelman 2024 post-PEM muscle/blood lockstep verification (zero controlled-access files needed).",
     )
     ap.add_argument(
         "--check",

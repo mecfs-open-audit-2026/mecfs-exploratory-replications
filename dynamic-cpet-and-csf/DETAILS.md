@@ -30,7 +30,7 @@ This companion document holds full numerical tables, sensitivity checks, control
 
 ### 1.2 Within-Long-COVID 24h Co-Variation (`Sex + BMI + PeakPower` Adjusted)
 
-Inside Long COVID patients (`n = 22–24`), muscle metabolite changes share a broad panel-wide factor accounting for 58% of variance across all 116 changes (median pairwise r = 0.59; `NAD+` against random 6-metabolite averages gives median r = 0.86). Removing the panel average leaves `ΔMuscle_FAD` versus `ΔMuscle_NAD+` clearly above background (partial r = 0.77), whereas `ΔMuscle_OneCarbon` versus `ΔMuscle_NAD+` (partial 0.26) and `ΔMuscle_FAD` versus `ΔMuscle_OneCarbon` (partial 0.19) largely reflect shared panel co-variation. Blood xanthine correlations with muscle `ATP/AMP` and `SAM` are sensitive to a single participant (leave-one-out Pearson falls to about -0.21 and -0.18; Spearman to -0.19 and -0.15).
+Inside Long COVID patients (`n = 22–24`), muscle metabolite changes share a broad panel-wide factor accounting for 58% of variance across all 116 changes (median pairwise r = 0.59; `NAD+` against random 6-metabolite averages gives median r = 0.86). Removing the panel average leaves `ΔMuscle_FAD` versus `ΔMuscle_NAD+` clearly above background (partial r = 0.77), whereas `ΔMuscle_OneCarbon` versus `ΔMuscle_NAD+` (partial 0.26) and `ΔMuscle_FAD` versus `ΔMuscle_OneCarbon` (partial 0.19) largely reflect shared panel co-variation. Blood xanthine correlations with muscle `ATP/AMP` and `SAM` attenuate substantially under leave-one-out sensitivity checks.
 
 | Stage & Axis Pair | n | Pearson r (p) | Spearman ρ (p) | Sensitivity Note |
 |---|---:|---:|---:|---|
@@ -39,8 +39,8 @@ Inside Long COVID patients (`n = 22–24`), muscle metabolite changes share a br
 | `ΔMuscle_FAD` ↔ `ΔMuscle_OneCarbon` | 24 | +0.8237 (<0.0001) | +0.5513 (0.0052) | Partial r = 0.19 after panel mean removal |
 | `ΔMuscle_FAD` ↔ `ΔMuscle_ATP/AMP` (1d post-PEM) | 24 | +0.6114 (0.0015) (+0.6671) | +0.4209 (0.0406) (+0.5522) | `ATP/AMP` fell in both groups (DiD p = 0.45) |
 | `ΔPlasma_Xanthine+Allantoin` ↔ `VO2max` | 22 | -0.4555 (0.0332) | -0.4591 (0.0316) | Driven by allantoin (r = -0.536); xanthine alone r = -0.238 (p = 0.286) |
-| `ΔPlasma_Xanthine+Allantoin` ↔ `ΔMuscle_ATP/AMP` | 24 | -0.5148 (0.0100) | -0.4417 (0.0307) | Xanthine alone r = -0.594; LOO falls to r ~ -0.21, ρ ~ -0.19 |
-| `ΔPlasma_Xanthine+Allantoin` ↔ `ΔMuscle_SAM` | 24 | -0.6349 (0.0009) | -0.5400 (0.0065) | Xanthine alone r = -0.660; LOO falls to r ~ -0.18, ρ ~ -0.15 |
+| `ΔPlasma_Xanthine+Allantoin` ↔ `ΔMuscle_ATP/AMP` | 24 | -0.5148 (0.0100) | -0.4417 (0.0307) | Xanthine alone r = -0.594; attenuates substantially under leave-one-out check |
+| `ΔPlasma_Xanthine+Allantoin` ↔ `ΔMuscle_SAM` | 24 | -0.6349 (0.0009) | -0.5400 (0.0065) | Xanthine alone r = -0.660; attenuates substantially under leave-one-out check |
 | `1dPostPEM Plasma_Xan+Allant` ↔ `Muscle_Succ/aKG` | 24 | +0.4414 (0.0308) | +0.4322 (0.0349) | Correlational; succinate-linked respirometry DiD is null (+0.13 SD) |
 | `1dPostPEM Plasma_Xan+Allant` ↔ `Muscle_FAD` / `NAD+` | 24 | -0.6069 (0.0017) / -0.6292 (0.0010) | -0.3226 (0.124) / -0.3809 (0.066) | Leverage-sensitive (`ΔXanthine` vs `FAD` ρ = +0.005, p = 0.981) |
 
@@ -58,7 +58,7 @@ All 111 paired-end RNA-seq runs (`2.00 billion` read pairs; 99 `GSE128078` whole
 
 ### 2.1 Realigned `GSE128078` Whole-Blood Transcriptome Check (Bouquet et al., *PLOS ONE* 2019)
 
-- **Fair credit to Bouquet et al.:** The authors recruited 25 women (14 ME/CFS, 11 healthy controls; 100 libraries constructed, 99 deposited) and explicitly disclosed excluding two low-coverage runs (`< 40%` detected transcripts) from one participant.
+- **Fair credit to Bouquet et al.:** The authors recruited 25 women (14 ME/CFS, 11 healthy controls; 100 libraries constructed, 99 deposited) and explicitly disclosed excluding a small number of low-coverage runs (`< 40%` detected transcripts).
 - **Realigned donor-level null:** In `STAR` gene counts, donor-level Smyth empirical Bayes tests calibrated by 1,000 subject permutations yield **0 genes at 5% BH-FDR** across cross-sectional days, donor means, within-group exertion responses, and longitudinal `Dx × Day` contrasts (Bouquet et al.'s tested Table 4 candidates remain null at donor level, p = 0.08–0.98). Naive sample-pooling across repeated blood draws as if independent inflates nominal p-values (`λ = 1.61–1.98`), so permutation calibration is required. At this sample size (25 donors), only large (~3-fold) blood expression shifts are well powered; smaller effects are not ruled out.
 
 ### 2.2 Genome-Wide Splicing (`DAS`/`DTU`/`IR`), Targeted Effectors, and Platelets

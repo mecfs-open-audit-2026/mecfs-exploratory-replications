@@ -4,7 +4,7 @@
 
 This repository holds 13 standalone Python modules testing which biological ideas in ME/CFS repeat across independent cohorts and which weaken or disappear under basic controls. Audits of specific published papers live separately in [`mecfs-cross-cohort-audit-2026`](https://github.com/mecfs-open-audit-2026/mecfs-cross-cohort-audit-2026).
 
-*Transparency and data access:* These analyses began as an AI-assisted review. Nine modules run directly on public data; four marked *(mapMECFS)* require your own authorized copy of controlled-access cohorts (no private files or participant IDs are shared here). Earlier modules have been independently reviewed while some newer follow-up checks have not yet been reviewed outside our team — each folder clearly marks what has been checked and gives exact confidence intervals and statistical power.
+*Transparency and data access:* These analyses began as an AI-assisted review. Nine modules run directly on public data; four marked *(mapMECFS)* require your own authorized copy of controlled-access cohorts (no private files, per-participant rows, or participant IDs are shared here). Earlier modules have been independently reviewed while some newer follow-up checks have not yet been reviewed outside our team — each folder clearly marks what has been checked and gives exact confidence intervals and statistical power.
 
 ## Bottom line
 

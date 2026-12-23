@@ -3,7 +3,7 @@
 > **Research use only — not clinical advice:** Exploratory research hypotheses only; not medical advice, diagnoses, or treatments.
 
 **Verdict / Evidence strength:** **Exploratory candidate-gene and muscle-biopsy audit — `2p15` (`UGP2`) is a sub-threshold genetic signal without outside replication so far, `20q13.13` (`rs4810894`) is genome-wide significant in DecodeME alone with the effector gene open (`CSE1L` vs. `STAU1`), NIH biopsy splicing does not support the germline `UGP2` mechanism, pre-specified `NRF2` target sets are unchanged in NIH muscle (selected nominal differences include `NQO1`, whose coding variants show no ME/CFS association), `1q25.1` `PRDX6` is no longer listed as a lead, retinoic acid does not consistently raise `UGP2`, and 0 of 31 striated-muscle perturbation arms raise `UGP2` + glycogen without trade-offs.**  
-**Access:** Public GEO/SRA, ChIP-Atlas/ENCODE, GTEx, SingleBrain, DecodeME, UKB-PPP/deCODE, Replogle Perturb-seq, and PRIDE summaries (zero controlled-access data).  
+**Access:** Public GEO/SRA, ChIP-Atlas/ENCODE, GTEx, SingleBrain, DecodeME, UKB-PPP/deCODE, Replogle Perturb-seq, and PRIDE group-level summaries (`data/` holds cohort/group-level tables only — 0 per-biopsy rows or individual genotypes; zero controlled-access data).  
 **Sources:** `GSE245661` (NCBI/STAR full-transcriptome counts), 7 exercise & 24 muscle-pathology cohorts, `GSE130977`, `GSE229914`, `GSE330151`, `GSE354488`, `GSE165963`, `GSE282850`, `GSE252527`, `GSE301755`, `GSE176303`, `GSE137129`, `GSE290584`, `GSE262158`, `GSE306153`, `GSE293840`, [Huang (2026)](https://doi.org/10.5281/zenodo.24772218) ([`DETAILS.md`](DETAILS.md)).
 
 ## Summary

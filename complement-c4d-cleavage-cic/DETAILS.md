@@ -1,6 +1,6 @@
 # Technical Details: Sub-Gene Complement `C4d / C4_gamma` Ratios Across Public PRIDE Cohorts
 
-This companion file provides the complete statistical tables, acquisition-period sensitivity checks, Oslo `PXD072203` reconstruction audit, six full-cohort artifact refutations, and exploratory translational context summarized in [README.md](README.md). Research use only; not clinical advice. Zero raw participant or sample identifiers appear here.
+This companion file provides the complete statistical tables, acquisition-period sensitivity checks, Oslo `PXD072203` reconstruction audit, six full-cohort artifact checks, and exploratory translational context summarized in [README.md](README.md). Research use only; not clinical advice. Zero raw participant or sample identifiers appear here.
 
 ---
 

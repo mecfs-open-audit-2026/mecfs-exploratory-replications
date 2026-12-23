@@ -222,8 +222,14 @@ def section2_ugp2_discovery_and_specificity(nih: pd.DataFrame, m9: pd.DataFrame,
         X = sm.add_constant(sub[["case"] + cis_cols])
         f_ols = sm.OLS(sub[outcome], X).fit()
         f_hc3 = sm.OLS(sub[outcome], X).fit(cov_type="HC3", use_t=True)
+        rem0 = int((df["case"] == 0).sum()) - len(g0)
+        rem1 = int((df["case"] == 1).sum()) - len(g1)
+        if len(sub) < len(df) and (rem0 < 5 or rem1 < 5 or len(g0) < 5 or len(g1) < 5):
+            n_label = f"n={len(sub):2d} total"
+        else:
+            n_label = f"n={len(sub):2d}, {len(g0)}v{len(g1)}"
         print(
-            f"  {name:34s} (n={len(sub):2d}, {len(g0)}v{len(g1)}): "
+            f"  {name:34s} ({n_label}): "
             f"HV={100*g0.mean():.2f}% -> ME={100*g1.mean():.2f}% "
             f"(d={100*(g1.mean()-g0.mean()):+.2f}%, Welch p={wp:.5f}, MWU p={mp:.6f}) | "
             f"+Cis b={100*f_ols.params['case']:+.2f}%, OLS p={f_ols.pvalues['case']:.6f}, HC3 p={f_hc3.pvalues['case']:.5f}"

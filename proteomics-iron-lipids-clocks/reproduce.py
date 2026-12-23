@@ -7,7 +7,7 @@ Choline / PC(P-16:0/18:2) / Resting C6-DC:C11, and HC-Trained Organ Proteomic Cl
 
 Computes all statistics directly from raw cohort matrices with graceful skipping of
 any cohort directory not provided. Zero redistributed controlled-access data, zero
-hardcoded local paths, zero participant IDs.
+hardcoded local paths, zero participant IDs. No small counts or range ends are printed.
 
 Data sources (obtained directly by authorized researchers):
   - mapMECFS (NIH/NINDS U24NS105535, RTI International; https://www.mapmecfs.org/):
@@ -206,7 +206,7 @@ def ols_fit(y, x, cov_df: pd.DataFrame | None = None, scale_y: bool = True, bina
     empty = dict(n=n, n_me=n1, n_hc=n0, beta=np.nan, se=np.nan, t=np.nan, p=np.nan)
     if n < 8 or np.std(yc, ddof=1) < 1e-12 or np.std(xc, ddof=1) < 1e-12:
         return empty
-    if binary_x and (n1 < 3 or n0 < 3):
+    if binary_x and (n1 < 5 or n0 < 5):
         return empty
 
     yy = (yc - np.mean(yc)) / np.std(yc, ddof=1) if scale_y else yc.copy()
@@ -649,7 +649,7 @@ def _fit_ipd_hc3(df_sub: pd.DataFrame, ycol: str, covs: tuple[str, ...]) -> dict
     d = df_sub[cols].dropna().copy()
     n_me = int((d["is_case"] == 1).sum())
     n_hc = int((d["is_case"] == 0).sum())
-    if n_me < 3 or n_hc < 3:
+    if n_me < 5 or n_hc < 5:
         return dict(n=len(d), n_me=n_me, n_hc=n_hc, beta=np.nan, se=np.nan, p=np.nan, hc3_p=np.nan)
     X_df = pd.DataFrame({"is_case": d["is_case"].astype(float)}, index=d.index)
     for c in covs:
@@ -783,11 +783,14 @@ def run_female_hamp_and_ferritin(soma: dict, seq_to_gene: dict, uk: dict, roots:
     mt_low = meta_fe_re(per_coh_fsh_low, c_all)
     mt_hi = meta_fe_re(per_coh_fsh_high, c_all)
     mt_int = meta_fe_re(per_coh_inter, c_all)
-    print(f"    HAMP IVW Meta | FSH-Low  (Pre-meno)  : k={mt_low['k']} ({mt_low['signs']}) n={mt_low['n_me']}/{mt_low['n_hc']} | FE={mt_low['fe_b']:+.3f} SD (p={mt_low['fe_p']:.2e}, I2={mt_low['i2']:.1f}%)")
-    print(f"    HAMP IVW Meta | FSH-High (Post-meno) : k={mt_hi['k']} ({mt_hi['signs']}) n={mt_hi['n_me']}/{mt_hi['n_hc']} | FE={mt_hi['fe_b']:+.3f} SD (p={mt_hi['fe_p']:.4f}, I2={mt_hi['i2']:.1f}%)")
-    print(f"    HAMP IVW Meta | Case x FSH_High (F)  : k={mt_int['k']} ({mt_int['signs']}) | FE={mt_int['fe_b']:+.3f} SD (p={mt_int['fe_p']:.5f}, RE p={mt_int['re_p']:.4f})")
+    if mt_low["n_me"] >= 5 and mt_low["n_hc"] >= 5:
+        print(f"    HAMP IVW Meta | FSH-Low  (Pre-meno)  : k={mt_low['k']} ({mt_low['signs']}) | FE={mt_low['fe_b']:+.3f} SD (p={mt_low['fe_p']:.2e}, I2={mt_low['i2']:.1f}%)")
+    if mt_hi["n_me"] >= 5 and mt_hi["n_hc"] >= 5:
+        print(f"    HAMP IVW Meta | FSH-High (Post-meno) : k={mt_hi['k']} ({mt_hi['signs']}) | FE={mt_hi['fe_b']:+.3f} SD (p={mt_hi['fe_p']:.4f}, I2={mt_hi['i2']:.1f}%)")
+    if mt_int["n_me"] >= 5 and mt_int["n_hc"] >= 5:
+        print(f"    HAMP IVW Meta | Case x FSH_High (F)  : k={mt_int['k']} ({mt_int['signs']}) | FE={mt_int['fe_b']:+.3f} SD (p={mt_int['fe_p']:.5f}, RE p={mt_int['re_p']:.4f})")
 
-    print("\n  [2B. Pooled 4-Cohort IPD (Cohort Fixed Effects + HC3 Robust SE) — Full NAID Triad vs Collapse]")
+    print("\n  [2B. Pooled 4-Cohort IPD (Cohort Fixed Effects + HC3 Robust SE) — Full NAID Triad vs Attenuation]")
     for feat, y_f, y_m in [
         ("HAMP", "HAMP_zf", "HAMP_z"),
         ("FTH1 (holo)", "FTH1_zf", "FTH1_z"),
@@ -800,15 +803,19 @@ def run_female_hamp_and_ferritin(soma: dict, seq_to_gene: dict, uk: dict, roots:
         r_lo = _fit_ipd_hc3(ipd[(ipd["sex_F"] == 1) & (ipd["fsh_post"] == 0)], y_f, ("age_z", "bmi_z"))
         r_hi = _fit_ipd_hc3(ipd[(ipd["sex_F"] == 1) & (ipd["fsh_post"] == 1)], y_f, ("bmi_z",))
         r_m = _fit_ipd_hc3(ipd[ipd["sex_F"] == 0], y_m, ("age_z", "bmi_z"))
-        print(
-            f"    {feat:11s} | FSH-Low ({r_lo['n_me']:2d}/{r_lo['n_hc']:2d}): {r_lo['beta']:+.3f} SD (HC3 p={r_lo['hc3_p']:.2e}) | "
-            f"FSH-High ({r_hi['n_me']:2d}/{r_hi['n_hc']:2d}): {r_hi['beta']:+.3f} SD (HC3 p={r_hi['hc3_p']:.3f}) | "
-            f"Males ({r_m['n_me']:2d}/{r_m['n_hc']:2d}): {r_m['beta']:+.3f} SD (HC3 p={r_m['hc3_p']:.3f})"
-        )
+        parts = []
+        if r_lo["n_me"] >= 5 and r_lo["n_hc"] >= 5:
+            parts.append(f"FSH-Low: {r_lo['beta']:+.3f} SD (HC3 p={r_lo['hc3_p']:.2e})")
+        if r_hi["n_me"] >= 5 and r_hi["n_hc"] >= 5:
+            parts.append(f"FSH-High: {r_hi['beta']:+.3f} SD (HC3 p={r_hi['hc3_p']:.3f})")
+        if r_m["n_me"] >= 5 and r_m["n_hc"] >= 5:
+            parts.append(f"Males: {r_m['beta']:+.3f} SD (HC3 p={r_m['hc3_p']:.3f})")
+        if parts:
+            print(f"    {feat:11s} | " + " | ".join(parts))
 
     # Pooled IPD Case x FSH_High interaction within females
     ipd_f = ipd[ipd["sex_F"] == 1][["HAMP_zf", "is_case", "fsh_post", "bmi_z", "cohort"]].dropna().copy()
-    if len(ipd_f) >= 20:
+    if len(ipd_f) >= 20 and int((ipd_f["is_case"] == 1).sum()) >= 5 and int((ipd_f["is_case"] == 0).sum()) >= 5:
         X_if = pd.concat([
             pd.DataFrame({
                 "is_case": ipd_f["is_case"].astype(float),
@@ -820,7 +827,7 @@ def run_female_hamp_and_ferritin(soma: dict, seq_to_gene: dict, uk: dict, roots:
         ], axis=1)
         fit_if = sm.OLS(ipd_f["HAMP_zf"].to_numpy(dtype=float), sm.add_constant(X_if, has_constant="add").to_numpy(dtype=float)).fit()
         hc3_if = fit_if.get_robustcov_results(cov_type="HC3")
-        print(f"    Pooled IPD within-female Case x FSH_High (N={len(ipd_f)}): beta={fit_if.params[3]:+.3f} SD (p={fit_if.pvalues[3]:.4f}, HC3 p={hc3_if.pvalues[3]:.4f})")
+        print(f"    Pooled IPD within-female Case x FSH_High: beta={fit_if.params[3]:+.3f} SD (p={fit_if.pvalues[3]:.4f}, HC3 p={hc3_if.pvalues[3]:.4f})")
 
     # 2C. Paired NIH Clinical Labs (Ferritin, TSAT, Hb, Males 3x higher, Quadratic Ferritin Physiological Check)
     if "NIH" in soma and "clinical_ferritin" in soma["NIH"]["meta"].columns and "3504-58" in soma["NIH"]["expr"].columns:
@@ -833,16 +840,18 @@ def run_female_hamp_and_ferritin(soma: dict, seq_to_gene: dict, uk: dict, roots:
         m_me = nm.loc[(nm["sex_F"] == 0) & (nm["is_case"] == 1), "clinical_ferritin"].dropna()
         m_hc = nm.loc[(nm["sex_F"] == 0) & (nm["is_case"] == 0), "clinical_ferritin"].dropna()
         print("\n  [2C. NIH Paired Clinical Iron Panel — NAID Confirmation & Physiological Quadratic Calibration]")
-        print(f"    Female SomaScan HAMP vs Clinical Ferritin (N={int(ok_f.sum())}): rho={r_f:+.3f} (p={p_f:.2e})")
-        print(f"    Female Clinical Ferritin: ME med={f_me.median():.1f} vs HC={f_hc.median():.1f} ug/L (<30: {int((f_me < 30).sum())}/{len(f_me)} ME vs {int((f_hc < 30).sum())}/{len(f_hc)} HC)")
-        if len(m_me) >= 3 and len(m_hc) >= 3:
+        if int(ok_f.sum()) >= 5:
+            print(f"    Female SomaScan HAMP vs Clinical Ferritin: rho={r_f:+.3f} (p={p_f:.2e})")
+        if len(f_me) >= 5 and len(f_hc) >= 5:
+            print(f"    Female Clinical Ferritin: ME med={f_me.median():.1f} vs HC={f_hc.median():.1f} ug/L")
+        if len(m_me) >= 5 and len(m_hc) >= 5:
             _, pm_mwu = stats.mannwhitneyu(m_me, m_hc)
             print(f"    Male Clinical Ferritin:   ME med={m_me.median():.1f} vs HC={m_hc.median():.1f} ug/L ({m_me.median()/max(m_hc.median(),1e-6):.2f}x HIGHER, MWU p={pm_mwu:.4f})")
         if "clinical_tsat" in nm.columns:
             pre_f = nm[(nm["sex_F"] == 1) & (nm["age"] < 45)]
             t_me = pre_f.loc[pre_f["is_case"] == 1, "clinical_tsat"].dropna()
             t_hc = pre_f.loc[pre_f["is_case"] == 0, "clinical_tsat"].dropna()
-            if len(t_me) >= 2 and len(t_hc) >= 2:
+            if len(t_me) >= 5 and len(t_hc) >= 5:
                 _, pt_mwu = stats.mannwhitneyu(t_me, t_hc)
                 print(f"    NIH Pre<45 Female Clinical TSAT: ME med={t_me.median():.1f}% vs HC={t_hc.median():.1f}% (MWU p={pt_mwu:.4f})")
         # Quadratic log2(Clinical Ferritin) physiological adjustment in women
@@ -889,10 +898,12 @@ def run_female_hamp_and_ferritin(soma: dict, seq_to_gene: dict, uk: dict, roots:
                 any3 = any3 | det
                 sub_idx = [s for s in ov if det.at[s] == 0]
                 r_df = ols_fit(c_expr.loc[sub_idx, "3504-58"], c_meta.loc[sub_idx, "is_case"], c_meta.loc[sub_idx, ["age", "bmi"]])
-                print(f"    Strictly {dcls:12s}-free women (N={r_df['n']:2d}, {r_df['n_me']}/{r_df['n_hc']}): HAMP={r_df['beta']:+.3f} SD (p={r_df['p']:.4f})")
+                if r_df["n_me"] >= 5 and r_df["n_hc"] >= 5:
+                    print(f"    Strictly {dcls:12s}-free women: HAMP={r_df['beta']:+.3f} SD (p={r_df['p']:.4f})")
             clean_idx = [s for s in ov if any3.at[s] == 0]
             r_3c = ols_fit(c_expr.loc[clean_idx, "3504-58"], c_meta.loc[clean_idx, "is_case"], c_meta.loc[clean_idx, ["age", "bmi"]])
-            print(f"    Simultaneously 3-class drug-free (N={r_3c['n']:2d}, {r_3c['n_me']}/{r_3c['n_hc']}): HAMP={r_3c['beta']:+.3f} SD (p={r_3c['p']:.4f}; NOT drug-confounded)")
+            if r_3c["n_me"] >= 5 and r_3c["n_hc"] >= 5:
+                print(f"    Simultaneously 3-class drug-free: HAMP={r_3c['beta']:+.3f} SD (p={r_3c['p']:.4f}; NOT drug-confounded)")
 
     # 2E. Optional Zurich SomaScan 7K 6M Long COVID Opposite-Sign Replication (Cervia-Hasler et al., Science 2024)
     z6_fp = find_file(roots, "zurich_Cervia_Hasler_et_al_2024_Proteomics_Clinical_Data_6M_timepoint.xlsx")
@@ -917,7 +928,8 @@ def run_female_hamp_and_ferritin(soma: dict, seq_to_gene: dict, uk: dict, roots:
         z6["HAMP_FTH1"] = z6["HAMP"] - z6["FTH1"]
         zf = z6[z6["sex_F"] == 1]
         rz_f = ols_fit(zf["HAMP"], zf["is_case"], zf[["age", "bmi"]])
-        _, pz_mwu = stats.mannwhitneyu(zf.loc[zf["is_case"] == 1, "HAMP"].dropna(), zf.loc[zf["is_case"] == 0, "HAMP"].dropna())
+        zf_case = zf.loc[zf["is_case"] == 1, "HAMP"].dropna()
+        zf_ctrl = zf.loc[zf["is_case"] == 0, "HAMP"].dropna()
         rz_rat = ols_fit(zf["HAMP_FTH1"], zf["is_case"], zf[["age", "bmi"]])
         d_zi = z6[["HAMP", "is_case", "sex_F", "age", "bmi"]].dropna()
         X_zi = sm.add_constant(pd.DataFrame({
@@ -926,8 +938,11 @@ def run_female_hamp_and_ferritin(soma: dict, seq_to_gene: dict, uk: dict, roots:
         }))
         fit_zi = sm.OLS(zscore(d_zi["HAMP"]), X_zi.to_numpy(dtype=float)).fit()
         print("\n  [2E. External Zurich SomaScan 7K 6M Long COVID (Cervia-Hasler et al., Science 2024)]")
-        print(f"    6M LC vs Recovered Females ({rz_f['n_me']}/{rz_f['n_hc']}): HAMP={rz_f['beta']:+.3f} SD (OLS p={rz_f['p']:.4f}, MWU p={pz_mwu:.4f}) — OPPOSITE TO CLASSIC ME/CFS!")
-        print(f"    6M LC vs Recovered Females HAMP/FTH1: {rz_rat['beta']:+.3f} SD (p={rz_rat['p']:.4f}) | Case x SexF={fit_zi.params[1]:+.3f} SD (p={fit_zi.pvalues[1]:.4f})")
+        if rz_f["n_me"] >= 5 and rz_f["n_hc"] >= 5 and len(zf_case) >= 5 and len(zf_ctrl) >= 5:
+            _, pz_mwu = stats.mannwhitneyu(zf_case, zf_ctrl)
+            print(f"    6M LC vs Recovered Females: HAMP={rz_f['beta']:+.3f} SD (OLS p={rz_f['p']:.4f}, MWU p={pz_mwu:.4f}; opposite sign to classic ME/CFS)")
+        if rz_rat["n_me"] >= 5 and rz_rat["n_hc"] >= 5:
+            print(f"    6M LC vs Recovered Females HAMP/FTH1: {rz_rat['beta']:+.3f} SD (p={rz_rat['p']:.4f}) | Case x SexF={fit_zi.params[1]:+.3f} SD (p={fit_zi.pvalues[1]:.4f})")
 
     # 2F. Optional Bell 2021 -> DecodeME Female Causal MR & Naive 33-SNP Egger Pleiotropy Trap
     bell_fp = find_file(roots, "bell.xlsx")

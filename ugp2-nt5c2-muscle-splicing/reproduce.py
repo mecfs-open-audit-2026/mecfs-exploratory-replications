@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Standalone 100% Public-Data Reproduction Script:
-  UGP2 Muscle-II (508-aa, Promoter P2) Collapse, NT5C2 AS-NMD Poison Exon & DecodeME Colocalization,
+  UGP2 Muscle-II (508-aa, Promoter P2) Shift, NT5C2 AS-NMD Poison Exon & DecodeME Colocalization,
   WASF3 / XBP1s (26-nt) Falsification, Metformin RCT Blunting (GSE224900), and Drug-Perturbation Screen.
 
 Every statistic is computed from cohort/group-level aggregate splice-junction summary tables
@@ -179,7 +179,7 @@ def section2_ugp2_discovery_and_specificity(
     allow_dl: bool,
 ) -> None:
     print("\n" + "=" * 84)
-    print("SECTION 2 — UGP2 MUSCLE-II (508-aa, PROMOTER P2) COLLAPSE, #1/139 RANK & 10-COHORT SPECIFICITY")
+    print("SECTION 2 — UGP2 MUSCLE-II (508-aa, PROMOTER P2) SHIFT, #1/139 RANK & 10-COHORT SPECIFICITY")
     print("=" * 84)
 
     # 2A. NIH group-level UGP2 summaries (no per-biopsy rows or genotypes stored)
